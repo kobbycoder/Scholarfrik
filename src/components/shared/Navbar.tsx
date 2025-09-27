@@ -1,4 +1,5 @@
 "use client";
+import { useState, Fragment } from "react";
 import { navigationLinks } from "@/constants";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,17 +8,24 @@ import Container from "./Container";
 import ThemeToggle from "./ThemeToggle";
 import LanguageSelector from "./LanguageSelector";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { Dialog, Transition } from "@headlessui/react";
+import { Menu, X } from "lucide-react";
 
 const Navbar = () => {
   const { t } = useLanguage();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navigations = navigationLinks.map((link, index) => (
     <Link
-      className={`lg:text-sm text-scholarfrik-white hover:text-scholarfrik-accent transition-colors duration-200`}
+      className={`lg:text-sm text-scholarfrik-white hover:text-scholarfrik-accent transition-all duration-300 hover:scale-105 relative group`}
       key={index}
       href={link.href}
+      onClick={() => setMobileMenuOpen(false)}
     >
-      <li>{t(link.label.toLowerCase().replace(" ", "."))}</li>
+      <li className="relative">
+        {t(link.label.toLowerCase().replace(" ", "."))}
+        <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-scholarfrik-accent transition-all duration-300 group-hover:w-full"></span>
+      </li>
     </Link>
   ));
 
@@ -30,19 +38,19 @@ const Navbar = () => {
             <Image
               src={"/images/logo-africa-left.png"}
               alt="logo"
-              width={150}
-              height={80}
+              width={120}
+              height={60}
               className="object-contain"
             />
           </div>
 
-          {/* Navigation Links - Center */}
-          <nav className="hidden md:flex">
+          {/* Desktop Navigation Links - Center */}
+          <nav className="hidden lg:flex">
             <ul className="flex items-center space-x-8">{navigations}</ul>
           </nav>
 
-          {/* Right Side - Language, Theme, Auth */}
-          <div className="flex items-center space-x-4">
+          {/* Desktop Right Side - Language, Theme, Auth */}
+          <div className="hidden lg:flex items-center space-x-4">
             {/* Language Selector */}
             <LanguageSelector />
 
@@ -51,14 +59,161 @@ const Navbar = () => {
 
             {/* Login Button */}
             <Button
-              className="rounded-full border border-scholarfrik-accent cursor-pointer text-scholarfrik-accent transition-all duration-200 px-6 py-2 font-medium"
+              className="rounded-full border border-scholarfrik-accent cursor-pointer text-scholarfrik-accent transition-all duration-300 px-6 py-2 font-medium hover:scale-105 hover:shadow-lg hover:bg-scholarfrik-accent hover:text-scholarfrik-primary"
               variant={"outline"}
             >
               {t("auth.login")}
             </Button>
           </div>
+
+          {/* Mobile Menu Button */}
+          <div className="lg:hidden flex items-center space-x-2">
+            {/* Mobile Language & Theme */}
+            <div className="flex items-center space-x-2">
+              <LanguageSelector />
+              <ThemeToggle />
+            </div>
+
+            <button
+              type="button"
+              className="inline-flex items-center justify-center rounded-md p-2 text-scholarfrik-white hover:text-scholarfrik-accent focus:outline-none focus:ring-2 focus:ring-inset focus:ring-scholarfrik-accent transition-all duration-300 hover:scale-110 hover:rotate-90"
+              onClick={() => setMobileMenuOpen(true)}
+            >
+              <span className="sr-only">Open main menu</span>
+              <Menu
+                className="block h-6 w-6 transition-transform duration-300"
+                aria-hidden="true"
+              />
+            </button>
+          </div>
         </div>
       </Container>
+
+      {/* Mobile Menu */}
+      <Transition.Root show={mobileMenuOpen} as={Fragment}>
+        <Dialog
+          as="div"
+          className="relative z-50 lg:hidden"
+          onClose={setMobileMenuOpen}
+        >
+          <Transition.Child
+            as={Fragment}
+            enter="ease-out duration-300"
+            enterFrom="opacity-0"
+            enterTo="opacity-100"
+            leave="ease-in duration-200"
+            leaveFrom="opacity-100"
+            leaveTo="opacity-0"
+          >
+            <div className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity" />
+          </Transition.Child>
+
+          <div className="fixed inset-0 overflow-hidden">
+            <div className="absolute inset-0 overflow-hidden">
+              <div className="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-10">
+                <Transition.Child
+                  as={Fragment}
+                  enter="transform transition ease-out duration-300"
+                  enterFrom="translate-x-full opacity-0"
+                  enterTo="translate-x-0 opacity-100"
+                  leave="transform transition ease-in duration-200"
+                  leaveFrom="translate-x-0 opacity-100"
+                  leaveTo="translate-x-full opacity-0"
+                >
+                  <Dialog.Panel className="pointer-events-auto w-screen max-w-md">
+                    <div className="flex h-full flex-col overflow-y-scroll bg-scholarfrik-primary-dark py-6 shadow-xl">
+                      <div className="px-4 sm:px-6">
+                        <div className="flex items-start justify-between">
+                          <div className="flex items-center space-x-3">
+                            <Image
+                              src={"/images/logo-africa-left.png"}
+                              alt="logo"
+                              width={100}
+                              height={50}
+                              className="object-contain"
+                            />
+                          </div>
+                          <div className="ml-3 flex h-7 items-center">
+                            <button
+                              type="button"
+                              className="rounded-md bg-scholarfrik-primary-dark text-scholarfrik-white hover:text-scholarfrik-accent focus:outline-none focus:ring-2 focus:ring-scholarfrik-accent"
+                              onClick={() => setMobileMenuOpen(false)}
+                            >
+                              <span className="sr-only">Close panel</span>
+                              <X className="h-6 w-6" aria-hidden="true" />
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="relative mt-6 flex-1 px-4 sm:px-6">
+                        {/* Mobile Navigation */}
+                        <nav className="space-y-6">
+                          <div className="space-y-2">
+                            {navigationLinks.map((link, index) => (
+                              <Link
+                                key={index}
+                                href={link.href}
+                                className="block px-3 py-2 rounded-md text-base font-medium text-scholarfrik-white hover:text-scholarfrik-accent hover:bg-scholarfrik-primary transition-all duration-200 hover:translate-x-1"
+                                onClick={() => setMobileMenuOpen(false)}
+                                style={{
+                                  animationDelay: `${index * 50}ms`,
+                                  animation: "fadeInUp 0.3s ease-out forwards",
+                                }}
+                              >
+                                {t(link.label.toLowerCase().replace(" ", "."))}
+                              </Link>
+                            ))}
+                          </div>
+                        </nav>
+
+                        {/* Mobile Auth Section */}
+                        <div className="mt-8 pt-6 border-t border-scholarfrik-gray-700">
+                          <div className="space-y-4">
+                            <Button
+                              className="w-full rounded-lg bg-scholarfrik-secondary hover:bg-scholarfrik-secondary-dark text-white px-6 py-3 font-medium transition-all duration-200 hover:scale-105 hover:shadow-lg"
+                              onClick={() => setMobileMenuOpen(false)}
+                            >
+                              {t("auth.login")}
+                            </Button>
+                            <Button
+                              variant="outline"
+                              className="w-full rounded-lg border border-scholarfrik-accent text-scholarfrik-accent hover:bg-scholarfrik-accent hover:text-scholarfrik-primary px-6 py-3 font-medium transition-all duration-200 hover:scale-105 hover:shadow-lg"
+                              onClick={() => setMobileMenuOpen(false)}
+                            >
+                              {t("auth.signup")}
+                            </Button>
+                          </div>
+                        </div>
+
+                        {/* Mobile Contact Info */}
+                        <div className="mt-8 pt-6 border-t border-scholarfrik-gray-700">
+                          <div className="space-y-3 text-sm">
+                            <div>
+                              <span className="text-scholarfrik-accent font-medium">
+                                Email:
+                              </span>
+                              <p className="text-gray-300">
+                                support@scholarfrik.com
+                              </p>
+                            </div>
+                            <div>
+                              <span className="text-scholarfrik-accent font-medium">
+                                Phone:
+                              </span>
+                              <p className="text-gray-300">+1-800-SCHOLAR</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </Dialog.Panel>
+                </Transition.Child>
+              </div>
+            </div>
+          </div>
+        </Dialog>
+      </Transition.Root>
     </div>
   );
 };
