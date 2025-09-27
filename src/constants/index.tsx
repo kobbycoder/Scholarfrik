@@ -10,19 +10,11 @@ export const navigationLinks: NavigationProps[] = [
     href: "/about",
   },
   {
-    label: "Community Feed",
-    href: "/community-feed",
-  },
-  {
-    label: "Create",
-    href: "/create",
-  },
-  {
-    label: "Programs",
-    href: "/programs",
-  },
-  {
     label: "Contact",
     href: "/contact",
+  },
+  {
+    label: "Blog",
+    href: "/blog",
   },
 ];

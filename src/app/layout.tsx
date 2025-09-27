@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
+import { ThemeProvider } from "@/contexts/ThemeContext";
+import { LanguageProvider } from "@/contexts/LanguageContext";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const poppins = Poppins({
+  variable: "--font-poppins",
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
 });
 
@@ -25,23 +23,25 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <div className="flex flex-col min-h-screen">
-          {/* navbar and children */}
-          <div className="flex flex-col flex-1">
-            <div>
-              <Navbar />
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${poppins.className} antialiased`}>
+        <ThemeProvider>
+          <LanguageProvider>
+            <div className="flex flex-col min-h-screen">
+              {/* navbar and children */}
+              <div className="flex flex-col flex-1">
+                <div>
+                  <Navbar />
+                </div>
+                <div>{children}</div>
+              </div>
+              {/* footer */}
+              <div>
+                <Footer />
+              </div>
             </div>
-            <div>{children}</div>
-          </div>
-          {/* footer */}
-          <div>
-            <Footer />
-          </div>
-        </div>
+          </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
