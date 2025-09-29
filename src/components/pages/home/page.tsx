@@ -1,6 +1,6 @@
 import { Input } from "@headlessui/react";
-import Container from "../shared/Container";
-import { Button } from "../ui/button";
+import Container from "../../shared/Container";
+import { Button } from "../../ui/button";
 import { Search } from "lucide-react";
 
 const HomePage = () => {

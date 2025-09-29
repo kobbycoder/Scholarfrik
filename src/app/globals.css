@@ -39,6 +39,7 @@ body {
 /* Dark mode styles */
 .dark body {
   background-color: #1a1a1a;
+  color: #f1f1f1;
 }
 
 /* Theme transitions */
