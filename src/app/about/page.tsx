@@ -1,5 +1,5 @@
-import AboutPageContent from "@/components/pages/AboutPageContent";
-import AboutPageHero from "@/components/pages/AboutPageHero";
+import AboutPageContent from "@/components/pages/about/AboutPageContent";
+import AboutPageHero from "@/components/pages/about/AboutPageHero";
 
 const page = () => {
   return (
