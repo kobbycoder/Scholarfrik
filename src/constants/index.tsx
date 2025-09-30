@@ -85,3 +85,26 @@ export const trendingCommunities: TrendingCommunitiesProps[] = [
     numberOfStudents: "7K",
   },
 ];
+
+export const qeustionsAndAnswers = [
+  {
+    quest: "Question One",
+    answer: "dfndfnedfw asdkfe sdkf asdf dsfae",
+  },
+  {
+    quest: "Question Two",
+    answer: "dfndfnedfw asdkfe sdkf asdf dsfae",
+  },
+  {
+    quest: "Question Three",
+    answer: "dfndfnedfw asdkfe sdkf asdf dsfae",
+  },
+  {
+    quest: "Question Four",
+    answer: "dfndfnedfw asdkfe sdkf asdf dsfae",
+  },
+  {
+    quest: "Question Five",
+    answer: "dfndfnedfw asdkfe sdkf asdf dsfae",
+  },
+];
