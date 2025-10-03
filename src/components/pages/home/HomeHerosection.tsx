@@ -15,7 +15,7 @@ const HomeHerosection = () => {
             <h1 className="text-2xl lg:text-5xl font-semibold tracking-tight">
               Join millions of liked minded students across Africa
             </h1>
-            <p className="text-lg font-medium">
+            <p className="lg:text-lg font-medium">
               Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolorem,
               quisquam! Rerum iste in enim.
             </p>

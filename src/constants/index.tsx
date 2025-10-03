@@ -108,3 +108,44 @@ export const qeustionsAndAnswers = [
     answer: "dfndfnedfw asdkfe sdkf asdf dsfae",
   },
 ];
+
+export const trendingCommunitiesWithImages = [
+  {
+    image: "/images/contact.jpg",
+    description:
+      "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Doloribus molestias fugit veritatis nostrum ad quam!",
+  },
+  {
+    image: "/images/african-people.jpg",
+    description:
+      "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Doloribus molestias fugit veritatis nostrum ad quam!",
+  },
+  {
+    image: "/images/contact.jpg",
+    description:
+      "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Doloribus molestias fugit veritatis nostrum ad quam!",
+  },
+  {
+    image: "/images/african-people.jpg",
+    description:
+      "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Doloribus molestias fugit veritatis nostrum ad quam!",
+  },
+];
+
+export const miniTestimonials = [
+  {
+    image: "/images/she-smiling.jpg",
+    name: "Lorem ipsum!",
+    course: "Engineer",
+  },
+  {
+    image: "/images/they-smashing.jpg",
+    name: "Lorem ipsum!",
+    course: "Digital marketer",
+  },
+  {
+    image: "/images/medium-girls.jpg",
+    name: "Lorem ipsum!",
+    course: "Sociologist",
+  },
+];
