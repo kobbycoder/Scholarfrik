@@ -1,5 +1,9 @@
-import HomePage from "@/components/pages/home/page";
+import HomeHerosection from "@/components/pages/home/HomeHerosection";
 
 export default function Home() {
-  return <HomePage />;
+  return (
+    <div>
+      <HomeHerosection />
+    </div>
+  );
 }
