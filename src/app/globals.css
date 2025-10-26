@@ -25,6 +25,21 @@
   --color-scholarfrik-gray-900: #171717;
 }
 
+/* Theme-aware text colors */
+:root {
+  --text-primary: #000000;
+  --text-secondary: #374151;
+  --text-on-dark: #ffffff;
+  --text-on-accent: #000000;
+}
+
+.dark {
+  --text-primary: #ffffff;
+  --text-secondary: #d1d5db;
+  --text-on-dark: #ffffff;
+  --text-on-accent: #000000;
+}
+
 /* Base styles for Scholafrik */
 html {
   scroll-behavior: smooth;
