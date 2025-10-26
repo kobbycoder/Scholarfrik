@@ -1,140 +1,108 @@
 import Container from "@/components/shared/Container";
-import { qeustionsAndAnswers } from "@/constants";
 import {
-  Button,
   Disclosure,
   DisclosureButton,
   DisclosurePanel,
-  Input,
-  Textarea,
 } from "@headlessui/react";
 import { ChevronDownIcon } from "lucide-react";
 import Image from "next/image";
 
 const ContactContent = () => {
+  const faqs = [
+    {
+      question: "How do I join Scholafrik?",
+      answer:
+        "Signing up for Scholafrik is easy! Simply click the 'Join Scholafrik' button on the homepage and create your account with your email and basic information. Our registration process takes less than 5 minutes.",
+    },
+    {
+      question: "Is Scholafrik only for African students?",
+      answer:
+        "While Scholafrik is designed to connect African students worldwide, our platform welcomes any student interested in building academic partnerships and networking with the African student community. We embrace diversity and cross-cultural learning.",
+    },
+    {
+      question: "How do I find study partners?",
+      answer:
+        "Use our search functionality to filter students by program, university, research interests, or location. You can then view their profiles, see their networking goals, and send them a connection request to start collaborating.",
+    },
+    {
+      question: "Are there any fees to use Scholafrik?",
+      answer:
+        "No! Scholafrik is completely free for students. Our mission is to make academic networking accessible to all African students, regardless of their financial situation.",
+    },
+    {
+      question: "Can I create or join study groups?",
+      answer:
+        "Absolutely! You can create your own study group or join existing ones through our platform. Study groups help you collaborate, share resources, and prepare for exams together.",
+    },
+    {
+      question: "How secure is my personal information?",
+      answer:
+        "We take your privacy seriously. Your personal information is encrypted and stored securely. You have full control over what information is visible to other students in your profile settings.",
+    },
+  ];
+
   return (
-    <div>
-      {/* top section */}
-      <div className="mt-5 lg:mt-10">
-        <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-3 lg:gap-6">
-            {/* frequent questions */}
-            <div>
-              <div className="bg-gray-50/10 rounded-2xl shadow p-3">
-                <div className="my-4 lg:my-8">
-                  <h1 className="text-xl lg:text-3xl font-semibold tracking-tight text-scholarfrik-secondary">
-                    Frequently Asked Questions
-                  </h1>
-                </div>
-                {qeustionsAndAnswers.map((faq, index) => (
-                  <Disclosure
-                    key={index}
-                    as="div"
-                    className="p-6"
-                    defaultOpen={false}
-                  >
-                    <DisclosureButton className="group flex w-full items-center justify-between">
-                      <span className="text-sm/6 font-medium text-white group-data-hover:text-white/80">
-                        {faq.quest}
-                      </span>
-                      <ChevronDownIcon className="size-5 fill-white/60 group-data-hover:fill-white/50 group-data-open:rotate-180" />
-                    </DisclosureButton>
-                    <DisclosurePanel className="mt-2 text-sm/5 text-white/50">
-                      {faq.answer}
-                    </DisclosurePanel>
-                  </Disclosure>
-                ))}
-              </div>
+    <div className="bg-scholarfrik-primary py-8 lg:py-12">
+      <Container>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+          {/* FAQs Section */}
+          <div>
+            <div className="mb-6 lg:mb-8">
+              <h2
+                className="text-2xl lg:text-3xl font-semibold tracking-tight"
+                style={{ color: "var(--text-on-dark)" }}
+              >
+                Frequently Asked Questions
+              </h2>
+              <p
+                className="mt-2 text-base"
+                style={{ color: "var(--text-on-dark)" }}
+              >
+                Find answers to common questions about Scholafrik
+              </p>
             </div>
-
-            {/* form */}
-            <div>
-              <div className="my-4">
-                <h1 className="text-xl font-semibold text-scholarfrik-secondary">
-                  Any Questions for Us?
-                </h1>
-              </div>
-              <form action="#" className="flex flex-col space-y-4">
-                {/* name */}
-                <Input
-                  placeholder="Enter your name"
-                  className={"h-[45px] rounded pl-3 border focus:border-none"}
-                />
-                {/* email */}
-                <Input
-                  placeholder="Enter your email"
-                  type="email"
-                  className={"h-[45px] rounded pl-3 border focus:border-none"}
-                />
-                {/* header */}
-                <Input
-                  placeholder="Message header"
-                  className={"h-[45px] rounded pl-3 border focus:border-none"}
-                />
-                {/* message body */}
-                <Textarea
-                  placeholder="Leave your message here"
-                  rows={5}
-                  className={"rounded pl-3 border focus:border-none"}
-                />
-                {/* submit button */}
-                <Button
-                  className={
-                    "h-[45px] rounded bg-scholarfrik-secondary hover:bg-scholarfrik-secondary-dark cursor-pointer"
-                  }
-                >
-                  Send mail
-                </Button>
-              </form>
-            </div>
-          </div>
-        </Container>
-      </div>
-
-      {/* bottom section */}
-      <div className="my-5 lg:my-10">
-        <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-8">
-            {/* image */}
-            <div>
-              <Image
-                src={"/images/african-people.jpg"}
-                alt="africans"
-                width={650}
-                height={400}
-                className="object-cover rounded shadow"
-              />
-            </div>
-            {/* benefits */}
-
-            <div className="bg-gray-50/10 rounded-2xl shadow p-3">
-              <div className="mb-4 lg:mb-6">
-                <h1 className="text-xl lg:text-3xl font-semibold tracking-tight text-scholarfrik-secondary">
-                  Benefits and What we do?
-                </h1>
-              </div>
-              {qeustionsAndAnswers.map((faq, index) => (
+            <div className="space-y-2 bg-white/5 backdrop-blur-sm rounded-2xl shadow-lg p-2">
+              {faqs.map((faq) => (
                 <Disclosure
-                  key={index}
+                  key={faq.question}
                   as="div"
-                  className="p-6"
-                  defaultOpen={false}
+                  className="p-4 mb-2 bg-scholarfrik-secondary-dark rounded-xl"
                 >
                   <DisclosureButton className="group flex w-full items-center justify-between">
-                    <span className="text-sm/6 font-medium text-white group-data-hover:text-white/80">
-                      {faq.quest}
+                    <span
+                      className="text-sm lg:text-base font-medium"
+                      style={{ color: "var(--text-on-dark)" }}
+                    >
+                      {faq.question}
                     </span>
-                    <ChevronDownIcon className="size-5 fill-white/60 group-data-hover:fill-white/50 group-data-open:rotate-180" />
+                    <ChevronDownIcon
+                      className="size-5"
+                      style={{ color: "var(--text-on-dark)" }}
+                    />
                   </DisclosureButton>
-                  <DisclosurePanel className="mt-2 text-sm/5 text-white/50">
+                  <DisclosurePanel
+                    className="mt-2 text-sm/6"
+                    style={{ color: "var(--text-on-dark)" }}
+                  >
                     {faq.answer}
                   </DisclosurePanel>
                 </Disclosure>
               ))}
             </div>
           </div>
-        </Container>
-      </div>
+
+          {/* Image Section */}
+          <div className="relative">
+            <Image
+              src={"/images/african-people.jpg"}
+              alt="African students networking"
+              width={650}
+              height={800}
+              className="object-cover rounded-2xl shadow-2xl h-full w-full"
+            />
+          </div>
+        </div>
+      </Container>
     </div>
   );
 };
