@@ -11,6 +11,7 @@ import {
   Target,
 } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 const HomeContent = () => {
   const featuredStudents = [
@@ -330,14 +331,18 @@ const HomeContent = () => {
             academic partnerships across the continent.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-white text-scholarfrik-primary px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors duration-300 flex items-center justify-center gap-2">
-              <Users className="h-5 w-5" />
-              Join Scholafrik
-            </button>
-            <button className="border-2 border-gray-900 dark:border-white text-gray-900 dark:text-white px-8 py-3 rounded-full font-semibold hover:bg-gray-900 dark:hover:bg-white hover:text-white dark:hover:text-scholarfrik-primary transition-colors duration-300 flex items-center justify-center gap-2">
-              <Share2 className="h-5 w-5" />
-              Find Study Groups
-            </button>
+            <Link href="/signup">
+              <button className="bg-white text-scholarfrik-primary px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors duration-300 flex items-center justify-center gap-2">
+                <Users className="h-5 w-5" />
+                Join Scholafrik
+              </button>
+            </Link>
+            <Link href="/signup">
+              <button className="border-2 border-gray-900 dark:border-white text-gray-900 dark:text-white px-8 py-3 rounded-full font-semibold hover:bg-gray-900 dark:hover:bg-white hover:text-white dark:hover:text-scholarfrik-primary transition-colors duration-300 flex items-center justify-center gap-2">
+                <Share2 className="h-5 w-5" />
+                Find Study Groups
+              </button>
+            </Link>
           </div>
         </div>
       </Container>

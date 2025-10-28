@@ -8,11 +8,13 @@ import Container from "./Container";
 import ThemeToggle from "./ThemeToggle";
 import LanguageSelector from "./LanguageSelector";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useAuth } from "@/contexts/AuthContext";
 import { Dialog, Transition } from "@headlessui/react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, User, LogOut } from "lucide-react";
 
 const Navbar = () => {
   const { t } = useLanguage();
+  const { user, isAuthenticated, logout } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navigations = navigationLinks.map((link, index) => (
@@ -57,13 +59,41 @@ const Navbar = () => {
             {/* Theme Toggle */}
             <ThemeToggle />
 
-            {/* Login Button */}
-            <Button
-              className="rounded-full border border-scholarfrik-accent cursor-pointer text-scholarfrik-accent transition-all duration-300 px-6 py-2 font-medium hover:scale-105 hover:shadow-lg hover:bg-scholarfrik-accent hover:text-scholarfrik-primary"
-              variant={"outline"}
-            >
-              {t("auth.login")}
-            </Button>
+            {/* Auth Section */}
+            {isAuthenticated ? (
+              <div className="flex items-center space-x-3">
+                <div className="flex items-center space-x-2 text-scholarfrik-white">
+                  <User className="h-4 w-4" />
+                  <span className="text-sm font-medium">
+                    {user?.firstName} {user?.lastName}
+                  </span>
+                </div>
+                <Button
+                  onClick={logout}
+                  className="rounded-full border border-scholarfrik-accent cursor-pointer text-scholarfrik-accent transition-all duration-300 px-4 py-2 font-medium hover:scale-105 hover:shadow-lg hover:bg-scholarfrik-accent hover:text-scholarfrik-primary"
+                  variant={"outline"}
+                >
+                  <LogOut className="h-4 w-4 mr-1" />
+                  Logout
+                </Button>
+              </div>
+            ) : (
+              <div className="flex items-center space-x-3">
+                <Link href="/login">
+                  <Button
+                    className="rounded-full border border-scholarfrik-accent cursor-pointer text-scholarfrik-accent transition-all duration-300 px-6 py-2 font-medium hover:scale-105 hover:shadow-lg hover:bg-scholarfrik-accent hover:text-scholarfrik-primary"
+                    variant={"outline"}
+                  >
+                    {t("auth.login")}
+                  </Button>
+                </Link>
+                <Link href="/signup">
+                  <Button className="rounded-full bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 cursor-pointer text-white transition-all duration-300 px-6 py-2 font-medium hover:scale-105 hover:shadow-lg">
+                    {t("auth.signup")}
+                  </Button>
+                </Link>
+              </div>
+            )}
           </div>
 
           {/* Mobile Menu Button */}
@@ -169,21 +199,54 @@ const Navbar = () => {
 
                         {/* Mobile Auth Section */}
                         <div className="mt-8 pt-6 border-t border-scholarfrik-gray-700">
-                          <div className="space-y-4">
-                            <Button
-                              className="w-full rounded-lg bg-scholarfrik-secondary hover:bg-scholarfrik-secondary-dark text-white px-6 py-3 font-medium transition-all duration-200 hover:scale-105 hover:shadow-lg"
-                              onClick={() => setMobileMenuOpen(false)}
-                            >
-                              {t("auth.login")}
-                            </Button>
-                            <Button
-                              variant="outline"
-                              className="w-full rounded-lg border border-scholarfrik-accent text-scholarfrik-accent hover:bg-scholarfrik-accent hover:text-scholarfrik-primary px-6 py-3 font-medium transition-all duration-200 hover:scale-105 hover:shadow-lg"
-                              onClick={() => setMobileMenuOpen(false)}
-                            >
-                              {t("auth.signup")}
-                            </Button>
-                          </div>
+                          {isAuthenticated ? (
+                            <div className="space-y-4">
+                              <div className="flex items-center space-x-3 text-scholarfrik-white">
+                                <User className="h-5 w-5" />
+                                <div>
+                                  <p className="font-medium">
+                                    {user?.firstName} {user?.lastName}
+                                  </p>
+                                  <p className="text-sm text-gray-300">
+                                    {user?.email}
+                                  </p>
+                                </div>
+                              </div>
+                              <Button
+                                onClick={() => {
+                                  logout();
+                                  setMobileMenuOpen(false);
+                                }}
+                                variant="outline"
+                                className="w-full rounded-lg border border-scholarfrik-accent text-scholarfrik-accent hover:bg-scholarfrik-accent hover:text-scholarfrik-primary px-6 py-3 font-medium transition-all duration-200 hover:scale-105 hover:shadow-lg"
+                              >
+                                <LogOut className="h-4 w-4 mr-2" />
+                                Logout
+                              </Button>
+                            </div>
+                          ) : (
+                            <div className="space-y-4">
+                              <Link
+                                href="/login"
+                                onClick={() => setMobileMenuOpen(false)}
+                              >
+                                <Button className="w-full rounded-lg bg-scholarfrik-secondary hover:bg-scholarfrik-secondary-dark text-white px-6 py-3 font-medium transition-all duration-200 hover:scale-105 hover:shadow-lg">
+                                  {t("auth.login")}
+                                </Button>
+                              </Link>
+                              <Link
+                                href="/signup"
+                                onClick={() => setMobileMenuOpen(false)}
+                              >
+                                <Button
+                                  variant="outline"
+                                  className="w-full rounded-lg border border-scholarfrik-accent text-scholarfrik-accent hover:bg-scholarfrik-accent hover:text-scholarfrik-primary px-6 py-3 font-medium transition-all duration-200 hover:scale-105 hover:shadow-lg"
+                                >
+                                  {t("auth.signup")}
+                                </Button>
+                              </Link>
+                            </div>
+                          )}
                         </div>
 
                         {/* Mobile Contact Info */}

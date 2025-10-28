@@ -1,6 +1,7 @@
 import Container from "@/components/shared/Container";
 import { ArrowRight, Star } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 const HomeHerosection = () => {
   return (
@@ -33,7 +34,10 @@ const HomeHerosection = () => {
               </p>
               <div className="flex items-center gap-3">
                 {/* Custom Connected Button */}
-                <button className="relative group cursor-pointer focus:outline-none">
+                <Link
+                  href="/signup"
+                  className="relative group cursor-pointer focus:outline-none"
+                >
                   <div className="relative flex items-center">
                     {/* Text container with tail */}
                     <div
@@ -52,7 +56,7 @@ const HomeHerosection = () => {
                       />
                     </div>
                   </div>
-                </button>
+                </Link>
               </div>
             </div>
 

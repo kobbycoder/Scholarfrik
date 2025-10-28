@@ -5,6 +5,7 @@ import Navbar from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { LanguageProvider } from "@/contexts/LanguageContext";
+import { AuthProvider } from "@/contexts/AuthContext";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -27,19 +28,21 @@ export default function RootLayout({
       <body className={`${poppins.className} antialiased`}>
         <ThemeProvider>
           <LanguageProvider>
-            <div className="flex flex-col min-h-screen">
-              {/* navbar and children */}
-              <div className="flex flex-col flex-1">
-                <div>
-                  <Navbar />
+            <AuthProvider>
+              <div className="flex flex-col min-h-screen">
+                {/* navbar and children */}
+                <div className="flex flex-col flex-1">
+                  <div>
+                    <Navbar />
+                  </div>
+                  <div>{children}</div>
                 </div>
-                <div>{children}</div>
+                {/* footer */}
+                <div>
+                  <Footer />
+                </div>
               </div>
-              {/* footer */}
-              <div>
-                <Footer />
-              </div>
-            </div>
+            </AuthProvider>
           </LanguageProvider>
         </ThemeProvider>
       </body>
