@@ -224,19 +224,19 @@ export default function FAQPage() {
               Still Have Questions?
             </h3>
             <p className="text-white/90 mb-6 max-w-2xl mx-auto">
-              Can&apos;t find what you&apos;re looking for? Our support team is here to
-              help you get the most out of Scholarfrik.
+              Can&apos;t find what you&apos;re looking for? Our support team is
+              here to help you get the most out of Scholarfrik.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
                 href="/contact"
-                className="bg-white text-scholarfrik-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
+                className="bg-white text-scholarfrik-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors cursor-pointer"
               >
                 Contact Support
               </a>
               <a
                 href="mailto:support@scholarfrik.com"
-                className="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-scholarfrik-primary transition-colors"
+                className="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-scholarfrik-primary transition-colors cursor-pointer"
               >
                 Email Us
               </a>

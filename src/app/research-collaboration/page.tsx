@@ -176,14 +176,14 @@ export default function ResearchCollaborationPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/signup"
-                className="bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white px-8 py-3 rounded-lg font-semibold transition-colors flex items-center justify-center gap-2"
+                className="bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white px-8 py-3 rounded-lg font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Plus className="h-5 w-5" />
                 Start Research Project
               </Link>
               <Link
                 href="/signup"
-                className="border-2 border-scholarfrik-accent text-scholarfrik-accent hover:bg-scholarfrik-accent hover:text-white px-8 py-3 rounded-lg font-semibold transition-colors flex items-center justify-center gap-2"
+                className="border-2 border-scholarfrik-accent text-scholarfrik-accent hover:bg-scholarfrik-accent hover:text-white px-8 py-3 rounded-lg font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Search className="h-5 w-5" />
                 Find Collaborators
@@ -348,7 +348,7 @@ export default function ResearchCollaborationPage() {
                       className={`w-full py-2 px-4 rounded-lg font-medium transition-colors ${
                         project.isFull
                           ? "bg-gray-300 dark:bg-gray-600 text-gray-500 dark:text-gray-400 cursor-not-allowed"
-                          : "bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white"
+                          : "bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white cursor-pointer"
                       }`}
                     >
                       {project.isFull ? "Project Full" : "Express Interest"}
@@ -440,9 +440,9 @@ export default function ResearchCollaborationPage() {
                     &quot;Cross-continental research partnership&quot;
                   </h4>
                   <p className="text-gray-600 dark:text-gray-300 text-sm mb-2">
-                    &quot;Through Scholarfrik, I connected with AI researchers across
-                    Africa. Our collaborative project secured $500K in funding
-                    and is now impacting healthcare delivery.&quot;
+                    &quot;Through Scholarfrik, I connected with AI researchers
+                    across Africa. Our collaborative project secured $500K in
+                    funding and is now impacting healthcare delivery.&quot;
                   </p>
                   <p className="text-sm text-gray-500 dark:text-gray-400">
                     - Prof. Aisha Mbeki, University of Cape Town
@@ -464,13 +464,13 @@ export default function ResearchCollaborationPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/signup"
-                className="bg-white text-scholarfrik-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
+                className="bg-white text-scholarfrik-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors cursor-pointer"
               >
                 Join Research Network
               </Link>
               <Link
                 href="/contact"
-                className="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-scholarfrik-primary transition-colors"
+                className="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-scholarfrik-primary transition-colors cursor-pointer"
               >
                 Learn More
               </Link>

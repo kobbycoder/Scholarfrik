@@ -8,14 +8,21 @@ import Container from "./Container";
 import ThemeToggle from "./ThemeToggle";
 import LanguageSelector from "./LanguageSelector";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { useAuth } from "@/contexts/AuthContext";
-import { Dialog, Transition } from "@headlessui/react";
-import { Menu, X, User, LogOut } from "lucide-react";
+import { useSession, signOut } from "next-auth/react";
+import { Dialog, Transition, Menu as HeadlessMenu } from "@headlessui/react";
+import { Menu, X, LogOut, LayoutDashboard, ChevronDown } from "lucide-react";
 
 const Navbar = () => {
   const { t } = useLanguage();
-  const { user, isAuthenticated, logout } = useAuth();
+  const { data: session, status } = useSession();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const isAuthenticated = status === "authenticated";
+  const user = session?.user;
+
+  const handleLogout = async () => {
+    await signOut({ callbackUrl: "/" });
+  };
 
   const navigations = navigationLinks.map((link, index) => (
     <Link
@@ -61,22 +68,95 @@ const Navbar = () => {
 
             {/* Auth Section */}
             {isAuthenticated ? (
-              <div className="flex items-center space-x-3">
-                <div className="flex items-center space-x-2 text-scholarfrik-white">
-                  <User className="h-4 w-4" />
-                  <span className="text-sm font-medium">
-                    {user?.firstName} {user?.lastName}
-                  </span>
-                </div>
-                <Button
-                  onClick={logout}
-                  className="rounded-full border border-scholarfrik-accent cursor-pointer text-scholarfrik-accent transition-all duration-300 px-4 py-2 font-medium hover:scale-105 hover:shadow-lg hover:bg-scholarfrik-accent hover:text-scholarfrik-primary"
-                  variant={"outline"}
+              <HeadlessMenu as="div" className="relative">
+                <HeadlessMenu.Button className="flex items-center space-x-2 rounded-full bg-scholarfrik-secondary/20 hover:bg-scholarfrik-secondary/30 px-3 py-2 transition-all duration-300 hover:shadow-lg group">
+                  {/* Avatar */}
+                  <div className="h-8 w-8 rounded-full bg-scholarfrik-accent flex items-center justify-center text-white font-semibold text-sm ring-2 ring-scholarfrik-accent/20 group-hover:ring-scholarfrik-accent/40 transition-all duration-300">
+                    {user?.image ? (
+                      <Image
+                        src={user.image}
+                        alt={user?.name || "User"}
+                        width={32}
+                        height={32}
+                        className="rounded-full"
+                      />
+                    ) : (
+                      <span>
+                        {user?.name
+                          ?.split(" ")
+                          .map((n) => n[0])
+                          .join("")
+                          .toUpperCase()
+                          .slice(0, 2) ||
+                          user?.email?.[0].toUpperCase() ||
+                          "U"}
+                      </span>
+                    )}
+                  </div>
+                  {/* User Name */}
+                  <div className="hidden md:flex items-center space-x-1">
+                    <span className="text-sm font-medium text-scholarfrik-white">
+                      {user?.name?.split(" ")[0] || user?.email?.split("@")[0]}
+                    </span>
+                    <ChevronDown className="h-4 w-4 text-scholarfrik-white group-hover:text-scholarfrik-accent transition-colors duration-300" />
+                  </div>
+                </HeadlessMenu.Button>
+
+                <Transition
+                  as={Fragment}
+                  enter="transition ease-out duration-200"
+                  enterFrom="transform opacity-0 scale-95"
+                  enterTo="transform opacity-100 scale-100"
+                  leave="transition ease-in duration-150"
+                  leaveFrom="transform opacity-100 scale-100"
+                  leaveTo="transform opacity-0 scale-95"
                 >
-                  <LogOut className="h-4 w-4 mr-1" />
-                  Logout
-                </Button>
-              </div>
+                  <HeadlessMenu.Items className="absolute right-0 mt-2 w-56 origin-top-right rounded-xl bg-white dark:bg-gray-800 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none overflow-hidden">
+                    <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
+                      <p className="text-sm font-medium text-gray-900 dark:text-white">
+                        {user?.name || "User"}
+                      </p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
+                        {user?.email}
+                      </p>
+                    </div>
+
+                    <div className="py-1">
+                      <HeadlessMenu.Item>
+                        {({ active }) => (
+                          <Link
+                            href="/dashboard"
+                            className={`${
+                              active
+                                ? "bg-scholarfrik-accent/10 text-scholarfrik-accent"
+                                : "text-gray-700 dark:text-gray-300"
+                            } flex items-center px-4 py-2 text-sm transition-colors duration-150`}
+                          >
+                            <LayoutDashboard className="h-4 w-4 mr-3" />
+                            Dashboard
+                          </Link>
+                        )}
+                      </HeadlessMenu.Item>
+
+                      <HeadlessMenu.Item>
+                        {({ active }) => (
+                          <button
+                            onClick={handleLogout}
+                            className={`${
+                              active
+                                ? "bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400"
+                                : "text-gray-700 dark:text-gray-300"
+                            } flex items-center w-full px-4 py-2 text-sm transition-colors duration-150`}
+                          >
+                            <LogOut className="h-4 w-4 mr-3" />
+                            Logout
+                          </button>
+                        )}
+                      </HeadlessMenu.Item>
+                    </div>
+                  </HeadlessMenu.Items>
+                </Transition>
+              </HeadlessMenu>
             ) : (
               <div className="flex items-center space-x-3">
                 <Link href="/login">
@@ -201,24 +281,57 @@ const Navbar = () => {
                         <div className="mt-8 pt-6 border-t border-scholarfrik-gray-700">
                           {isAuthenticated ? (
                             <div className="space-y-4">
-                              <div className="flex items-center space-x-3 text-scholarfrik-white">
-                                <User className="h-5 w-5" />
-                                <div>
-                                  <p className="font-medium">
-                                    {user?.firstName} {user?.lastName}
+                              <div className="flex items-center space-x-3 text-scholarfrik-white bg-scholarfrik-secondary/20 rounded-lg p-3">
+                                {/* Avatar */}
+                                <div className="h-10 w-10 rounded-full bg-scholarfrik-accent flex items-center justify-center text-white font-semibold flex-shrink-0">
+                                  {user?.image ? (
+                                    <Image
+                                      src={user.image}
+                                      alt={user?.name || "User"}
+                                      width={40}
+                                      height={40}
+                                      className="rounded-full"
+                                    />
+                                  ) : (
+                                    <span>
+                                      {user?.name
+                                        ?.split(" ")
+                                        .map((n) => n[0])
+                                        .join("")
+                                        .toUpperCase()
+                                        .slice(0, 2) ||
+                                        user?.email?.[0].toUpperCase() ||
+                                        "U"}
+                                    </span>
+                                  )}
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                  <p className="font-medium truncate">
+                                    {user?.name || "User"}
                                   </p>
-                                  <p className="text-sm text-gray-300">
+                                  <p className="text-sm text-gray-300 truncate">
                                     {user?.email}
                                   </p>
                                 </div>
                               </div>
+
+                              <Link
+                                href="/dashboard"
+                                onClick={() => setMobileMenuOpen(false)}
+                              >
+                                <Button className="w-full rounded-lg bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white px-6 py-3 font-medium transition-all duration-200 hover:scale-105 hover:shadow-lg">
+                                  <LayoutDashboard className="h-4 w-4 mr-2" />
+                                  Dashboard
+                                </Button>
+                              </Link>
+
                               <Button
                                 onClick={() => {
-                                  logout();
+                                  handleLogout();
                                   setMobileMenuOpen(false);
                                 }}
                                 variant="outline"
-                                className="w-full rounded-lg border border-scholarfrik-accent text-scholarfrik-accent hover:bg-scholarfrik-accent hover:text-scholarfrik-primary px-6 py-3 font-medium transition-all duration-200 hover:scale-105 hover:shadow-lg"
+                                className="w-full rounded-lg border border-red-400 text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 px-6 py-3 font-medium transition-all duration-200 hover:scale-105 hover:shadow-lg"
                               >
                                 <LogOut className="h-4 w-4 mr-2" />
                                 Logout

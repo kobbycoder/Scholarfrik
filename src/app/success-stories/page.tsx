@@ -290,7 +290,7 @@ export default function SuccessStoriesPage() {
                     </div>
 
                     {/* Action Button */}
-                    <button className="w-full bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white py-2 px-4 rounded-lg font-medium transition-colors flex items-center justify-center gap-2">
+                    <button className="w-full bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white py-2 px-4 rounded-lg font-medium transition-colors flex items-center justify-center gap-2 cursor-pointer">
                       <ExternalLink className="h-4 w-4" />
                       Read Full Story
                     </button>
@@ -358,7 +358,7 @@ export default function SuccessStoriesPage() {
             </p>
             <Link
               href="/signup"
-              className="bg-white text-scholarfrik-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors inline-flex items-center gap-2"
+              className="bg-white text-scholarfrik-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors inline-flex items-center gap-2 cursor-pointer"
             >
               <Star className="h-5 w-5" />
               Share Your Story
@@ -377,13 +377,13 @@ export default function SuccessStoriesPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/signup"
-                className="bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white px-8 py-3 rounded-lg font-semibold transition-colors"
+                className="bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white px-8 py-3 rounded-lg font-semibold transition-colors cursor-pointer"
               >
                 Join Scholarfrik
               </Link>
               <Link
                 href="/contact"
-                className="border-2 border-scholarfrik-accent text-scholarfrik-accent hover:bg-scholarfrik-accent hover:text-white px-8 py-3 rounded-lg font-semibold transition-colors"
+                className="border-2 border-scholarfrik-accent text-scholarfrik-accent hover:bg-scholarfrik-accent hover:text-white px-8 py-3 rounded-lg font-semibold transition-colors cursor-pointer"
               >
                 Learn More
               </Link>

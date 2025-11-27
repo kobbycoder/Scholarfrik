@@ -1,25 +1,71 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Mail, RefreshCw } from "lucide-react";
+import { Mail, RefreshCw, AlertCircle, CheckCircle } from "lucide-react";
 
-export default function VerifyEmailPage() {
+export default function VerifyEmailPendingPage() {
+  const searchParams = useSearchParams();
+  const [email, setEmail] = useState<string>("");
   const [isResending, setIsResending] = useState(false);
   const [emailSent, setEmailSent] = useState(false);
+  const [error, setError] = useState<string>("");
+
+  useEffect(() => {
+    const emailParam = searchParams.get("email");
+    if (emailParam) {
+      setEmail(emailParam);
+    }
+  }, [searchParams]);
 
   const handleResendEmail = async () => {
+    if (!email) {
+      setError("Email address is required. Please sign up again.");
+      return;
+    }
+
     setIsResending(true);
+    setError("");
+    setEmailSent(false);
 
-    // TODO: Implement actual resend logic
-    console.log("Resending verification email...");
+    try {
+      const response = await fetch("/api/auth/resend-verification", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email }),
+      });
 
-    // Simulate API call
-    setTimeout(() => {
-      setIsResending(false);
+      const data = await response.json();
+
+      if (!response.ok) {
+        if (data.code === "RATE_LIMITED") {
+          setError(
+            "Please wait a few minutes before requesting another email."
+          );
+        } else if (data.code === "ALREADY_VERIFIED") {
+          setError("Your email is already verified. You can log in now.");
+        } else {
+          setError(data.error || "Failed to resend email. Please try again.");
+        }
+        return;
+      }
+
       setEmailSent(true);
-    }, 2000);
+
+      // Reset success message after 5 seconds
+      setTimeout(() => {
+        setEmailSent(false);
+      }, 5000);
+    } catch (err) {
+      console.error("Resend email error:", err);
+      setError("Failed to resend email. Please try again later.");
+    } finally {
+      setIsResending(false);
+    }
   };
 
   return (
@@ -33,8 +79,11 @@ export default function VerifyEmailPage() {
           Check Your Email
         </h1>
         <p className="text-gray-600 dark:text-gray-300">
-          We&apos;ve sent a verification link to your email address
+          We&apos;ve sent a verification link to
         </p>
+        {email && (
+          <p className="text-scholarfrik-accent font-medium mt-1">{email}</p>
+        )}
       </div>
 
       <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-6 mb-6">
@@ -64,9 +113,9 @@ export default function VerifyEmailPage() {
 
           <Button
             onClick={handleResendEmail}
-            disabled={isResending}
+            disabled={isResending || !email}
             variant="outline"
-            className="w-full border border-scholarfrik-accent text-scholarfrik-accent hover:bg-scholarfrik-accent hover:text-white transition-all duration-300"
+            className="w-full border border-scholarfrik-accent text-scholarfrik-accent hover:bg-scholarfrik-accent hover:text-white transition-all duration-300 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isResending ? (
               <div className="flex items-center justify-center gap-2">
@@ -83,9 +132,23 @@ export default function VerifyEmailPage() {
 
           {emailSent && (
             <div className="mt-4 p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-              <p className="text-sm text-green-800 dark:text-green-200">
-                ✅ Verification email sent successfully!
-              </p>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-600 dark:text-green-400" />
+                <p className="text-sm text-green-800 dark:text-green-200">
+                  Verification email sent successfully!
+                </p>
+              </div>
+            </div>
+          )}
+
+          {error && (
+            <div className="mt-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
+              <div className="flex items-start gap-2">
+                <AlertCircle className="h-4 w-4 text-red-600 dark:text-red-400 mt-0.5 flex-shrink-0" />
+                <p className="text-sm text-red-800 dark:text-red-200">
+                  {error}
+                </p>
+              </div>
             </div>
           )}
         </div>
@@ -110,8 +173,8 @@ export default function VerifyEmailPage() {
             Need Help?
           </h4>
           <p className="text-xs text-gray-600 dark:text-gray-300 mb-3">
-            If you&apos;re having trouble verifying your email, contact our support
-            team
+            If you&apos;re having trouble verifying your email, contact our
+            support team
           </p>
           <Link
             href="/contact"

@@ -3,9 +3,11 @@ import { Poppins } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
+import Modal from "@/components/modal/Modal";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { AuthProvider } from "@/contexts/AuthContext";
+import { SessionProvider } from "@/components/providers/SessionProvider";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -26,25 +28,29 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${poppins.className} antialiased`}>
-        <ThemeProvider>
-          <LanguageProvider>
-            <AuthProvider>
-              <div className="flex flex-col min-h-screen">
-                {/* navbar and children */}
-                <div className="flex flex-col flex-1">
-                  <div>
-                    <Navbar />
+        <SessionProvider>
+          <ThemeProvider>
+            <LanguageProvider>
+              <AuthProvider>
+                <div className="flex flex-col min-h-screen">
+                  {/* navbar and children */}
+                  <div className="flex flex-col flex-1">
+                    <div>
+                      <Navbar />
+                    </div>
+                    <div>{children}</div>
                   </div>
-                  <div>{children}</div>
+                  {/* footer */}
+                  <div>
+                    <Footer />
+                  </div>
                 </div>
-                {/* footer */}
-                <div>
-                  <Footer />
-                </div>
-              </div>
-            </AuthProvider>
-          </LanguageProvider>
-        </ThemeProvider>
+                {/* Global Modal */}
+                <Modal />
+              </AuthProvider>
+            </LanguageProvider>
+          </ThemeProvider>
+        </SessionProvider>
       </body>
     </html>
   );

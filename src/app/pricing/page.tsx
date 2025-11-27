@@ -183,7 +183,7 @@ export default function PricingPage() {
 
               <Link
                 href="/signup"
-                className="w-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 py-3 px-6 rounded-lg font-semibold hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors text-center block"
+                className="w-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 py-3 px-6 rounded-lg font-semibold hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors text-center block cursor-pointer"
               >
                 Get Started Free
               </Link>
@@ -238,7 +238,7 @@ export default function PricingPage() {
 
               <Link
                 href="/signup?plan=premium"
-                className="w-full bg-white text-scholarfrik-primary py-3 px-6 rounded-lg font-semibold hover:bg-gray-100 transition-colors text-center block"
+                className="w-full bg-white text-scholarfrik-primary py-3 px-6 rounded-lg font-semibold hover:bg-gray-100 transition-colors text-center block cursor-pointer"
               >
                 Start Premium Trial
               </Link>
@@ -339,8 +339,8 @@ export default function PricingPage() {
                 </h3>
                 <p className="text-gray-600 dark:text-gray-300 text-sm">
                   Yes, you can cancel your premium subscription at any time.
-                  You&apos;ll continue to have access to premium features until the
-                  end of your billing period.
+                  You&apos;ll continue to have access to premium features until
+                  the end of your billing period.
                 </p>
               </div>
               <div>
@@ -385,13 +385,13 @@ export default function PricingPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/signup"
-                className="bg-white text-scholarfrik-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
+                className="bg-white text-scholarfrik-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors cursor-pointer"
               >
                 Start Free Today
               </Link>
               <Link
                 href="/signup?plan=premium"
-                className="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-scholarfrik-primary transition-colors"
+                className="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-scholarfrik-primary transition-colors cursor-pointer"
               >
                 Try Premium Free
               </Link>

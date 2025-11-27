@@ -1,22 +1,61 @@
 "use client";
 
-import { useAuth } from "@/contexts/AuthContext";
+import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Container from "@/components/shared/Container";
 import { User, GraduationCap, MapPin, Calendar } from "lucide-react";
 
+interface UserProfile {
+  id: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  fullName: string;
+  program: string;
+  university: string;
+  location: string;
+  year: string;
+  profilePicture?: string;
+  bio?: string;
+}
+
 export default function DashboardPage() {
-  const { user, isAuthenticated, isLoading } = useAuth();
+  const { data: session, status } = useSession();
   const router = useRouter();
+  const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!isLoading && !isAuthenticated) {
+    if (status === "unauthenticated") {
       router.push("/login");
     }
-  }, [isAuthenticated, isLoading, router]);
+  }, [status, router]);
 
-  if (isLoading) {
+  useEffect(() => {
+    if (status === "authenticated" && session?.user) {
+      fetchUserProfile();
+    }
+  }, [status, session]);
+
+  const fetchUserProfile = async () => {
+    try {
+      const response = await fetch("/api/user/profile");
+      if (!response.ok) throw new Error("Failed to fetch profile");
+
+      const data = await response.json();
+
+      if (data.user) {
+        setUserProfile(data.user);
+      }
+    } catch (error) {
+      console.error("Error fetching user profile:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (status === "loading" || loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
@@ -27,9 +66,35 @@ export default function DashboardPage() {
     );
   }
 
-  if (!isAuthenticated || !user) {
+  if (!session?.user) {
     return null;
   }
+
+  if (!userProfile) {
+    return (
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
+        <Container>
+          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8 text-center">
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+              Unable to Load Profile
+            </h2>
+            <p className="text-gray-600 dark:text-gray-300 mb-4">
+              We couldn&apos;t load your profile data. Please try refreshing the
+              page.
+            </p>
+            <button
+              onClick={() => globalThis.location.reload()}
+              className="bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white py-2 px-6 rounded-lg font-medium transition-colors"
+            >
+              Refresh Page
+            </button>
+          </div>
+        </Container>
+      </div>
+    );
+  }
+
+  const user = userProfile;
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
@@ -79,7 +144,7 @@ export default function DashboardPage() {
                       Program
                     </p>
                     <p className="font-medium text-gray-900 dark:text-white">
-                      {user.program}
+                      {user.program || "Not specified"}
                     </p>
                   </div>
                 </div>
@@ -93,7 +158,7 @@ export default function DashboardPage() {
                       Location
                     </p>
                     <p className="font-medium text-gray-900 dark:text-white">
-                      {user.location}
+                      {user.location || "Not specified"}
                     </p>
                   </div>
                 </div>
@@ -105,7 +170,7 @@ export default function DashboardPage() {
                       Academic Year
                     </p>
                     <p className="font-medium text-gray-900 dark:text-white">
-                      {user.year}
+                      {user.year || "Not specified"}
                     </p>
                   </div>
                 </div>
@@ -125,7 +190,7 @@ export default function DashboardPage() {
               <p className="text-gray-600 dark:text-gray-300 text-sm mb-4">
                 Connect with students in your program or university
               </p>
-              <button className="w-full bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white py-2 px-4 rounded-lg font-medium transition-colors">
+              <button className="w-full bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white py-2 px-4 rounded-lg font-medium transition-colors cursor-pointer">
                 Start Searching
               </button>
             </div>
@@ -140,7 +205,7 @@ export default function DashboardPage() {
               <p className="text-gray-600 dark:text-gray-300 text-sm mb-4">
                 Join or create study groups for your courses
               </p>
-              <button className="w-full bg-scholarfrik-secondary hover:bg-scholarfrik-secondary/90 text-white py-2 px-4 rounded-lg font-medium transition-colors">
+              <button className="w-full bg-scholarfrik-secondary hover:bg-scholarfrik-secondary/90 text-white py-2 px-4 rounded-lg font-medium transition-colors cursor-pointer">
                 Browse Groups
               </button>
             </div>
@@ -155,7 +220,7 @@ export default function DashboardPage() {
               <p className="text-gray-600 dark:text-gray-300 text-sm mb-4">
                 Find research partners and academic mentors
               </p>
-              <button className="w-full bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg font-medium transition-colors">
+              <button className="w-full bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg font-medium transition-colors cursor-pointer">
                 Explore Research
               </button>
             </div>

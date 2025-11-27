@@ -166,14 +166,14 @@ export default function StudyGroupsPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/signup"
-                className="bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white px-8 py-3 rounded-lg font-semibold transition-colors flex items-center justify-center gap-2"
+                className="bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white px-8 py-3 rounded-lg font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Plus className="h-5 w-5" />
                 Create Study Group
               </Link>
               <Link
                 href="/signup"
-                className="border-2 border-scholarfrik-accent text-scholarfrik-accent hover:bg-scholarfrik-accent hover:text-white px-8 py-3 rounded-lg font-semibold transition-colors"
+                className="border-2 border-scholarfrik-accent text-scholarfrik-accent hover:bg-scholarfrik-accent hover:text-white px-8 py-3 rounded-lg font-semibold transition-colors cursor-pointer"
               >
                 Browse Groups
               </Link>
@@ -306,7 +306,7 @@ export default function StudyGroupsPage() {
                       className={`w-full py-2 px-4 rounded-lg font-medium transition-colors ${
                         group.isFull
                           ? "bg-gray-300 dark:bg-gray-600 text-gray-500 dark:text-gray-400 cursor-not-allowed"
-                          : "bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white"
+                          : "bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white cursor-pointer"
                       }`}
                     >
                       {group.isFull ? "Group Full" : "Join Group"}
@@ -376,7 +376,8 @@ export default function StudyGroupsPage() {
                 </div>
                 <div>
                   <h4 className="font-semibold text-gray-900 dark:text-white mb-2">
-                    &quot;Our CS study group helped me ace my algorithms exam!&quot;
+                    &quot;Our CS study group helped me ace my algorithms
+                    exam!&quot;
                   </h4>
                   <p className="text-gray-600 dark:text-gray-300 text-sm mb-2">
                     &quot;We met weekly to solve coding problems together. The
@@ -399,8 +400,8 @@ export default function StudyGroupsPage() {
                     Africa&quot;
                   </h4>
                   <p className="text-gray-600 dark:text-gray-300 text-sm mb-2">
-                    &quot;Sharing case studies and medical knowledge with students
-                    from different countries broadened my perspective
+                    &quot;Sharing case studies and medical knowledge with
+                    students from different countries broadened my perspective
                     significantly.&quot;
                   </p>
                   <p className="text-sm text-gray-500 dark:text-gray-400">
@@ -423,13 +424,13 @@ export default function StudyGroupsPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/signup"
-                className="bg-white text-scholarfrik-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
+                className="bg-white text-scholarfrik-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors cursor-pointer"
               >
                 Join Scholarfrik
               </Link>
               <Link
                 href="/contact"
-                className="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-scholarfrik-primary transition-colors"
+                className="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-scholarfrik-primary transition-colors cursor-pointer"
               >
                 Need Help?
               </Link>

@@ -5,6 +5,12 @@ import {
 } from "@/types";
 import { List } from "lucide-react";
 
+// API Base URL
+export const BASE_URL =
+  process.env.NODE_ENV === "production"
+    ? process.env.NEXT_PUBLIC_APP_URL || "https://scholarfrik.com"
+    : "http://localhost:3000";
+
 export const navigationLinks: NavigationProps[] = [
   {
     label: "Home",

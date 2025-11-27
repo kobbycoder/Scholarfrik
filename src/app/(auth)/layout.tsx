@@ -9,37 +9,31 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-scholarfrik-primary via-scholarfrik-primary-dark to-scholarfrik-secondary">
+    <div className="min-h-screen">
       <Container>
-        <div className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-md w-full space-y-8">
+        <div className="min-h-screen flex items-center justify-center py-12 sm:px-6 lg:px-8">
+          <div className="max-w-2xl w-full space-y-8">
             {/* Logo Section */}
             <div className="text-center">
-              <div className="flex justify-center mb-6">
+              <div className="flex justify-center mb-4 sm:mb-6">
                 <Image
                   src="/images/logo-africa-left-brown.png"
                   alt="Scholarfrik Logo"
-                  width={150}
-                  height={40}
-                  className="object-contain"
+                  width={120}
+                  height={32}
+                  className="object-contain sm:w-[150px] sm:h-[40px]"
                 />
               </div>
-              <h2 className="text-2xl font-bold text-white mb-2">
-                Welcome to Scholarfrik
-              </h2>
-              <p className="text-gray-300 text-sm">
-                Connect with African students worldwide
-              </p>
             </div>
 
             {/* Auth Form Container */}
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8">
+            <div className="bg-white dark:bg-black rounded-xl sm:rounded-2xl shadow-xl p-4 sm:p-6 md:p-8">
               {children}
             </div>
 
             {/* Footer */}
-            <div className="text-center">
-              <p className="text-gray-300 text-sm">
+            <div className="text-center px-4">
+              <p className="text-xs sm:text-sm">
                 By continuing, you agree to our{" "}
                 <a
                   href="/terms"
