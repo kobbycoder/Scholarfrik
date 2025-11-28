@@ -7,6 +7,7 @@ import { Button } from "../ui/button";
 import Container from "./Container";
 import ThemeToggle from "./ThemeToggle";
 import LanguageSelector from "./LanguageSelector";
+import NotificationDropdown from "../notifications/NotificationDropdown";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useSession, signOut } from "next-auth/react";
 import { Dialog, Transition, Menu as HeadlessMenu } from "@headlessui/react";
@@ -65,13 +66,16 @@ const Navbar = () => {
             <ul className="flex items-center space-x-8">{navigations}</ul>
           </nav>
 
-          {/* Desktop Right Side - Language, Theme, Auth */}
+          {/* Desktop Right Side - Language, Theme, Notifications, Auth */}
           <div className="hidden lg:flex items-center space-x-4">
             {/* Language Selector */}
             <LanguageSelector />
 
             {/* Theme Toggle */}
             <ThemeToggle />
+
+            {/* Notifications Bell (only when authenticated) */}
+            {isAuthenticated && <NotificationDropdown />}
 
             {/* Auth Section */}
             {isAuthenticated ? (

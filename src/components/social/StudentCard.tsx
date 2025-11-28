@@ -26,12 +26,14 @@ interface StudentCardProps {
     mutual_connections_count?: number;
     match_reason?: string;
   };
+  currentUserId?: string;
   isFollowing?: boolean;
   onFollowChange?: () => void;
 }
 
 export default function StudentCard({
   student,
+  currentUserId,
   isFollowing: initialFollowing = false,
   onFollowChange,
 }: StudentCardProps) {
@@ -130,28 +132,30 @@ export default function StudentCard({
                 </p>
               </div>
 
-              {/* Follow Button */}
-              <button
-                onClick={handleFollow}
-                disabled={loading}
-                className={`ml-3 flex items-center space-x-2 px-4 py-2 rounded-lg font-medium text-sm transition-all duration-300 ${
-                  isFollowing
-                    ? "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                    : "bg-scholarfrik-accent text-white hover:bg-scholarfrik-accent/90"
-                } ${loading ? "opacity-50 cursor-not-allowed" : ""}`}
-              >
-                {isFollowing ? (
-                  <>
-                    <UserCheck className="h-4 w-4" />
-                    <span>Following</span>
-                  </>
-                ) : (
-                  <>
-                    <UserPlus className="h-4 w-4" />
-                    <span>Follow</span>
-                  </>
-                )}
-              </button>
+              {/* Follow Button - Don't show for own profile */}
+              {currentUserId && currentUserId !== student.id && (
+                <button
+                  onClick={handleFollow}
+                  disabled={loading}
+                  className={`ml-3 flex items-center space-x-2 px-4 py-2 rounded-lg font-medium text-sm transition-all duration-300 ${
+                    isFollowing
+                      ? "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                      : "bg-scholarfrik-accent text-white hover:bg-scholarfrik-accent/90"
+                  } ${loading ? "opacity-50 cursor-not-allowed" : ""}`}
+                >
+                  {isFollowing ? (
+                    <>
+                      <UserCheck className="h-4 w-4" />
+                      <span>Following</span>
+                    </>
+                  ) : (
+                    <>
+                      <UserPlus className="h-4 w-4" />
+                      <span>Follow</span>
+                    </>
+                  )}
+                </button>
+              )}
             </div>
 
             {/* Match Reason Badge */}

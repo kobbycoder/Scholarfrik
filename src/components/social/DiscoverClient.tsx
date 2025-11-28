@@ -5,7 +5,9 @@ import Container from "@/components/shared/Container";
 import FeedList from "@/components/social/FeedList";
 import StudentSearch from "@/components/social/StudentSearch";
 import CreatePostModal from "@/components/social/CreatePostModal";
-import { Sparkles, Users, TrendingUp, Search, Plus } from "lucide-react";
+import TrendingTopics from "@/components/social/TrendingTopics";
+import SuggestedConnections from "@/components/social/SuggestedConnections";
+import { Sparkles, Users, Search, Plus, TrendingUp } from "lucide-react";
 import { PostWithAuthor } from "@/types/social";
 
 type FeedTab = "trending" | "for_you" | "following" | "search";
@@ -15,9 +17,7 @@ interface DiscoverClientProps {
   userName?: string;
 }
 
-export default function DiscoverClient({
-  initialPosts,
-}: DiscoverClientProps) {
+export default function DiscoverClient({ initialPosts }: DiscoverClientProps) {
   const [activeTab, setActiveTab] = useState<FeedTab>("trending");
   const [createModalOpen, setCreateModalOpen] = useState(false);
 
@@ -91,7 +91,9 @@ export default function DiscoverClient({
                       : "border-transparent text-gray-600 hover:bg-gray-50 hover:text-scholarfrik-primary"
                   }`}
                 >
-                  <Icon className={`h-5 w-5 ${isActive ? "animate-pulse" : ""}`} />
+                  <Icon
+                    className={`h-5 w-5 ${isActive ? "animate-pulse" : ""}`}
+                  />
                   <div className="text-left">
                     <div className="font-semibold">{tab.label}</div>
                     <div className="text-xs opacity-75">{tab.description}</div>
@@ -120,50 +122,11 @@ export default function DiscoverClient({
 
           {/* Sidebar */}
           <div className="lg:col-span-4 space-y-6">
-            {/* Trending Topics */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h3 className="text-lg font-bold text-scholarfrik-primary mb-4 flex items-center">
-                <TrendingUp className="h-5 w-5 mr-2 text-scholarfrik-accent" />
-                Trending Topics
-              </h3>
-              <div className="space-y-3">
-                {[
-                  "#StudyAbroad",
-                  "#MachineLearning",
-                  "#ResearchTips",
-                  "#Scholarships",
-                  "#AcademicLife",
-                ].map((tag, index) => (
-                  <div
-                    key={index}
-                    className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors"
-                  >
-                    <span className="text-scholarfrik-accent font-medium">
-                      {tag}
-                    </span>
-                    <span className="text-xs text-gray-500">
-                      {Math.floor(Math.random() * 100 + 20)} posts
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
+            {/* Trending Topics - Real Data */}
+            <TrendingTopics />
 
-            {/* Suggested Connections */}
-            {activeTab !== "search" && (
-              <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-                <h3 className="text-lg font-bold text-scholarfrik-primary mb-4 flex items-center">
-                  <Users className="h-5 w-5 mr-2 text-scholarfrik-accent" />
-                  Suggested Connections
-                </h3>
-                <div className="space-y-4">
-                  <div className="text-center py-8 text-gray-500">
-                    <Users className="h-12 w-12 mx-auto mb-2 opacity-50" />
-                    <p className="text-sm">Suggestions coming soon</p>
-                  </div>
-                </div>
-              </div>
-            )}
+            {/* Suggested Connections - Real Data */}
+            {activeTab !== "search" && <SuggestedConnections />}
           </div>
         </div>
       </Container>
@@ -180,4 +143,3 @@ export default function DiscoverClient({
     </div>
   );
 }
-

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useSession } from "next-auth/react";
 import StudentCard from "./StudentCard";
 import { searchStudents } from "@/actions/social";
 import { Search, Loader2, Users } from "lucide-react";
@@ -28,6 +29,9 @@ interface StudentSearchProps {
 export default function StudentSearch({
   initialType = "suggested",
 }: StudentSearchProps) {
+  const { data: session } = useSession();
+  const currentUserId = session?.user?.id;
+
   const [searchType, setSearchType] = useState<SearchType>(initialType);
   const [searchText, setSearchText] = useState("");
   const [students, setStudents] = useState<Student[]>([]);
@@ -186,6 +190,7 @@ export default function StudentSearch({
               <StudentCard
                 key={student.id}
                 student={student}
+                currentUserId={currentUserId}
                 onFollowChange={handleFollowChange}
               />
             ))}
