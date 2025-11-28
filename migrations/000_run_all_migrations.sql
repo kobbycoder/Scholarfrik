@@ -24,3 +24,10 @@
 -- Note: Must run after 002-004 as it depends on those tables
 \i migrations/007_add_verification_system.sql
 
+-- 7. OAuth support (Google, GitHub, etc.)
+\i migrations/008_add_oauth_support.sql
+
+-- 8. Social Feed System (posts, likes, comments, connections, notifications)
+-- Note: Must run after 002 as it depends on users table
+\i migrations/009_create_social_feed_tables.sql
+

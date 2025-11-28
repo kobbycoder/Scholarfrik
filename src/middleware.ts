@@ -9,6 +9,7 @@ export default auth((req) => {
   // Define protected routes
   const protectedRoutes = [
     "/dashboard",
+    "/discover",
     "/profile",
     "/search",
     "/study-groups",

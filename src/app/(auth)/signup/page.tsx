@@ -228,7 +228,7 @@ export default function SignupPage() {
       setTimeout(() => {
         router.push(
           `/verify-email/pending?email=${encodeURIComponent(formData.email)}`
-        );
+        );  
       }, 1500);
     } catch (err: unknown) {
       console.error("Signup error:", err);

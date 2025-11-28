@@ -10,7 +10,14 @@ import LanguageSelector from "./LanguageSelector";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useSession, signOut } from "next-auth/react";
 import { Dialog, Transition, Menu as HeadlessMenu } from "@headlessui/react";
-import { Menu, X, LogOut, LayoutDashboard, ChevronDown } from "lucide-react";
+import {
+  Menu,
+  X,
+  LogOut,
+  LayoutDashboard,
+  ChevronDown,
+  Compass,
+} from "lucide-react";
 
 const Navbar = () => {
   const { t } = useLanguage();
@@ -134,6 +141,22 @@ const Navbar = () => {
                           >
                             <LayoutDashboard className="h-4 w-4 mr-3" />
                             Dashboard
+                          </Link>
+                        )}
+                      </HeadlessMenu.Item>
+
+                      <HeadlessMenu.Item>
+                        {({ active }) => (
+                          <Link
+                            href="/discover"
+                            className={`${
+                              active
+                                ? "bg-scholarfrik-accent/10 text-scholarfrik-accent"
+                                : "text-gray-700 dark:text-gray-300"
+                            } flex items-center px-4 py-2 text-sm transition-colors duration-150`}
+                          >
+                            <Compass className="h-4 w-4 mr-3" />
+                            Discover
                           </Link>
                         )}
                       </HeadlessMenu.Item>
@@ -322,6 +345,16 @@ const Navbar = () => {
                                 <Button className="w-full rounded-lg bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white px-6 py-3 font-medium transition-all duration-200 hover:scale-105 hover:shadow-lg">
                                   <LayoutDashboard className="h-4 w-4 mr-2" />
                                   Dashboard
+                                </Button>
+                              </Link>
+
+                              <Link
+                                href="/discover"
+                                onClick={() => setMobileMenuOpen(false)}
+                              >
+                                <Button className="w-full rounded-lg bg-scholarfrik-secondary hover:bg-scholarfrik-secondary/90 text-white px-6 py-3 font-medium transition-all duration-200 hover:scale-105 hover:shadow-lg">
+                                  <Compass className="h-4 w-4 mr-2" />
+                                  Discover
                                 </Button>
                               </Link>
 
