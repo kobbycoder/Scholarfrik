@@ -4,7 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { NotificationWithActor } from "@/types/social";
 import { formatDistanceToNow } from "date-fns";
-import { Heart, MessageCircle, UserPlus, Reply, Share2 } from "lucide-react";
+import {
+  Heart,
+  MessageCircle,
+  UserPlus,
+  Reply,
+  Share2,
+  Mail,
+} from "lucide-react";
 
 interface NotificationItemProps {
   notification: NotificationWithActor;
@@ -38,6 +45,8 @@ export default function NotificationItem({
         return <MessageCircle className={`${iconClass} text-orange-500`} />;
       case "share":
         return <Share2 className={`${iconClass} text-indigo-500`} />;
+      case "message":
+        return <Mail className={`${iconClass} text-blue-600`} />;
       default:
         return <MessageCircle className={`${iconClass} text-gray-500`} />;
     }
@@ -84,6 +93,12 @@ export default function NotificationItem({
             <strong>{actorName}</strong> shared your post
           </>
         );
+      case "message":
+        return (
+          <>
+            <strong>{actorName}</strong> sent you a message
+          </>
+        );
       default:
         return (
           <>
@@ -97,6 +112,13 @@ export default function NotificationItem({
   const getLink = () => {
     if (notification.notification_type === "follow") {
       return `/profile/${notification.actor_id}`;
+    }
+
+    if (
+      notification.notification_type === "message" &&
+      notification.target_id
+    ) {
+      return `/messages/${notification.target_id}`;
     }
 
     // For now, just link to discover page
@@ -141,7 +163,13 @@ export default function NotificationItem({
             <div className="flex-shrink-0 ml-2">{getIcon()}</div>
           </div>
 
-          {/* Content Preview - Coming soon */}
+          {/* Content Preview for messages */}
+          {notification.notification_type === "message" &&
+            notification.content && (
+              <p className="text-xs text-gray-600 mt-1 line-clamp-2">
+                {notification.content}
+              </p>
+            )}
 
           {/* Timestamp */}
           <p className="text-xs text-gray-500 mt-1">

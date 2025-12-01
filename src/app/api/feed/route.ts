@@ -148,7 +148,7 @@ export async function GET(request: NextRequest) {
         INNER JOIN users u ON p.user_id = u.id
         WHERE p.visibility = 'public'
           ${intervalFilter}
-        ORDER BY trending_score DESC, p.created_at DESC
+        ORDER BY p.created_at DESC
         LIMIT ${limit}
         OFFSET ${offset}
       `;

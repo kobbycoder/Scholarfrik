@@ -1,12 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Container from "@/components/shared/Container";
 import ProfileHeader from "./ProfileHeader";
 import FollowListModal from "./FollowListModal";
 import PostCard from "../social/PostCard";
+import AboutTab from "../dashboard/AboutTab";
+import ActivityTab from "../dashboard/ActivityTab";
 import { PostWithAuthor } from "@/types/social";
-import { FileText, MessageSquare, Heart, User } from "lucide-react";
+import { FileText, User, Clock } from "lucide-react";
 
 interface ProfileUser {
   id: string;
@@ -40,7 +43,7 @@ interface ProfileClientProps {
   currentUserId: string;
 }
 
-type ProfileTab = "posts" | "replies" | "likes" | "about";
+type ProfileTab = "posts" | "about" | "activity";
 
 export default function ProfileClient({
   user,
@@ -50,35 +53,33 @@ export default function ProfileClient({
   initialPosts,
   currentUserId,
 }: ProfileClientProps) {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<ProfileTab>("posts");
   const [followingModalOpen, setFollowingModalOpen] = useState(false);
   const [followersModalOpen, setFollowersModalOpen] = useState(false);
   const [stats, setStats] = useState(initialStats);
   const [isFollowing, setIsFollowing] = useState(initialFollowing);
 
+  const handleProfileUpdate = () => {
+    // Refresh the page to show updated profile
+    router.refresh();
+  };
+
   const tabs = [
     {
       id: "posts" as ProfileTab,
       label: "Posts",
       icon: FileText,
-      count: stats.posts_count,
-    },
-    {
-      id: "replies" as ProfileTab,
-      label: "Replies",
-      icon: MessageSquare,
-      count: 0,
-    },
-    {
-      id: "likes" as ProfileTab,
-      label: "Likes",
-      icon: Heart,
-      count: 0,
     },
     {
       id: "about" as ProfileTab,
       label: "About",
       icon: User,
+    },
+    {
+      id: "activity" as ProfileTab,
+      label: "Activity",
+      icon: Clock,
     },
   ];
 
@@ -91,6 +92,30 @@ export default function ProfileClient({
         : prev.followers_count + 1,
     }));
     setIsFollowing(!isFollowing);
+  };
+
+  const handleMessageClick = async () => {
+    try {
+      // Create or get conversation
+      const response = await fetch("/api/conversations", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ other_user_id: user.id }),
+      });
+
+      if (!response.ok) throw new Error("Failed to create conversation");
+
+      const data = await response.json();
+      if (data.success) {
+        // Navigate to the conversation
+        router.push(`/messages/${data.data.id}`);
+      }
+    } catch (error) {
+      console.error("Error creating conversation:", error);
+      alert("Failed to start conversation. Please try again.");
+    }
   };
 
   return (
@@ -106,41 +131,36 @@ export default function ProfileClient({
             onFollowingClick={() => setFollowingModalOpen(true)}
             onFollowersClick={() => setFollowersModalOpen(true)}
             onFollowChange={handleFollowChange}
+            onProfileUpdate={handleProfileUpdate}
+            onMessageClick={handleMessageClick}
           />
 
           {/* Tab Navigation */}
           <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
             <div className="flex border-b border-gray-200">
               {tabs.map((tab) => {
-                const Icon = tab.icon;
                 const isActive = activeTab === tab.id;
 
                 return (
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`flex-1 px-6 py-4 flex items-center justify-center space-x-2 transition-all duration-300 border-b-2 ${
+                    className={`flex-1 px-4 sm:px-6 py-3 sm:py-4 font-medium transition-all duration-300 ${
                       isActive
-                        ? "border-scholarfrik-accent text-scholarfrik-accent bg-scholarfrik-accent/5"
-                        : "border-transparent text-gray-600 hover:bg-gray-50 hover:text-scholarfrik-primary"
+                        ? "text-scholarfrik-accent border-b-2 border-scholarfrik-accent font-semibold"
+                        : "text-gray-500 hover:text-gray-700 hover:bg-gray-50"
                     }`}
                   >
-                    <Icon className="h-5 w-5" />
-                    <span className="font-semibold">{tab.label}</span>
-                    {tab.count !== undefined && tab.count > 0 && (
-                      <span className="text-xs bg-gray-200 px-2 py-0.5 rounded-full">
-                        {tab.count}
-                      </span>
-                    )}
+                    {tab.label}
                   </button>
                 );
               })}
             </div>
 
             {/* Tab Content */}
-            <div className="p-6">
+            <div className="p-4 sm:p-6">
               {activeTab === "posts" && (
-                <div className="space-y-6">
+                <div className="space-y-4">
                   {initialPosts.length === 0 ? (
                     <div className="text-center py-12">
                       <FileText className="h-16 w-16 text-gray-400 mx-auto mb-4" />
@@ -151,8 +171,8 @@ export default function ProfileClient({
                       </p>
                       {isOwnProfile && (
                         <button
-                          onClick={() => (window.location.href = "/discover")}
-                          className="mt-4 px-6 py-2 bg-scholarfrik-accent text-white rounded-lg hover:bg-scholarfrik-accent/90 transition-colors"
+                          onClick={() => (window.location.href = "/dashboard")}
+                          className="mt-4 px-6 py-2 bg-scholarfrik-accent text-white rounded-full font-medium hover:bg-scholarfrik-accent/90 transition-colors"
                         >
                           Create Your First Post
                         </button>
@@ -170,107 +190,41 @@ export default function ProfileClient({
                 </div>
               )}
 
-              {activeTab === "replies" && (
-                <div className="text-center py-12">
-                  <MessageSquare className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-                  <p className="text-gray-600">Replies coming soon</p>
-                </div>
-              )}
-
-              {activeTab === "likes" && (
-                <div className="text-center py-12">
-                  <Heart className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-                  <p className="text-gray-600">Liked posts coming soon</p>
-                </div>
-              )}
-
               {activeTab === "about" && (
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="text-lg font-bold text-scholarfrik-primary mb-3">
-                      About
-                    </h3>
-                    <div className="space-y-3 text-gray-700">
-                      {user.bio && (
-                        <p className="leading-relaxed">{user.bio}</p>
-                      )}
-
-                      <div className="grid grid-cols-2 gap-4 pt-4">
-                        {user.program_name && (
-                          <div>
-                            <p className="text-xs text-gray-500 mb-1">
-                              Program
-                            </p>
-                            <p className="font-medium">{user.program_name}</p>
-                          </div>
-                        )}
-                        {user.university_name && (
-                          <div>
-                            <p className="text-xs text-gray-500 mb-1">
-                              University
-                            </p>
-                            <p className="font-medium">
-                              {user.university_name}
-                            </p>
-                          </div>
-                        )}
-                        {user.academic_year && (
-                          <div>
-                            <p className="text-xs text-gray-500 mb-1">
-                              Academic Year
-                            </p>
-                            <p className="font-medium">
-                              Year {user.academic_year}
-                            </p>
-                          </div>
-                        )}
-                        {(user.city_name || user.country_name) && (
-                          <div>
-                            <p className="text-xs text-gray-500 mb-1">
-                              Location
-                            </p>
-                            <p className="font-medium">
-                              {[user.city_name, user.country_name]
-                                .filter(Boolean)
-                                .join(", ")}
-                            </p>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Academic Background - Future */}
-                  <div>
-                    <h3 className="text-lg font-bold text-scholarfrik-primary mb-3">
-                      Academic Background
-                    </h3>
-                    <p className="text-sm text-gray-600">
-                      Full academic history coming soon
-                    </p>
-                  </div>
-                </div>
+                <AboutTab
+                  user={{
+                    program: user.program_name,
+                    university: user.university_name,
+                    location:
+                      user.country_name && user.city_name
+                        ? `${user.city_name}, ${user.country_name}`
+                        : user.country_name || user.city_name,
+                    year: user.academic_year,
+                    bio: user.bio,
+                  }}
+                />
               )}
+
+              {activeTab === "activity" && <ActivityTab />}
             </div>
           </div>
+
+          {/* Modals */}
+          <FollowListModal
+            isOpen={followingModalOpen}
+            onClose={() => setFollowingModalOpen(false)}
+            userId={user.id}
+            type="following"
+          />
+
+          <FollowListModal
+            isOpen={followersModalOpen}
+            onClose={() => setFollowersModalOpen(false)}
+            userId={user.id}
+            type="followers"
+          />
         </div>
       </Container>
-
-      {/* Following Modal */}
-      <FollowListModal
-        isOpen={followingModalOpen}
-        onClose={() => setFollowingModalOpen(false)}
-        userId={user.id}
-        type="following"
-      />
-
-      {/* Followers Modal */}
-      <FollowListModal
-        isOpen={followersModalOpen}
-        onClose={() => setFollowersModalOpen(false)}
-        userId={user.id}
-        type="followers"
-      />
     </div>
   );
 }

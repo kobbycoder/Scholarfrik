@@ -137,7 +137,7 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
         content = COALESCE(${content !== undefined ? content.trim() : null}, content),
         post_type = COALESCE(${post_type !== undefined ? post_type : null}, post_type),
         visibility = COALESCE(${visibility !== undefined ? visibility : null}, visibility),
-        media_urls = COALESCE(${media_urls !== undefined ? JSON.stringify(media_urls) : null}, media_urls),
+        media_urls = COALESCE(${media_urls !== undefined && Array.isArray(media_urls) ? media_urls : null}, media_urls),
         link_url = COALESCE(${link_url !== undefined ? link_url : null}, link_url),
         is_pinned = COALESCE(${is_pinned !== undefined ? is_pinned : null}, is_pinned),
         is_edited = true,

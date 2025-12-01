@@ -101,6 +101,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Create the post
+    // For PostgreSQL TEXT[] arrays, pass the array directly (not JSON.stringify)
     const result = await sql`
       INSERT INTO posts (
         user_id,
@@ -118,7 +119,7 @@ export async function POST(request: NextRequest) {
         ${content.trim()},
         ${post_type || "text"},
         ${visibility || "public"},
-        ${media_urls ? JSON.stringify(media_urls) : null},
+        ${media_urls && media_urls.length > 0 ? media_urls : null},
         ${link_url || null},
         ${link_title || null},
         ${link_description || null},
@@ -223,7 +224,7 @@ export async function GET(request: NextRequest) {
               : sql`AND p.visibility = 'public'`
         }
         ${post_type ? sql`AND p.post_type = ${post_type}` : sql``}
-      ORDER BY p.is_pinned DESC, p.created_at DESC
+      ORDER BY p.created_at DESC
       LIMIT ${limit}
       OFFSET ${offset}
     `;

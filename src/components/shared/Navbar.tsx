@@ -15,9 +15,10 @@ import {
   Menu,
   X,
   LogOut,
-  LayoutDashboard,
+  User,
   ChevronDown,
   Compass,
+  MessageCircle,
 } from "lucide-react";
 
 const Navbar = () => {
@@ -143,8 +144,8 @@ const Navbar = () => {
                                 : "text-gray-700 dark:text-gray-300"
                             } flex items-center px-4 py-2 text-sm transition-colors duration-150`}
                           >
-                            <LayoutDashboard className="h-4 w-4 mr-3" />
-                            Dashboard
+                            <User className="h-4 w-4 mr-3" />
+                            Profile
                           </Link>
                         )}
                       </HeadlessMenu.Item>
@@ -161,6 +162,22 @@ const Navbar = () => {
                           >
                             <Compass className="h-4 w-4 mr-3" />
                             Discover
+                          </Link>
+                        )}
+                      </HeadlessMenu.Item>
+
+                      <HeadlessMenu.Item>
+                        {({ active }) => (
+                          <Link
+                            href="/messages"
+                            className={`${
+                              active
+                                ? "bg-scholarfrik-accent/10 text-scholarfrik-accent"
+                                : "text-gray-700 dark:text-gray-300"
+                            } flex items-center px-4 py-2 text-sm transition-colors duration-150`}
+                          >
+                            <MessageCircle className="h-4 w-4 mr-3" />
+                            Messages
                           </Link>
                         )}
                       </HeadlessMenu.Item>
@@ -347,8 +364,8 @@ const Navbar = () => {
                                 onClick={() => setMobileMenuOpen(false)}
                               >
                                 <Button className="w-full rounded-lg bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white px-6 py-3 font-medium transition-all duration-200 hover:scale-105 hover:shadow-lg">
-                                  <LayoutDashboard className="h-4 w-4 mr-2" />
-                                  Dashboard
+                                  <User className="h-4 w-4 mr-2" />
+                                  Profile
                                 </Button>
                               </Link>
 
@@ -359,6 +376,16 @@ const Navbar = () => {
                                 <Button className="w-full rounded-lg bg-scholarfrik-secondary hover:bg-scholarfrik-secondary/90 text-white px-6 py-3 font-medium transition-all duration-200 hover:scale-105 hover:shadow-lg">
                                   <Compass className="h-4 w-4 mr-2" />
                                   Discover
+                                </Button>
+                              </Link>
+
+                              <Link
+                                href="/messages"
+                                onClick={() => setMobileMenuOpen(false)}
+                              >
+                                <Button className="w-full rounded-lg bg-scholarfrik-secondary hover:bg-scholarfrik-secondary/90 text-white px-6 py-3 font-medium transition-all duration-200 hover:scale-105 hover:shadow-lg">
+                                  <MessageCircle className="h-4 w-4 mr-2" />
+                                  Messages
                                 </Button>
                               </Link>
 

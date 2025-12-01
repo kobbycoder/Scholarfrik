@@ -31,6 +31,6 @@
 -- Note: Must run after 002 as it depends on users table
 \i migrations/009_create_social_feed_tables.sql
 
--- 9. Add bio column to users table
-\i migrations/010_add_bio_to_users.sql
+-- 9. Add profile fields (bio, website_url, cover_picture_url) to users table
+\i migrations/011_add_profile_fields.sql
 

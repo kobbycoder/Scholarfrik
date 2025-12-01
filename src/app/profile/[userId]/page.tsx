@@ -10,6 +10,7 @@ interface ProfileUser {
   last_name: string;
   email: string;
   profile_picture_url: string | null;
+  cover_picture_url?: string | null;
   bio?: string;
   program_name?: string;
   university_name?: string;
@@ -59,7 +60,9 @@ export default async function ProfilePage({
         u.last_name,
         u.email,
         u.profile_picture_url,
+        u.cover_picture_url,
         u.bio,
+        u.website_url,
         u.created_at,
         p.name as program_name,
         uni.name as university_name,
@@ -80,7 +83,11 @@ export default async function ProfilePage({
       redirect("/discover");
     }
 
-    profileUser = userResult[0] as ProfileUser;
+    const userData = userResult[0];
+    profileUser = {
+      ...userData,
+      website: userData.website_url,
+    } as ProfileUser;
 
     // Fetch stats
     const statsResult = await sql`
@@ -144,7 +151,7 @@ export default async function ProfilePage({
               AND status = 'accepted'
           ))
         )
-      ORDER BY p.is_pinned DESC, p.created_at DESC
+      ORDER BY p.created_at DESC NULLS LAST
       LIMIT 20
     `;
 

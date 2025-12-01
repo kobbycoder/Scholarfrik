@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Container from "@/components/shared/Container";
+import Breadcrumbs from "@/components/shared/Breadcrumbs";
 import FeedList from "@/components/social/FeedList";
 import StudentSearch from "@/components/social/StudentSearch";
 import CreatePostModal from "@/components/social/CreatePostModal";
@@ -51,6 +52,10 @@ export default function DiscoverClient({ initialPosts }: DiscoverClientProps) {
   return (
     <div className="min-h-screen bg-gray-50 py-8">
       <Container>
+        {/* Breadcrumbs */}
+        <div className="mb-4">
+          <Breadcrumbs items={[{ label: "Discover", href: "/discover" }]} />
+        </div>
         {/* Header */}
         <div className="mb-8">
           <div className="flex items-center justify-between mb-2">

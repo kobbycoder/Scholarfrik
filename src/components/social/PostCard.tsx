@@ -316,19 +316,32 @@ export default function PostCard({
         {/* Media URLs */}
         {post.media_urls && post.media_urls.length > 0 && (
           <div className="mt-4 grid grid-cols-2 gap-2">
-            {post.media_urls.slice(0, 4).map((url, index) => (
-              <div
-                key={index}
-                className="relative aspect-square rounded-lg overflow-hidden bg-gray-100"
-              >
-                <Image
-                  src={url}
-                  alt={`Post image ${index + 1}`}
-                  fill
-                  className="object-cover"
-                />
-              </div>
-            ))}
+            {post.media_urls.slice(0, 4).map((url, index) => {
+              const isVideo =
+                url.match(/\.(mp4|webm|mov)$/i) || url.includes("video");
+
+              return (
+                <div
+                  key={index}
+                  className="relative aspect-square rounded-lg overflow-hidden bg-gray-100"
+                >
+                  {isVideo ? (
+                    <video
+                      src={url}
+                      controls
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <Image
+                      src={url}
+                      alt={`Post media ${index + 1}`}
+                      fill
+                      className="object-cover"
+                    />
+                  )}
+                </div>
+              );
+            })}
           </div>
         )}
 

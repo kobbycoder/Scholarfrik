@@ -44,7 +44,7 @@ export default async function DiscoverPage() {
       INNER JOIN users u ON p.user_id = u.id
       WHERE p.visibility = 'public'
         AND p.created_at > NOW() - INTERVAL '30 days'
-      ORDER BY trending_score DESC, p.created_at DESC
+      ORDER BY p.created_at DESC
       LIMIT 20
     `;
 

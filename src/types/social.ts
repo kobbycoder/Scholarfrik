@@ -248,7 +248,8 @@ export type NotificationType =
   | "mention"
   | "share"
   | "reply"
-  | "connection_accepted";
+  | "connection_accepted"
+  | "message";
 
 export interface Notification {
   id: string;
