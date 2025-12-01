@@ -54,15 +54,46 @@ export default function ConversationPage() {
   const [error, setError] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
+  const isInitialLoad = useRef(true);
+  const lastMessageCountRef = useRef(0);
 
-  // Scroll to bottom when messages change
+  // Scroll to bottom only on initial load or when new messages are added
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (isInitialLoad.current && messages.length > 0) {
+      // Initial load - scroll to bottom
+      setTimeout(() => {
+        messagesEndRef.current?.scrollIntoView({ behavior: "auto" });
+        isInitialLoad.current = false;
+        lastMessageCountRef.current = messages.length;
+      }, 100);
+    } else if (messages.length > lastMessageCountRef.current) {
+      // New messages added - check if user is near bottom before scrolling
+      const container = messagesContainerRef.current;
+      if (container) {
+        const isNearBottom =
+          container.scrollHeight -
+            container.scrollTop -
+            container.clientHeight <
+          200; // Within 200px of bottom
+
+        if (isNearBottom) {
+          // User is near bottom, scroll to show new message
+          setTimeout(() => {
+            messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+          }, 100);
+        }
+      }
+      lastMessageCountRef.current = messages.length;
+    }
   }, [messages]);
 
   // Fetch conversation and messages
   useEffect(() => {
     if (!conversationId || !session?.user?.id) return;
+
+    // Reset scroll state when conversation changes
+    isInitialLoad.current = true;
+    lastMessageCountRef.current = 0;
 
     fetchConversation();
     fetchMessages();
@@ -131,6 +162,10 @@ export default function ConversationPage() {
         setMessages((prev) => [...prev, data.data]);
         // Refresh conversation to update last_message_at
         fetchConversation();
+        // Scroll to bottom after sending message
+        setTimeout(() => {
+          messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+        }, 100);
       }
     } catch (err) {
       console.error("Error sending message:", err);
