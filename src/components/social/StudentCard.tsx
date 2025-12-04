@@ -127,9 +127,6 @@ export default function StudentCard({
                 <h3 className="text-lg font-bold text-scholarfrik-primary truncate">
                   {student.first_name} {student.last_name}
                 </h3>
-                <p className="text-sm text-gray-500 truncate">
-                  {student.email}
-                </p>
               </div>
 
               {/* Follow Button - Don't show for own profile */}
