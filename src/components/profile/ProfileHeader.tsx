@@ -393,7 +393,6 @@ export default function ProfileHeader({
           <h1 className="text-2xl font-bold text-scholarfrik-primary">
             {user.first_name} {user.last_name}
           </h1>
-          <p className="text-gray-600">@{user.email.split("@")[0]}</p>
         </div>
 
         {/* Bio */}
