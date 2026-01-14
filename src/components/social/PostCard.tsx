@@ -151,14 +151,14 @@ export default function PostCard({
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition-shadow duration-300">
+    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow duration-300">
       {/* Post Header */}
-      <div className="p-4 border-b border-gray-100">
-        <div className="flex items-start justify-between">
-          <div className="flex items-center space-x-3 flex-1">
+      <div className="p-3 sm:p-4 border-b border-gray-100 dark:border-gray-700">
+        <div className="flex items-start justify-between gap-2">
+          <div className="flex items-center space-x-2 sm:space-x-3 flex-1 min-w-0">
             {/* Author Avatar */}
-            <Link href={`/profile/${post.user_id}`}>
-              <div className="h-12 w-12 rounded-full bg-scholarfrik-accent flex items-center justify-center text-white font-semibold cursor-pointer hover:ring-2 hover:ring-scholarfrik-accent/30 transition-all">
+            <Link href={`/profile/${post.user_id}`} className="flex-shrink-0">
+              <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-scholarfrik-accent flex items-center justify-center text-white font-semibold cursor-pointer hover:ring-2 hover:ring-scholarfrik-accent/30 transition-all">
                 {post.author.profile_picture_url ? (
                   <Image
                     src={post.author.profile_picture_url}
@@ -180,11 +180,11 @@ export default function PostCard({
             <div className="flex-1 min-w-0">
               <Link
                 href={`/profile/${post.user_id}`}
-                className="font-semibold text-scholarfrik-primary hover:text-scholarfrik-accent transition-colors"
+                className="font-semibold text-scholarfrik-primary dark:text-scholarfrik-accent hover:text-scholarfrik-accent transition-colors"
               >
                 {post.author.first_name} {post.author.last_name}
               </Link>
-              <div className="flex items-center space-x-2 text-xs text-gray-500">
+              <div className="flex items-center space-x-2 text-xs text-gray-500 dark:text-gray-400">
                 <span>
                   {formatDistanceToNow(new Date(post.created_at), {
                     addSuffix: true,
@@ -207,8 +207,8 @@ export default function PostCard({
 
           {/* Post Menu */}
           <Menu as="div" className="relative">
-            <Menu.Button className="p-2 rounded-full hover:bg-gray-100 transition-colors">
-              <MoreVertical className="h-5 w-5 text-gray-600" />
+            <Menu.Button className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+              <MoreVertical className="h-5 w-5 text-gray-600 dark:text-gray-300" />
             </Menu.Button>
 
             <Transition
@@ -220,15 +220,15 @@ export default function PostCard({
               leaveFrom="transform opacity-100 scale-100"
               leaveTo="transform opacity-0 scale-95"
             >
-              <Menu.Items className="absolute right-0 mt-2 w-48 origin-top-right bg-white rounded-lg shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none z-10">
+              <Menu.Items className="absolute right-0 mt-2 w-48 origin-top-right bg-white dark:bg-gray-800 rounded-lg shadow-lg ring-1 ring-black dark:ring-gray-700 ring-opacity-5 focus:outline-none z-10">
                 {isOwnPost ? (
                   <>
                     <Menu.Item>
                       {({ active }) => (
                         <button
                           className={`${
-                            active ? "bg-gray-100" : ""
-                          } flex items-center w-full px-4 py-2 text-sm text-gray-700`}
+                            active ? "bg-gray-100 dark:bg-gray-700" : ""
+                          } flex items-center w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300`}
                         >
                           <Edit className="h-4 w-4 mr-3" />
                           Edit Post
@@ -239,8 +239,8 @@ export default function PostCard({
                       {({ active }) => (
                         <button
                           className={`${
-                            active ? "bg-gray-100" : ""
-                          } flex items-center w-full px-4 py-2 text-sm text-gray-700`}
+                            active ? "bg-gray-100 dark:bg-gray-700" : ""
+                          } flex items-center w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300`}
                         >
                           <Pin className="h-4 w-4 mr-3" />
                           {post.is_pinned
@@ -254,8 +254,8 @@ export default function PostCard({
                         <button
                           onClick={onDelete}
                           className={`${
-                            active ? "bg-red-50" : ""
-                          } flex items-center w-full px-4 py-2 text-sm text-red-600`}
+                            active ? "bg-red-50 dark:bg-red-900/20" : ""
+                          } flex items-center w-full px-4 py-2 text-sm text-red-600 dark:text-red-400`}
                         >
                           <Trash2 className="h-4 w-4 mr-3" />
                           Delete Post
@@ -269,8 +269,8 @@ export default function PostCard({
                       {({ active }) => (
                         <button
                           className={`${
-                            active ? "bg-gray-100" : ""
-                          } flex items-center w-full px-4 py-2 text-sm text-gray-700`}
+                            active ? "bg-gray-100 dark:bg-gray-700" : ""
+                          } flex items-center w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300`}
                         >
                           Report Post
                         </button>
@@ -280,8 +280,8 @@ export default function PostCard({
                       {({ active }) => (
                         <button
                           className={`${
-                            active ? "bg-gray-100" : ""
-                          } flex items-center w-full px-4 py-2 text-sm text-gray-700`}
+                            active ? "bg-gray-100 dark:bg-gray-700" : ""
+                          } flex items-center w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300`}
                         >
                           Hide from Feed
                         </button>
@@ -308,14 +308,22 @@ export default function PostCard({
       </div>
 
       {/* Post Content */}
-      <div className="p-4">
-        <p className="text-gray-800 whitespace-pre-wrap leading-relaxed">
+      <div className="p-3 sm:p-4">
+        <p className="text-gray-800 dark:text-gray-200 whitespace-pre-wrap leading-relaxed text-sm sm:text-base">
           {post.content}
         </p>
 
         {/* Media URLs */}
         {post.media_urls && post.media_urls.length > 0 && (
-          <div className="mt-4 grid grid-cols-2 gap-2">
+          <div
+            className={`mt-4 grid gap-2 ${
+              post.media_urls.length === 1
+                ? "grid-cols-1"
+                : post.media_urls.length === 2
+                  ? "grid-cols-2"
+                  : "grid-cols-2 sm:grid-cols-2"
+            }`}
+          >
             {post.media_urls.slice(0, 4).map((url, index) => {
               const isVideo =
                 url.match(/\.(mp4|webm|mov)$/i) || url.includes("video");
@@ -323,7 +331,7 @@ export default function PostCard({
               return (
                 <div
                   key={index}
-                  className="relative aspect-square rounded-lg overflow-hidden bg-gray-100"
+                  className="relative aspect-square rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-700"
                 >
                   {isVideo ? (
                     <video
@@ -351,10 +359,10 @@ export default function PostCard({
             href={post.link_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 block border border-gray-200 rounded-lg overflow-hidden hover:border-scholarfrik-accent transition-colors"
+            className="mt-4 block border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden hover:border-scholarfrik-accent transition-colors"
           >
             {post.link_image && (
-              <div className="relative h-48 bg-gray-100">
+              <div className="relative h-48 bg-gray-100 dark:bg-gray-700">
                 <Image
                   src={post.link_image}
                   alt={post.link_title || "Link preview"}
@@ -365,24 +373,26 @@ export default function PostCard({
             )}
             <div className="p-3">
               {post.link_title && (
-                <h4 className="font-semibold text-scholarfrik-primary mb-1">
+                <h4 className="font-semibold text-scholarfrik-primary dark:text-scholarfrik-accent mb-1">
                   {post.link_title}
                 </h4>
               )}
               {post.link_description && (
-                <p className="text-sm text-gray-600 line-clamp-2">
+                <p className="text-sm text-gray-600 dark:text-gray-300 line-clamp-2">
                   {post.link_description}
                 </p>
               )}
-              <p className="text-xs text-gray-400 mt-2">{post.link_url}</p>
+              <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">
+                {post.link_url}
+              </p>
             </div>
           </a>
         )}
       </div>
 
       {/* Engagement Stats */}
-      <div className="px-4 py-2 border-t border-gray-100">
-        <div className="flex items-center justify-between text-sm text-gray-600">
+      <div className="px-3 sm:px-4 py-2 border-t border-gray-100 dark:border-gray-700">
+        <div className="flex items-center justify-between text-xs sm:text-sm text-gray-600 dark:text-gray-400 flex-wrap gap-2">
           <div className="flex items-center space-x-4">
             {likesCount > 0 && (
               <span className="hover:underline cursor-pointer">
@@ -407,67 +417,75 @@ export default function PostCard({
       </div>
 
       {/* Action Buttons */}
-      <div className="px-4 py-3 border-t border-gray-100">
-        <div className="flex items-center justify-between">
+      <div className="px-3 sm:px-4 py-2 sm:py-3 border-t border-gray-100 dark:border-gray-700">
+        <div className="flex items-center justify-between gap-2 sm:gap-0">
           {/* Like Button */}
           <button
             onClick={handleLike}
             disabled={loading}
-            className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-all duration-300 ${
+            className={`flex items-center space-x-1 sm:space-x-2 px-2 sm:px-4 py-2 rounded-lg transition-all duration-300 ${
               liked
-                ? "text-red-500 bg-red-50 hover:bg-red-100"
-                : "text-gray-600 hover:bg-gray-100"
+                ? "text-red-500 bg-red-50 dark:bg-red-900/20 hover:bg-red-100 dark:hover:bg-red-900/30"
+                : "text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
             } ${loading ? "opacity-50 cursor-not-allowed" : ""}`}
           >
             <Heart
-              className={`h-5 w-5 ${liked ? "fill-current" : ""}`}
+              className={`h-4 w-4 sm:h-5 sm:w-5 ${liked ? "fill-current" : ""}`}
               strokeWidth={liked ? 0 : 2}
             />
-            <span className="font-medium">{liked ? "Liked" : "Like"}</span>
+            <span className="font-medium text-xs sm:text-sm hidden sm:inline">
+              {liked ? "Liked" : "Like"}
+            </span>
           </button>
 
           {/* Comment Button */}
           <button
             onClick={() => setShowComments(!showComments)}
-            className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-all duration-300 ${
+            className={`flex items-center space-x-1 sm:space-x-2 px-2 sm:px-4 py-2 rounded-lg transition-all duration-300 ${
               showComments
-                ? "text-scholarfrik-accent bg-scholarfrik-accent/10"
-                : "text-gray-600 hover:bg-gray-100"
+                ? "text-scholarfrik-accent bg-scholarfrik-accent/10 dark:bg-scholarfrik-accent/20"
+                : "text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
             }`}
           >
-            <MessageCircle className="h-5 w-5" />
-            <span className="font-medium">Comment</span>
+            <MessageCircle className="h-4 w-4 sm:h-5 sm:w-5" />
+            <span className="font-medium text-xs sm:text-sm hidden sm:inline">
+              Comment
+            </span>
           </button>
 
           {/* Share Button */}
-          <button className="flex items-center space-x-2 px-4 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition-all duration-300">
-            <Share2 className="h-5 w-5" />
-            <span className="font-medium">Share</span>
+          <button className="flex items-center space-x-1 sm:space-x-2 px-2 sm:px-4 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-300">
+            <Share2 className="h-4 w-4 sm:h-5 sm:w-5" />
+            <span className="font-medium text-xs sm:text-sm hidden sm:inline">
+              Share
+            </span>
           </button>
 
           {/* Save Button */}
           <button
             onClick={handleSave}
             disabled={loading}
-            className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-all duration-300 ${
+            className={`flex items-center space-x-1 sm:space-x-2 px-2 sm:px-4 py-2 rounded-lg transition-all duration-300 ${
               saved
-                ? "text-scholarfrik-accent bg-scholarfrik-accent/10 hover:bg-scholarfrik-accent/20"
-                : "text-gray-600 hover:bg-gray-100"
+                ? "text-scholarfrik-accent bg-scholarfrik-accent/10 dark:bg-scholarfrik-accent/20 hover:bg-scholarfrik-accent/20 dark:hover:bg-scholarfrik-accent/30"
+                : "text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
             } ${loading ? "opacity-50 cursor-not-allowed" : ""}`}
           >
             <Bookmark
-              className={`h-5 w-5 ${saved ? "fill-current" : ""}`}
+              className={`h-4 w-4 sm:h-5 sm:w-5 ${saved ? "fill-current" : ""}`}
               strokeWidth={saved ? 0 : 2}
             />
-            <span className="font-medium">{saved ? "Saved" : "Save"}</span>
+            <span className="font-medium text-xs sm:text-sm hidden sm:inline">
+              {saved ? "Saved" : "Save"}
+            </span>
           </button>
         </div>
       </div>
 
       {/* Pinned Badge */}
       {post.is_pinned && (
-        <div className="px-4 pb-2">
-          <div className="inline-flex items-center space-x-1 text-xs text-scholarfrik-accent bg-scholarfrik-accent/10 px-2 py-1 rounded">
+        <div className="px-3 sm:px-4 pb-2">
+          <div className="inline-flex items-center space-x-1 text-xs text-scholarfrik-accent bg-scholarfrik-accent/10 dark:bg-scholarfrik-accent/20 px-2 py-1 rounded">
             <Pin className="h-3 w-3" />
             <span>Pinned Post</span>
           </div>
@@ -476,7 +494,7 @@ export default function PostCard({
 
       {/* Comments Section */}
       {showComments && (
-        <div className="px-4 pb-4 border-t border-gray-100 pt-4">
+        <div className="px-3 sm:px-4 pb-4 border-t border-gray-100 dark:border-gray-700 pt-4">
           <CommentSection
             postId={post.id}
             initialCommentsCount={commentsCount}

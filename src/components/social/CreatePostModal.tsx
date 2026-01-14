@@ -107,7 +107,7 @@ export default function CreatePostModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-6 py-2.5 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 transition-colors font-medium"
+            className="px-4 sm:px-6 py-2 sm:py-2.5 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors font-medium text-sm sm:text-base"
             disabled={loading}
           >
             Cancel
@@ -135,18 +135,18 @@ export default function CreatePostModal({
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder="What's on your mind?"
-              className="w-full min-h-[150px] sm:min-h-[200px] p-3 sm:p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent resize-none outline-none text-gray-800 text-sm sm:text-base"
+              className="w-full min-h-[150px] sm:min-h-[200px] p-3 sm:p-4 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent resize-none outline-none text-gray-800 dark:text-gray-200 bg-white dark:bg-gray-800 text-sm sm:text-base"
               maxLength={maxLength}
             />
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mt-2 space-y-1 sm:space-y-0">
-              <span className="text-xs text-gray-500">
+              <span className="text-xs text-gray-500 dark:text-gray-400">
                 Use #hashtags to categorize your post
               </span>
               <span
                 className={`text-xs sm:text-sm ${
                   remainingChars < 100
-                    ? "text-red-500 font-semibold"
-                    : "text-gray-500"
+                    ? "text-red-500 dark:text-red-400 font-semibold"
+                    : "text-gray-500 dark:text-gray-400"
                 }`}
               >
                 {remainingChars} characters left
@@ -158,7 +158,7 @@ export default function CreatePostModal({
           <div>
             <label
               htmlFor="post-type-selector"
-              className="block text-sm font-medium text-gray-700 mb-2"
+              className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
             >
               Post Type
             </label>
@@ -173,8 +173,8 @@ export default function CreatePostModal({
                   onClick={() => setPostType(type.value)}
                   className={`flex flex-col sm:flex-row items-center justify-center space-y-1 sm:space-y-0 sm:space-x-2 px-2 sm:px-4 py-2 sm:py-3 rounded-lg border-2 transition-all duration-200 ${
                     postType === type.value
-                      ? "border-scholarfrik-accent bg-scholarfrik-accent/10 text-scholarfrik-accent"
-                      : "border-gray-200 hover:border-gray-300 text-gray-700"
+                      ? "border-scholarfrik-accent bg-scholarfrik-accent/10 dark:bg-scholarfrik-accent/20 text-scholarfrik-accent"
+                      : "border-gray-200 dark:border-gray-600 hover:border-gray-300 dark:hover:border-gray-500 text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800"
                   }`}
                 >
                   <span className="text-lg sm:text-base">{type.emoji}</span>
@@ -190,7 +190,7 @@ export default function CreatePostModal({
           <div>
             <label
               htmlFor="visibility-selector"
-              className="block text-sm font-medium text-gray-700 mb-2"
+              className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
             >
               Who can see this?
             </label>
@@ -202,17 +202,17 @@ export default function CreatePostModal({
                   onClick={() => setVisibility(option.value)}
                   className={`w-full flex items-center justify-between px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg border-2 transition-all duration-200 ${
                     visibility === option.value
-                      ? "border-scholarfrik-accent bg-scholarfrik-accent/10"
-                      : "border-gray-200 hover:border-gray-300"
+                      ? "border-scholarfrik-accent bg-scholarfrik-accent/10 dark:bg-scholarfrik-accent/20"
+                      : "border-gray-200 dark:border-gray-600 hover:border-gray-300 dark:hover:border-gray-500 bg-white dark:bg-gray-800"
                   }`}
                 >
                   <div className="flex items-center space-x-2 sm:space-x-3">
                     <span className="text-lg sm:text-xl">{option.icon}</span>
                     <div className="text-left">
-                      <div className="font-medium text-gray-900 text-sm sm:text-base">
+                      <div className="font-medium text-gray-900 dark:text-gray-200 text-sm sm:text-base">
                         {option.label}
                       </div>
-                      <div className="text-xs text-gray-500">
+                      <div className="text-xs text-gray-500 dark:text-gray-400">
                         {option.description}
                       </div>
                     </div>
@@ -230,7 +230,7 @@ export default function CreatePostModal({
           {/* Media Upload */}
           <div className="space-y-3">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                 Add Media (Images or Videos)
               </label>
               <MediaUpload
@@ -245,12 +245,14 @@ export default function CreatePostModal({
             <div className="pt-2">
               <button
                 type="button"
-                className="flex items-center space-x-1.5 sm:space-x-2 px-3 sm:px-4 py-2 text-xs sm:text-sm text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
+                className="flex items-center space-x-1.5 sm:space-x-2 px-3 sm:px-4 py-2 text-xs sm:text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
                 disabled
               >
                 <LinkIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 <span>Add Link</span>
-                <span className="text-xs text-gray-400">(Soon)</span>
+                <span className="text-xs text-gray-400 dark:text-gray-500">
+                  (Soon)
+                </span>
               </button>
             </div>
           </div>

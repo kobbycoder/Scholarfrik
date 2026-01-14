@@ -1,17 +1,17 @@
 "use client";
 
-import { useState } from "react";
-import Container from "@/components/shared/Container";
-import Breadcrumbs from "@/components/shared/Breadcrumbs";
+import { useState, useEffect } from "react";
+import { useSearchParams, useRouter } from "next/navigation";
 import FeedList from "@/components/social/FeedList";
-import StudentSearch from "@/components/social/StudentSearch";
 import CreatePostModal from "@/components/social/CreatePostModal";
-import TrendingTopics from "@/components/social/TrendingTopics";
-import SuggestedConnections from "@/components/social/SuggestedConnections";
-import { Sparkles, Users, Search, Plus, TrendingUp } from "lucide-react";
-import { PostWithAuthor } from "@/types/social";
+import LeftSidebar from "@/components/social/LeftSidebar";
+import PostSomethingCard from "@/components/social/PostSomethingCard";
+import ColleaguesSidebar from "@/components/social/ColleaguesSidebar";
+import SuggestedPagesSidebar from "@/components/social/SuggestedPagesSidebar";
+import MobileBottomNav from "@/components/social/MobileBottomNav";
+import { PostWithAuthor, PageWithFollowedAt } from "@/types/social";
 
-type FeedTab = "trending" | "for_you" | "following" | "search";
+type FeedTab = "feed" | "for_you" | "following";
 
 interface DiscoverClientProps {
   initialPosts: PostWithAuthor[];
@@ -19,130 +19,91 @@ interface DiscoverClientProps {
 }
 
 export default function DiscoverClient({ initialPosts }: DiscoverClientProps) {
-  const [activeTab, setActiveTab] = useState<FeedTab>("trending");
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const [activeTab, setActiveTab] = useState<FeedTab>("feed");
   const [createModalOpen, setCreateModalOpen] = useState(false);
+  const [communities, setCommunities] = useState<PageWithFollowedAt[]>([]);
 
-  const tabs = [
-    {
-      id: "trending" as FeedTab,
-      label: "Trending",
-      icon: TrendingUp,
-      description: "Popular posts",
-    },
-    {
-      id: "for_you" as FeedTab,
-      label: "For You",
-      icon: Sparkles,
-      description: "Personalized feed",
-    },
-    {
-      id: "following" as FeedTab,
-      label: "Following",
-      icon: Users,
-      description: "Posts from people you follow",
-    },
-    {
-      id: "search" as FeedTab,
-      label: "Search Students",
-      icon: Search,
-      description: "Find and connect with students",
-    },
-  ];
+  // Get active tab from URL params
+  useEffect(() => {
+    const tab = searchParams.get("tab") as FeedTab;
+    if (tab && ["feed", "for_you", "following"].includes(tab)) {
+      setActiveTab(tab);
+    }
+  }, [searchParams]);
+
+  // Fetch user's communities (pages they follow)
+  useEffect(() => {
+    fetchUserCommunities();
+  }, []);
+
+  const fetchUserCommunities = async () => {
+    try {
+      const response = await fetch("/api/pages/user-following?limit=5");
+      if (response.ok) {
+        const data = await response.json();
+        setCommunities(data.pages || []);
+      }
+    } catch (error) {
+      console.error("Error fetching communities:", error);
+    }
+  };
+
+  // Map tab to feed type
+  const getFeedType = () => {
+    switch (activeTab) {
+      case "feed":
+        return "trending";
+      case "for_you":
+        return "for_you";
+      case "following":
+        return "following";
+      default:
+        return "trending";
+    }
+  };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
-      <Container>
-        {/* Breadcrumbs */}
-        <div className="mb-4">
-          <Breadcrumbs items={[{ label: "Discover", href: "/discover" }]} />
-        </div>
-        {/* Header */}
-        <div className="mb-8">
-          <div className="flex items-center justify-between mb-2">
-            <div>
-              <h1 className="text-3xl font-bold text-scholarfrik-primary">
-                Discover
-              </h1>
-              <p className="text-gray-600 mt-1">
-                Connect with students and explore content
-              </p>
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pb-20 sm:pb-16 lg:pb-0">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8 py-4 lg:py-6">
+        <div className="flex gap-3 sm:gap-4 lg:gap-6">
+          {/* Left Sidebar - Hidden on mobile */}
+          <LeftSidebar communities={communities} />
+
+          {/* Center Column */}
+          <main className="flex-1 min-w-0 max-w-2xl mx-auto lg:mx-0 w-full">
+            {/* Post Something Card */}
+            <PostSomethingCard onPostClick={() => setCreateModalOpen(true)} />
+
+            {/* Feed */}
+            <FeedList
+              feedType={getFeedType()}
+              initialPosts={activeTab === "feed" ? initialPosts : []}
+            />
+          </main>
+
+          {/* Right Sidebar - Hidden on mobile and tablet */}
+          <aside className="hidden xl:block w-80 flex-shrink-0">
+            <div className="sticky top-20 space-y-6">
+              <ColleaguesSidebar />
+              <SuggestedPagesSidebar />
             </div>
-
-            {/* Create Post Button */}
-            <button
-              className="flex items-center space-x-2 bg-scholarfrik-accent text-white px-6 py-3 rounded-lg hover:bg-scholarfrik-accent/90 transition-all duration-300 shadow-lg hover:shadow-xl"
-              onClick={() => setCreateModalOpen(true)}
-            >
-              <Plus className="h-5 w-5" />
-              <span className="font-medium">Create Post</span>
-            </button>
-          </div>
+          </aside>
         </div>
+      </div>
 
-        {/* Tab Navigation */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 mb-6 overflow-hidden">
-          <div className="flex overflow-x-auto">
-            {tabs.map((tab) => {
-              const Icon = tab.icon;
-              const isActive = activeTab === tab.id;
-
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`flex-1 min-w-[200px] px-6 py-4 flex items-center justify-center space-x-3 transition-all duration-300 border-b-2 ${
-                    isActive
-                      ? "border-scholarfrik-accent bg-scholarfrik-accent/5 text-scholarfrik-accent"
-                      : "border-transparent text-gray-600 hover:bg-gray-50 hover:text-scholarfrik-primary"
-                  }`}
-                >
-                  <Icon
-                    className={`h-5 w-5 ${isActive ? "animate-pulse" : ""}`}
-                  />
-                  <div className="text-left">
-                    <div className="font-semibold">{tab.label}</div>
-                    <div className="text-xs opacity-75">{tab.description}</div>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Tab Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Main Content Area */}
-          <div className="lg:col-span-8">
-            {/* Tab Panels */}
-            {activeTab === "trending" && (
-              <FeedList feedType="trending" initialPosts={initialPosts} />
-            )}
-
-            {activeTab === "for_you" && <FeedList feedType="for_you" />}
-
-            {activeTab === "following" && <FeedList feedType="following" />}
-
-            {activeTab === "search" && <StudentSearch />}
-          </div>
-
-          {/* Sidebar */}
-          <div className="lg:col-span-4 space-y-6">
-            {/* Trending Topics - Real Data */}
-            <TrendingTopics />
-
-            {/* Suggested Connections - Real Data */}
-            {activeTab !== "search" && <SuggestedConnections />}
-          </div>
-        </div>
-      </Container>
+      {/* Mobile Bottom Navigation */}
+      <MobileBottomNav />
 
       {/* Create Post Modal */}
       <CreatePostModal
         isOpen={createModalOpen}
         onClose={() => setCreateModalOpen(false)}
         onPostCreated={() => {
+          setCreateModalOpen(false);
           // Refresh feed after creating post
-          window.location.reload();
+          router.refresh();
         }}
       />
     </div>

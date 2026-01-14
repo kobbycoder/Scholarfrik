@@ -1,5 +1,6 @@
 "use client";
 import { useState, Fragment } from "react";
+import { useRouter } from "next/navigation";
 import { navigationLinks } from "@/constants";
 import Image from "next/image";
 import Link from "next/link";
@@ -19,18 +20,29 @@ import {
   ChevronDown,
   Compass,
   MessageCircle,
+  Search,
 } from "lucide-react";
 
 const Navbar = () => {
   const { t } = useLanguage();
+  const router = useRouter();
   const { data: session, status } = useSession();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
 
   const isAuthenticated = status === "authenticated";
   const user = session?.user;
 
   const handleLogout = async () => {
     await signOut({ callbackUrl: "/" });
+  };
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      // Navigate to search results or filter feed
+      router.push(`/discover?search=${encodeURIComponent(searchQuery.trim())}`);
+    }
   };
 
   const navigations = navigationLinks.map((link, index) => (
@@ -62,10 +74,27 @@ const Navbar = () => {
             />
           </div>
 
-          {/* Desktop Navigation Links - Center */}
-          <nav className="hidden lg:flex">
-            <ul className="flex items-center space-x-8">{navigations}</ul>
-          </nav>
+          {/* Desktop Navigation Links or Search - Center */}
+          {isAuthenticated ? (
+            <div className="hidden md:flex flex-1 max-w-2xl mx-4 lg:mx-8">
+              <form onSubmit={handleSearch} className="w-full">
+                <div className="relative">
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 md:h-5 md:w-5 text-gray-400 dark:text-gray-500" />
+                  <input
+                    type="text"
+                    placeholder="Search..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full pl-9 md:pl-10 pr-4 py-1.5 md:py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-full border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent text-sm md:text-base"
+                  />
+                </div>
+              </form>
+            </div>
+          ) : (
+            <nav className="hidden lg:flex">
+              <ul className="flex items-center space-x-8">{navigations}</ul>
+            </nav>
+          )}
 
           {/* Desktop Right Side - Language, Theme, Notifications, Auth */}
           <div className="hidden lg:flex items-center space-x-4">
@@ -301,25 +330,48 @@ const Navbar = () => {
                       </div>
 
                       <div className="relative mt-6 flex-1 px-4 sm:px-6">
-                        {/* Mobile Navigation */}
-                        <nav className="space-y-6">
-                          <div className="space-y-2">
-                            {navigationLinks.map((link, index) => (
-                              <Link
-                                key={index}
-                                href={link.href}
-                                className="block px-3 py-2 rounded-md text-base font-medium text-scholarfrik-white hover:text-scholarfrik-accent hover:bg-scholarfrik-primary transition-all duration-200 hover:translate-x-1"
-                                onClick={() => setMobileMenuOpen(false)}
-                                style={{
-                                  animationDelay: `${index * 50}ms`,
-                                  animation: "fadeInUp 0.3s ease-out forwards",
-                                }}
-                              >
-                                {t(link.label.toLowerCase().replace(" ", "."))}
-                              </Link>
-                            ))}
+                        {/* Mobile Search (for authenticated users) */}
+                        {isAuthenticated ? (
+                          <div className="mb-6">
+                            <form onSubmit={handleSearch} className="w-full">
+                              <div className="relative">
+                                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+                                <input
+                                  type="text"
+                                  placeholder="Search..."
+                                  value={searchQuery}
+                                  onChange={(e) =>
+                                    setSearchQuery(e.target.value)
+                                  }
+                                  className="w-full pl-10 pr-4 py-3 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-lg border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent"
+                                />
+                              </div>
+                            </form>
                           </div>
-                        </nav>
+                        ) : (
+                          /* Mobile Navigation (for non-authenticated users) */
+                          <nav className="space-y-6">
+                            <div className="space-y-2">
+                              {navigationLinks.map((link, index) => (
+                                <Link
+                                  key={index}
+                                  href={link.href}
+                                  className="block px-3 py-2 rounded-md text-base font-medium text-scholarfrik-white hover:text-scholarfrik-accent hover:bg-scholarfrik-primary transition-all duration-200 hover:translate-x-1"
+                                  onClick={() => setMobileMenuOpen(false)}
+                                  style={{
+                                    animationDelay: `${index * 50}ms`,
+                                    animation:
+                                      "fadeInUp 0.3s ease-out forwards",
+                                  }}
+                                >
+                                  {t(
+                                    link.label.toLowerCase().replace(" ", ".")
+                                  )}
+                                </Link>
+                              ))}
+                            </div>
+                          </nav>
+                        )}
 
                         {/* Mobile Auth Section */}
                         <div className="mt-8 pt-6 border-t border-scholarfrik-gray-700">

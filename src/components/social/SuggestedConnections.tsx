@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Users, Loader2, UserPlus } from "lucide-react";
+import { Users, UserPlus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { followUser, searchStudents } from "@/actions/social";
+import { SidebarCardSkeleton, Skeleton } from "@/components/ui/skeleton";
 
 interface SuggestedUser {
   id: string;
@@ -69,29 +70,26 @@ export default function SuggestedConnections() {
 
   if (loading) {
     return (
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-        <h3 className="text-lg font-bold text-scholarfrik-primary mb-4 flex items-center">
-          <Users className="h-5 w-5 mr-2 text-scholarfrik-accent" />
-          Suggested Connections
-        </h3>
-        <div className="flex items-center justify-center py-8">
-          <Loader2 className="h-8 w-8 animate-spin text-scholarfrik-accent" />
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4 sm:p-6">
+        <div className="mb-4">
+          <Skeleton height={20} width="60%" />
         </div>
+        <SidebarCardSkeleton title={false} items={5} />
       </div>
     );
   }
 
   if (!users || users.length === 0) {
     return (
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-        <h3 className="text-lg font-bold text-scholarfrik-primary mb-4 flex items-center">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4 sm:p-6">
+        <h3 className="text-lg font-bold text-scholarfrik-primary dark:text-scholarfrik-accent mb-4 flex items-center">
           <Users className="h-5 w-5 mr-2 text-scholarfrik-accent" />
           Suggested Connections
         </h3>
         <div className="text-center py-8">
-          <Users className="h-12 w-12 text-gray-400 mx-auto mb-2 opacity-50" />
-          <p className="text-sm text-gray-600">No suggestions yet</p>
-          <p className="text-xs text-gray-500 mt-1">
+          <Users className="h-12 w-12 text-gray-400 dark:text-gray-500 mx-auto mb-2 opacity-50" />
+          <p className="text-sm text-gray-600 dark:text-gray-400">No suggestions yet</p>
+          <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
             We&apos;ll show you personalized recommendations
           </p>
         </div>
@@ -100,9 +98,9 @@ export default function SuggestedConnections() {
   }
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4 sm:p-6">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-lg font-bold text-scholarfrik-primary flex items-center">
+        <h3 className="text-lg font-bold text-scholarfrik-primary dark:text-scholarfrik-accent flex items-center">
           <Users className="h-5 w-5 mr-2 text-scholarfrik-accent" />
           Suggested for You
         </h3>
@@ -119,7 +117,7 @@ export default function SuggestedConnections() {
           users.map((user) => (
             <div
               key={user.id}
-              className="flex items-start space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors"
+              className="flex items-start space-x-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
             >
               {/* Avatar - Clickable */}
               <Link href={`/profile/${user.id}`} className="flex-shrink-0">
@@ -144,11 +142,11 @@ export default function SuggestedConnections() {
               {/* User Info */}
               <div className="flex-1 min-w-0">
                 <Link href={`/profile/${user.id}`} className="block group">
-                  <p className="font-semibold text-sm text-scholarfrik-primary group-hover:text-scholarfrik-accent transition-colors truncate">
+                  <p className="font-semibold text-sm text-scholarfrik-primary dark:text-scholarfrik-accent group-hover:text-scholarfrik-accent transition-colors truncate">
                     {user.first_name} {user.last_name}
                   </p>
                   {user.program_name && (
-                    <p className="text-xs text-gray-600 truncate">
+                    <p className="text-xs text-gray-600 dark:text-gray-400 truncate">
                       {user.program_name}
                     </p>
                   )}
@@ -168,7 +166,7 @@ export default function SuggestedConnections() {
                   disabled={followingStates[user.id]}
                   className={`mt-2 w-full px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-300 ${
                     followingStates[user.id]
-                      ? "bg-gray-100 text-gray-500 cursor-not-allowed"
+                      ? "bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 cursor-not-allowed"
                       : "bg-scholarfrik-accent text-white hover:bg-scholarfrik-accent/90"
                   }`}
                 >

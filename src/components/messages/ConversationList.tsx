@@ -4,7 +4,8 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { formatDistanceToNow } from "date-fns";
-import { MessageCircle, Loader2 } from "lucide-react";
+import { MessageCircle } from "lucide-react";
+import { ConversationListSkeleton } from "@/components/ui/skeleton";
 
 interface Conversation {
   id: string;
@@ -67,8 +68,8 @@ export default function ConversationList({
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-full">
-        <Loader2 className="h-6 w-6 animate-spin text-scholarfrik-accent" />
+      <div className="p-4">
+        <ConversationListSkeleton count={5} />
       </div>
     );
   }

@@ -6,7 +6,8 @@ import CommentCard from "./CommentCard";
 import CommentInput from "./CommentInput";
 import { addComment, getPostComments } from "@/actions/social";
 import { CommentWithAuthor } from "@/types/social";
-import { MessageCircle, Loader2 } from "lucide-react";
+import { MessageCircle } from "lucide-react";
+import { CommentListSkeleton } from "@/components/ui/skeleton";
 
 interface CommentSectionProps {
   postId: string;
@@ -91,12 +92,7 @@ export default function CommentSection({
   };
 
   if (loading && comments.length === 0) {
-    return (
-      <div className="py-8 text-center">
-        <Loader2 className="h-8 w-8 animate-spin text-scholarfrik-accent mx-auto mb-2" />
-        <p className="text-sm text-gray-600">Loading comments...</p>
-      </div>
-    );
+    return <CommentListSkeleton count={3} />;
   }
 
   if (error) {
@@ -117,7 +113,7 @@ export default function CommentSection({
     <div className="space-y-6">
       {/* Header with sort options */}
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-scholarfrik-primary flex items-center">
+        <h3 className="text-lg font-semibold text-scholarfrik-primary dark:text-scholarfrik-accent flex items-center">
           <MessageCircle className="h-5 w-5 mr-2" />
           Comments ({comments.length})
         </h3>
@@ -132,7 +128,7 @@ export default function CommentSection({
                 className={`px-3 py-1 rounded-lg text-sm font-medium transition-colors ${
                   sortBy === sort
                     ? "bg-scholarfrik-accent text-white"
-                    : "text-gray-600 hover:bg-gray-100"
+                    : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700"
                 }`}
               >
                 {sort.charAt(0).toUpperCase() + sort.slice(1)}
@@ -156,10 +152,10 @@ export default function CommentSection({
 
       {/* Comments List */}
       {comments.length === 0 ? (
-        <div className="text-center py-12 bg-gray-50 rounded-lg">
-          <MessageCircle className="h-12 w-12 text-gray-400 mx-auto mb-3" />
-          <p className="text-gray-600 font-medium mb-1">No comments yet</p>
-          <p className="text-sm text-gray-500">Be the first to comment!</p>
+        <div className="text-center py-12 bg-gray-50 dark:bg-gray-800 rounded-lg">
+          <MessageCircle className="h-12 w-12 text-gray-400 dark:text-gray-500 mx-auto mb-3" />
+          <p className="text-gray-600 dark:text-gray-400 font-medium mb-1">No comments yet</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">Be the first to comment!</p>
         </div>
       ) : (
         <div className="space-y-4">

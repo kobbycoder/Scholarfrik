@@ -323,6 +323,78 @@ export interface PaginatedResult<T> {
 }
 
 // =====================================================
+// Page/Community Types
+// =====================================================
+
+export type PageCategory =
+  | "study_group"
+  | "university"
+  | "program"
+  | "community"
+  | "organization";
+
+export interface Page {
+  id: string;
+  creator_id: string;
+  name: string;
+  slug: string;
+  description: string | null;
+  category: PageCategory | null;
+  profile_picture_url: string | null;
+  cover_picture_url: string | null;
+  is_public: boolean;
+  is_verified: boolean;
+  followers_count: number;
+  posts_count: number;
+  website_url: string | null;
+  location: string | null;
+  is_active: boolean;
+  created_at: Date;
+  updated_at: Date;
+}
+
+// Preview type for API responses (subset of Page fields)
+export interface PagePreview {
+  id: string;
+  name: string;
+  description: string | null;
+  profile_picture_url: string | null;
+  cover_picture_url: string | null;
+  followers_count: number;
+  category: PageCategory | null;
+  slug: string;
+  created_at: Date;
+}
+
+// Page with followed_at timestamp (for user's followed pages)
+export interface PageWithFollowedAt extends PagePreview {
+  followed_at: Date; // When user followed this page
+}
+
+export interface CreatePageInput {
+  name: string;
+  slug: string;
+  description?: string;
+  category?: PageCategory;
+  profile_picture_url?: string;
+  cover_picture_url?: string;
+  is_public?: boolean;
+  website_url?: string;
+  location?: string;
+}
+
+export interface UpdatePageInput {
+  name?: string;
+  description?: string;
+  category?: PageCategory;
+  profile_picture_url?: string;
+  cover_picture_url?: string;
+  is_public?: boolean;
+  website_url?: string;
+  location?: string;
+}
+
+// =====================================================
 // API Response Types
 // =====================================================
 

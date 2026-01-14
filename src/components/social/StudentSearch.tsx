@@ -4,7 +4,8 @@ import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
 import StudentCard from "./StudentCard";
 import { searchStudents } from "@/actions/social";
-import { Search, Loader2, Users } from "lucide-react";
+import { Search, Users } from "lucide-react";
+import { StudentListSkeleton } from "@/components/ui/skeleton";
 
 type SearchType = "search" | "suggested";
 
@@ -142,16 +143,7 @@ export default function StudentSearch({
 
       {/* Results */}
       {loading ? (
-        <div className="flex items-center justify-center py-12">
-          <div className="text-center">
-            <Loader2 className="h-12 w-12 animate-spin text-scholarfrik-accent mx-auto mb-4" />
-            <p className="text-gray-600">
-              {searchType === "suggested"
-                ? "Finding students for you..."
-                : "Searching..."}
-            </p>
-          </div>
-        </div>
+        <StudentListSkeleton count={5} />
       ) : error ? (
         <div className="bg-red-50 border border-red-200 rounded-xl p-8 text-center">
           <p className="text-red-600 mb-4">{error}</p>

@@ -35,13 +35,18 @@ export default auth((req) => {
     return NextResponse.redirect(loginUrl);
   }
 
+  // Redirect authenticated users from home page to discover
+  if (isAuthenticated && pathname === "/") {
+    return NextResponse.redirect(new URL("/discover", req.url));
+  }
+
   // Redirect to dashboard if accessing auth routes while authenticated
   if (isAuthRoute && isAuthenticated) {
     // Check if profile is completed
     if (!user?.profileCompleted && !isProfileCompletionRoute) {
       return NextResponse.redirect(new URL("/complete-profile", req.url));
     }
-    return NextResponse.redirect(new URL("/dashboard", req.url));
+    return NextResponse.redirect(new URL("/discover", req.url));
   }
 
   // Redirect to profile completion if profile is not completed and trying to access protected routes
