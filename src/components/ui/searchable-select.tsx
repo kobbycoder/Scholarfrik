@@ -74,12 +74,12 @@ export function SearchableSelect({
           )}
           <ComboboxInput
             className={cn(
-              "w-full py-2.5 sm:py-3 pr-10 border border-gray-300 dark:border-gray-600 rounded-lg",
+              "w-full py-2.5 sm:py-3 pr-10 border border-gray-300 rounded-lg",
               "text-sm sm:text-base",
               "focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent",
-              "bg-white dark:bg-gray-700 text-gray-900 dark:text-white",
+              "bg-white text-gray-900",
               "disabled:opacity-50 disabled:cursor-not-allowed",
-              "placeholder:text-gray-400 dark:placeholder:text-gray-500",
+              "placeholder:text-gray-400",
               icon ? "pl-10" : "pl-4",
               className
             )}
@@ -103,9 +103,9 @@ export function SearchableSelect({
           leaveTo="opacity-0"
           afterLeave={() => setQuery("")}
         >
-          <ComboboxOptions className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-lg bg-white dark:bg-gray-700 py-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
+          <ComboboxOptions className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-lg bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
             {filteredOptions.length === 0 && query !== "" ? (
-              <div className="relative cursor-default select-none py-2 px-4 text-xs sm:text-sm text-gray-500 dark:text-gray-400">
+              <div className="relative cursor-default select-none py-2 px-4 text-xs sm:text-sm text-gray-500">
                 No results found.
               </div>
             ) : (
@@ -117,10 +117,10 @@ export function SearchableSelect({
                     cn(
                       "relative cursor-pointer select-none py-2 pl-10 pr-4 text-sm sm:text-base",
                       focus
-                        ? "bg-scholarfrik-accent/10 text-scholarfrik-accent dark:bg-scholarfrik-accent/20"
-                        : "text-gray-900 dark:text-white",
+                        ? "bg-scholarfrik-accent/10 text-scholarfrik-accent"
+                        : "text-gray-900",
                       selected &&
-                        "bg-scholarfrik-accent/5 dark:bg-scholarfrik-accent/10"
+                        "bg-scholarfrik-accent/5"
                     )
                   }
                 >
@@ -134,7 +134,7 @@ export function SearchableSelect({
                       >
                         {option.label}
                         {option.subLabel && (
-                          <span className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 ml-2">
+                          <span className="text-xs sm:text-sm text-gray-500 ml-2">
                             {option.subLabel}
                           </span>
                         )}

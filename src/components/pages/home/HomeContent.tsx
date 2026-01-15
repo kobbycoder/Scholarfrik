@@ -160,7 +160,7 @@ const HomeContent = () => {
           {featuredStudents.map((student) => (
             <div
               key={student.id}
-              className="group bg-white dark:bg-gray-800 rounded-xl sm:rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-200 dark:border-gray-700"
+              className="group bg-white rounded-xl sm:rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-200"
             >
               {/* Student Image */}
               <div className="relative h-40 sm:h-48 overflow-hidden">
@@ -171,7 +171,7 @@ const HomeContent = () => {
                   className="object-cover group-hover:scale-105 transition-transform duration-300"
                 />
                 <div className="absolute top-3 left-3 sm:top-4 sm:left-4">
-                  <span className="bg-scholarfrik-accent text-gray-900 dark:text-white px-2 py-1 sm:px-3 sm:py-1 rounded-full text-xs sm:text-sm font-medium">
+                  <span className="bg-scholarfrik-accent text-gray-900 px-2 py-1 sm:px-3 sm:py-1 rounded-full text-xs sm:text-sm font-medium">
                     {student.year}
                   </span>
                 </div>
@@ -179,24 +179,24 @@ const HomeContent = () => {
 
               {/* Student Content */}
               <div className="p-4 sm:p-6">
-                <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-2">
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-2">
                   {student.name}
                 </h3>
-                <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300 mb-1 sm:mb-2">
+                <div className="flex items-center gap-2 text-gray-600 mb-1 sm:mb-2">
                   <GraduationCap className="h-3 w-3 sm:h-4 sm:w-4" />
                   <span className="text-xs sm:text-sm">{student.program}</span>
                 </div>
-                <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300 mb-1 sm:mb-2">
+                <div className="flex items-center gap-2 text-gray-600 mb-1 sm:mb-2">
                   <Globe className="h-3 w-3 sm:h-4 sm:w-4" />
                   <span className="text-xs sm:text-sm">
                     {student.university}
                   </span>
                 </div>
-                <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300 mb-3">
+                <div className="flex items-center gap-2 text-gray-600 mb-3">
                   <MapPin className="h-3 w-3 sm:h-4 sm:w-4" />
                   <span className="text-xs sm:text-sm">{student.location}</span>
                 </div>
-                <p className="text-gray-600 dark:text-gray-300 text-xs sm:text-sm mb-3 sm:mb-4 line-clamp-2">
+                <p className="text-gray-600 text-xs sm:text-sm mb-3 sm:mb-4 line-clamp-2">
                   {student.description}
                 </p>
 
@@ -222,7 +222,7 @@ const HomeContent = () => {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Star className="h-3 w-3 sm:h-4 sm:w-4 text-yellow-500" />
-                    <span className="text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300">
+                    <span className="text-xs sm:text-sm font-medium text-gray-700">
                       {student.achievements}
                     </span>
                   </div>
@@ -237,7 +237,7 @@ const HomeContent = () => {
         </div>
 
         {/* Networking Goals Section */}
-        <div className="bg-scholarfrik-primary dark:bg-gray-900 rounded-xl sm:rounded-2xl p-6 sm:p-8 lg:p-12 mb-12 lg:mb-16">
+        <div className="bg-scholarfrik-primary rounded-xl sm:rounded-2xl p-6 sm:p-8 lg:p-12 mb-12 lg:mb-16">
           <div className="text-center mb-6 sm:mb-8">
             <h3
               className="text-xl sm:text-2xl lg:text-3xl font-bold mb-3 sm:mb-4"
@@ -257,11 +257,11 @@ const HomeContent = () => {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
             {networkingGoals.map((goal) => (
               <div key={goal} className="text-center group">
-                <div className="bg-white dark:bg-gray-800 rounded-lg sm:rounded-xl p-3 sm:p-4 shadow-sm hover:shadow-md transition-shadow duration-300 cursor-pointer">
+                <div className="bg-white rounded-lg sm:rounded-xl p-3 sm:p-4 shadow-sm hover:shadow-md transition-shadow duration-300 cursor-pointer">
                   <div className="w-10 h-10 sm:w-12 sm:h-12 bg-scholarfrik-secondary rounded-full flex items-center justify-center mx-auto mb-2 sm:mb-3">
-                    <Target className="h-5 w-5 sm:h-6 sm:w-6 text-gray-900 dark:text-white" />
+                    <Target className="h-5 w-5 sm:h-6 sm:w-6 text-gray-900" />
                   </div>
-                  <p className="font-semibold text-gray-900 dark:text-white text-xs leading-tight">
+                  <p className="font-semibold text-gray-900 text-xs leading-tight">
                     {goal}
                   </p>
                 </div>
@@ -291,14 +291,14 @@ const HomeContent = () => {
             {successStories.map((story) => (
               <div
                 key={`${story.author}-${story.connection}`}
-                className="bg-white dark:bg-gray-800 rounded-lg sm:rounded-xl p-4 sm:p-6 shadow-sm border border-gray-200 dark:border-gray-700"
+                className="bg-white rounded-lg sm:rounded-xl p-4 sm:p-6 shadow-sm border border-gray-200"
               >
                 <div className="flex items-start gap-3 mb-3 sm:mb-4">
                   <div className="w-8 h-8 sm:w-10 sm:h-10 bg-scholarfrik-accent rounded-full flex items-center justify-center flex-shrink-0">
-                    <Heart className="h-4 w-4 sm:h-5 sm:w-5 text-gray-900 dark:text-white" />
+                    <Heart className="h-4 w-4 sm:h-5 sm:w-5 text-gray-900" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900 dark:text-white text-sm sm:text-base">
+                    <h4 className="font-semibold text-gray-900 text-sm sm:text-base">
                       {story.author}
                     </h4>
                     <p className="text-xs sm:text-sm text-scholarfrik-accent">
@@ -306,7 +306,7 @@ const HomeContent = () => {
                     </p>
                   </div>
                 </div>
-                <p className="text-gray-600 dark:text-gray-300 text-xs sm:text-sm italic leading-relaxed">
+                <p className="text-gray-600 text-xs sm:text-sm italic leading-relaxed">
                   &ldquo;{story.story}&rdquo;
                 </p>
               </div>
@@ -338,7 +338,7 @@ const HomeContent = () => {
               </button>
             </Link>
             <Link href="/signup">
-              <button className="border-2 border-gray-900 dark:border-white text-gray-900 dark:text-white px-8 py-3 rounded-full font-semibold hover:bg-gray-900 dark:hover:bg-white hover:text-white dark:hover:text-scholarfrik-primary transition-colors duration-300 flex items-center justify-center gap-2 cursor-pointer">
+              <button className="border-2 border-gray-900 text-gray-900 px-8 py-3 rounded-full font-semibold hover:bg-gray-900 hover:text-white transition-colors duration-300 flex items-center justify-center gap-2 cursor-pointer">
                 <Share2 className="h-5 w-5" />
                 Find Study Groups
               </button>

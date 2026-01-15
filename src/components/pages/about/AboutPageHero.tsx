@@ -109,7 +109,7 @@ const AboutPageHero = () => {
                   <item.icon className="absolute inset-0 m-auto h-6 w-6 text-white" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-3xl font-extrabold tracking-tight text-black dark:text-white">
+                  <span className="text-3xl font-extrabold tracking-tight text-black">
                     {item.value}
                   </span>
                   <span className="text-sm text-white">{item.label}</span>
@@ -195,7 +195,7 @@ const AboutPageHero = () => {
               ].map((member) => (
                 <div
                   key={member.name}
-                  className="group cursor-pointer relative rounded-3xl bg-white overflow-hidden dark:border-white/10 transition-transform duration-300 hover:-translate-y-0.5"
+                  className="group cursor-pointer relative rounded-3xl bg-white overflow-hidden transition-transform duration-300 hover:-translate-y-0.5"
                 >
                   <div className="relative h-52 w-full flex items-center justify-center">
                     <div className="relative h-24 w-24">

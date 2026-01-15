@@ -86,12 +86,12 @@ export default function Modal() {
 
       {/* Main modal panel */}
       <Dialog.Panel className="relative w-full max-w-md mx-auto">
-        <div className="bg-white dark:bg-gray-800/95 backdrop-blur-lg rounded-3xl p-8 shadow-2xl border border-white/20 dark:border-gray-700">
+        <div className="bg-white backdrop-blur-lg rounded-3xl p-8 shadow-2xl border border-white/20">
           {/* Modern loading animation */}
           <div className="flex flex-col items-center space-y-6">
             {/* Animated loading spinner with gradient */}
             <div className="relative">
-              <div className="w-20 h-20 rounded-full border-4 border-gray-200 dark:border-gray-700"></div>
+              <div className="w-20 h-20 rounded-full border-4 border-gray-200"></div>
               <div className="absolute top-0 left-0 w-20 h-20 rounded-full border-4 border-transparent border-t-scholarfrik-accent border-r-scholarfrik-accent animate-spin"></div>
               {/* Inner pulsing circle */}
               <div className="absolute inset-2 rounded-full bg-gradient-to-r from-scholarfrik-accent/20 to-scholarfrik-accent/40 animate-pulse"></div>
@@ -101,11 +101,11 @@ export default function Modal() {
 
             {/* Content */}
             <div className="text-center space-y-3">
-              <Dialog.Title className="text-xl font-bold text-gray-800 dark:text-white">
+              <Dialog.Title className="text-xl font-bold text-gray-800">
                 {state.content?.title}
               </Dialog.Title>
               {state.content?.message && (
-                <Dialog.Description className="text-gray-600 dark:text-gray-300 leading-relaxed max-w-sm">
+                <Dialog.Description className="text-gray-600 leading-relaxed max-w-sm">
                   {state.content.message}
                 </Dialog.Description>
               )}
@@ -134,15 +134,15 @@ export default function Modal() {
       ) : (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div
-            className="fixed inset-0 bg-black/50 dark:bg-black/70"
+            className="fixed inset-0 bg-black/50"
             aria-hidden="true"
           />
 
-          <Dialog.Panel className="relative w-full max-w-md rounded-lg bg-white dark:bg-gray-800 p-6 shadow-xl">
+          <Dialog.Panel className="relative w-full max-w-md rounded-lg bg-white p-6 shadow-xl">
             {state.showCloseIcon && !state.preventDismiss && (
               <button
                 onClick={handleCancel}
-                className="absolute top-4 right-4 text-gray-400 hover:text-gray-500 dark:text-gray-500 dark:hover:text-gray-400"
+                className="absolute top-4 right-4 text-gray-400 hover:text-gray-500"
               >
                 <X className="h-6 w-6" />
               </button>
@@ -164,12 +164,12 @@ export default function Modal() {
 
               {/* Content */}
               <div className="mt-4">
-                <Dialog.Title className="text-lg font-medium text-gray-900 dark:text-white">
+                <Dialog.Title className="text-lg font-medium text-gray-900">
                   {state.content?.title}
                 </Dialog.Title>
 
                 {state.content?.message && (
-                  <Dialog.Description className="mt-2 text-gray-500 dark:text-gray-300">
+                  <Dialog.Description className="mt-2 text-gray-500">
                     {state.content.message}
                   </Dialog.Description>
                 )}
@@ -177,7 +177,7 @@ export default function Modal() {
                 {state.content?.custom && (
                   <Dialog.Description
                     as="div"
-                    className="mt-2 text-gray-500 dark:text-gray-300 max-w-[90vw] max-h-[80vh] overflow-auto"
+                    className="mt-2 text-gray-500 max-w-[90vw] max-h-[80vh] overflow-auto"
                   >
                     {state.content.custom}
                   </Dialog.Description>
@@ -195,7 +195,7 @@ export default function Modal() {
                     (!state.content?.custom && (
                       <button
                         onClick={handleCancel}
-                        className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 transition-colors"
+                        className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-gray-700 transition-colors"
                       >
                         {state.buttons?.cancel || "Cancel"}
                       </button>

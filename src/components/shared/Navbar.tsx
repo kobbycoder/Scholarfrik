@@ -6,7 +6,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "../ui/button";
 import Container from "./Container";
-import ThemeToggle from "./ThemeToggle";
+// ThemeToggle temporarily disabled while dark mode is turned off
+// import ThemeToggle from "./ThemeToggle";
 import LanguageSelector from "./LanguageSelector";
 import NotificationDropdown from "../notifications/NotificationDropdown";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -79,13 +80,13 @@ const Navbar = () => {
             <div className="hidden md:flex flex-1 max-w-2xl mx-4 lg:mx-8">
               <form onSubmit={handleSearch} className="w-full">
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 md:h-5 md:w-5 text-gray-400 dark:text-gray-500" />
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 md:h-5 md:w-5 text-gray-400" />
                   <input
                     type="text"
                     placeholder="Search..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-9 md:pl-10 pr-4 py-1.5 md:py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-full border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent text-sm md:text-base"
+                    className="w-full pl-9 md:pl-10 pr-4 py-1.5 md:py-2 bg-white text-gray-900 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent text-sm md:text-base"
                   />
                 </div>
               </form>
@@ -100,9 +101,6 @@ const Navbar = () => {
           <div className="hidden lg:flex items-center space-x-4">
             {/* Language Selector */}
             <LanguageSelector />
-
-            {/* Theme Toggle */}
-            <ThemeToggle />
 
             {/* Notifications Bell (only when authenticated) */}
             {isAuthenticated && <NotificationDropdown />}
@@ -152,12 +150,12 @@ const Navbar = () => {
                   leaveFrom="transform opacity-100 scale-100"
                   leaveTo="transform opacity-0 scale-95"
                 >
-                  <HeadlessMenu.Items className="absolute right-0 mt-2 w-56 origin-top-right rounded-xl bg-white dark:bg-gray-800 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none overflow-hidden">
-                    <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
-                      <p className="text-sm font-medium text-gray-900 dark:text-white">
+                  <HeadlessMenu.Items className="absolute right-0 mt-2 w-56 origin-top-right rounded-xl bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none overflow-hidden">
+                    <div className="px-4 py-3 border-b border-gray-200">
+                      <p className="text-sm font-medium text-gray-900">
                         {user?.name || "User"}
                       </p>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
+                      <p className="text-xs text-gray-500 truncate">
                         {user?.email}
                       </p>
                     </div>
@@ -170,7 +168,7 @@ const Navbar = () => {
                             className={`${
                               active
                                 ? "bg-scholarfrik-accent/10 text-scholarfrik-accent"
-                                : "text-gray-700 dark:text-gray-300"
+                                : "text-gray-700"
                             } flex items-center px-4 py-2 text-sm transition-colors duration-150`}
                           >
                             <User className="h-4 w-4 mr-3" />
@@ -186,7 +184,7 @@ const Navbar = () => {
                             className={`${
                               active
                                 ? "bg-scholarfrik-accent/10 text-scholarfrik-accent"
-                                : "text-gray-700 dark:text-gray-300"
+                                : "text-gray-700"
                             } flex items-center px-4 py-2 text-sm transition-colors duration-150`}
                           >
                             <Compass className="h-4 w-4 mr-3" />
@@ -202,7 +200,7 @@ const Navbar = () => {
                             className={`${
                               active
                                 ? "bg-scholarfrik-accent/10 text-scholarfrik-accent"
-                                : "text-gray-700 dark:text-gray-300"
+                                : "text-gray-700"
                             } flex items-center px-4 py-2 text-sm transition-colors duration-150`}
                           >
                             <MessageCircle className="h-4 w-4 mr-3" />
@@ -217,8 +215,8 @@ const Navbar = () => {
                             onClick={handleLogout}
                             className={`${
                               active
-                                ? "bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400"
-                                : "text-gray-700 dark:text-gray-300"
+                                ? "bg-red-50 text-red-600"
+                                : "text-gray-700"
                             } flex items-center w-full px-4 py-2 text-sm transition-colors duration-150`}
                           >
                             <LogOut className="h-4 w-4 mr-3" />
@@ -251,10 +249,9 @@ const Navbar = () => {
 
           {/* Mobile Menu Button */}
           <div className="lg:hidden flex items-center space-x-2">
-            {/* Mobile Language & Theme */}
+            {/* Mobile Language */}
             <div className="flex items-center space-x-2">
               <LanguageSelector />
-              <ThemeToggle />
             </div>
 
             <button
@@ -343,7 +340,7 @@ const Navbar = () => {
                                   onChange={(e) =>
                                     setSearchQuery(e.target.value)
                                   }
-                                  className="w-full pl-10 pr-4 py-3 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-lg border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent"
+                                  className="w-full pl-10 pr-4 py-3 bg-white text-gray-900 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent"
                                 />
                               </div>
                             </form>
@@ -447,7 +444,7 @@ const Navbar = () => {
                                   setMobileMenuOpen(false);
                                 }}
                                 variant="outline"
-                                className="w-full rounded-lg border border-red-400 text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 px-6 py-3 font-medium transition-all duration-200 hover:scale-105 hover:shadow-lg"
+                                className="w-full rounded-lg border border-red-400 text-red-400 hover:bg-red-50 px-6 py-3 font-medium transition-all duration-200 hover:scale-105 hover:shadow-lg"
                               >
                                 <LogOut className="h-4 w-4 mr-2" />
                                 Logout

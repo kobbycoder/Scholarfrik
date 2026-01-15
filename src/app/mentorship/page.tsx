@@ -223,50 +223,50 @@ const successStories = [
 
 export default function MentorshipPage() {
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-gray-50">
       <Container>
         <div className="py-8 lg:py-12">
           {/* Header */}
           <div className="text-center mb-12">
-            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
               Mentorship Program
             </h1>
-            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-8">
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
               Connect with experienced mentors and provide guidance to fellow
               African students for academic and career success
             </p>
 
             {/* Quick Stats */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto">
-              <div className="bg-white dark:bg-gray-800 rounded-lg p-4 text-center">
+              <div className="bg-white rounded-lg p-4 text-center">
                 <div className="text-2xl font-bold text-scholarfrik-accent">
                   208
                 </div>
-                <div className="text-sm text-gray-600 dark:text-gray-300">
+                <div className="text-sm text-gray-600">
                   Mentors
                 </div>
               </div>
-              <div className="bg-white dark:bg-gray-800 rounded-lg p-4 text-center">
+              <div className="bg-white rounded-lg p-4 text-center">
                 <div className="text-2xl font-bold text-scholarfrik-accent">
                   1,247
                 </div>
-                <div className="text-sm text-gray-600 dark:text-gray-300">
+                <div className="text-sm text-gray-600">
                   Mentees
                 </div>
               </div>
-              <div className="bg-white dark:bg-gray-800 rounded-lg p-4 text-center">
+              <div className="bg-white rounded-lg p-4 text-center">
                 <div className="text-2xl font-bold text-scholarfrik-accent">
                   6
                 </div>
-                <div className="text-sm text-gray-600 dark:text-gray-300">
+                <div className="text-sm text-gray-600">
                   Categories
                 </div>
               </div>
-              <div className="bg-white dark:bg-gray-800 rounded-lg p-4 text-center">
+              <div className="bg-white rounded-lg p-4 text-center">
                 <div className="text-2xl font-bold text-scholarfrik-accent">
                   4.8
                 </div>
-                <div className="text-sm text-gray-600 dark:text-gray-300">
+                <div className="text-sm text-gray-600">
                   Avg Rating
                 </div>
               </div>
@@ -275,25 +275,25 @@ export default function MentorshipPage() {
 
           {/* Mentorship Types */}
           <div className="mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">
               Types of Mentorship
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
               {mentorshipTypes.map((type, index) => (
                 <div
                   key={index}
-                  className="bg-white dark:bg-gray-800 rounded-xl p-6 text-center hover:shadow-lg transition-shadow duration-300"
+                  className="bg-white rounded-xl p-6 text-center hover:shadow-lg transition-shadow duration-300"
                 >
                   <div className="flex justify-center mb-3 text-scholarfrik-accent">
                     {type.icon}
                   </div>
-                  <h3 className="font-semibold text-gray-900 dark:text-white text-sm mb-1">
+                  <h3 className="font-semibold text-gray-900 text-sm mb-1">
                     {type.name}
                   </h3>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">
+                  <p className="text-xs text-gray-500 mb-2">
                     {type.count} mentors
                   </p>
-                  <p className="text-xs text-gray-600 dark:text-gray-300">
+                  <p className="text-xs text-gray-600">
                     {type.description}
                   </p>
                 </div>
@@ -303,14 +303,14 @@ export default function MentorshipPage() {
 
           {/* Featured Mentors */}
           <div className="mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">
               Featured Mentors
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {featuredMentors.map((mentor) => (
                 <div
                   key={mentor.id}
-                  className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
+                  className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
                 >
                   <div className="relative h-48">
                     <Image
@@ -328,8 +328,8 @@ export default function MentorshipPage() {
                       <span
                         className={`px-3 py-1 rounded-full text-sm font-medium ${
                           mentor.availability === "Available"
-                            ? "bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400"
-                            : "bg-gray-100 text-gray-800 dark:bg-gray-900/20 dark:text-gray-400"
+                            ? "bg-green-100 text-green-800"
+                            : "bg-gray-100 text-gray-800"
                         }`}
                       >
                         {mentor.availability}
@@ -338,13 +338,13 @@ export default function MentorshipPage() {
                   </div>
 
                   <div className="p-6">
-                    <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-1">
+                    <h3 className="text-xl font-bold text-gray-900 mb-1">
                       {mentor.name}
                     </h3>
-                    <p className="text-sm text-gray-600 dark:text-gray-300 mb-1">
+                    <p className="text-sm text-gray-600 mb-1">
                       {mentor.title}
                     </p>
-                    <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">
+                    <p className="text-sm text-gray-500 mb-3">
                       {mentor.university} • {mentor.location}
                     </p>
 
@@ -352,13 +352,13 @@ export default function MentorshipPage() {
                       <p className="text-sm font-medium text-scholarfrik-accent mb-2">
                         {mentor.expertise}
                       </p>
-                      <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+                      <p className="text-gray-600 text-sm leading-relaxed">
                         {mentor.description}
                       </p>
                     </div>
 
                     {/* Mentor Stats */}
-                    <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 mb-4">
+                    <div className="flex items-center justify-between text-sm text-gray-500 mb-4">
                       <div className="flex items-center space-x-1">
                         <Users className="h-4 w-4" />
                         <span>{mentor.mentees} mentees</span>
@@ -374,7 +374,7 @@ export default function MentorshipPage() {
                       {mentor.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-2 py-1 rounded text-xs"
+                          className="bg-gray-100 text-gray-600 px-2 py-1 rounded text-xs"
                         >
                           {tag}
                         </span>
@@ -387,7 +387,7 @@ export default function MentorshipPage() {
                         <MessageCircle className="h-4 w-4" />
                         Request Mentorship
                       </button>
-                      <button className="px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg transition-colors cursor-pointer">
+                      <button className="px-4 py-2 border border-gray-300 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors cursor-pointer">
                         View Profile
                       </button>
                     </div>
@@ -399,7 +399,7 @@ export default function MentorshipPage() {
 
           {/* Benefits Section */}
           <div className="mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">
               Benefits of Mentorship
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -408,10 +408,10 @@ export default function MentorshipPage() {
                   <div className="w-16 h-16 bg-scholarfrik-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Star className="h-8 w-8 text-scholarfrik-accent" />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">
+                  <h3 className="text-xl font-bold text-gray-900 mb-3">
                     {benefit.title}
                   </h3>
-                  <p className="text-gray-600 dark:text-gray-300">
+                  <p className="text-gray-600">
                     {benefit.description}
                   </p>
                 </div>
@@ -421,33 +421,33 @@ export default function MentorshipPage() {
 
           {/* Success Stories */}
           <div className="mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">
               Mentorship Success Stories
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {successStories.map((story, index) => (
                 <div
                   key={index}
-                  className="bg-white dark:bg-gray-800 rounded-xl p-6 text-center shadow-lg"
+                  className="bg-white rounded-xl p-6 text-center shadow-lg"
                 >
-                  <h3 className="font-bold text-gray-900 dark:text-white mb-1">
+                  <h3 className="font-bold text-gray-900 mb-1">
                     {story.name}
                   </h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-300 mb-1">
+                  <p className="text-sm text-gray-600 mb-1">
                     {story.program} • {story.university}
                   </p>
                   <p className="text-sm text-scholarfrik-accent font-medium mb-3">
                     Mentored by {story.mentor}
                   </p>
                   <div className="mb-3">
-                    <p className="text-sm font-semibold text-gray-900 dark:text-white mb-1">
+                    <p className="text-sm font-semibold text-gray-900 mb-1">
                       Achievement:
                     </p>
-                    <p className="text-sm text-gray-600 dark:text-gray-300">
+                    <p className="text-sm text-gray-600">
                       {story.achievement}
                     </p>
                   </div>
-                  <p className="text-sm text-gray-600 dark:text-gray-300 italic">
+                  <p className="text-sm text-gray-600 italic">
                     &quot;{story.quote}&quot;
                   </p>
                 </div>
@@ -457,7 +457,7 @@ export default function MentorshipPage() {
 
           {/* How It Works */}
           <div className="mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">
               How Mentorship Works
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -465,10 +465,10 @@ export default function MentorshipPage() {
                 <div className="w-16 h-16 bg-scholarfrik-accent rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="text-white font-bold text-xl">1</span>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">
                   Find Your Mentor
                 </h3>
-                <p className="text-gray-600 dark:text-gray-300">
+                <p className="text-gray-600">
                   Browse our database of experienced mentors and find someone
                   who matches your academic and career goals.
                 </p>
@@ -478,10 +478,10 @@ export default function MentorshipPage() {
                 <div className="w-16 h-16 bg-scholarfrik-secondary rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="text-white font-bold text-xl">2</span>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">
                   Connect & Plan
                 </h3>
-                <p className="text-gray-600 dark:text-gray-300">
+                <p className="text-gray-600">
                   Send a mentorship request, discuss your goals, and create a
                   structured mentoring plan together.
                 </p>
@@ -491,10 +491,10 @@ export default function MentorshipPage() {
                 <div className="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="text-white font-bold text-xl">3</span>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">
                   Grow Together
                 </h3>
-                <p className="text-gray-600 dark:text-gray-300">
+                <p className="text-gray-600">
                   Meet regularly, work on your goals, and benefit from
                   personalized guidance and professional insights.
                 </p>
@@ -522,11 +522,11 @@ export default function MentorshipPage() {
           </div>
 
           {/* Call to Action */}
-          <div className="text-center bg-white dark:bg-gray-800 rounded-2xl p-8">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+          <div className="text-center bg-white rounded-2xl p-8">
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">
               Ready to Start Your Mentorship Journey?
             </h2>
-            <p className="text-gray-600 dark:text-gray-300 mb-6 max-w-2xl mx-auto">
+            <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
               Whether you&apos;re looking for guidance or ready to mentor others,
               Scholarfrik&apos;s mentorship program connects African students for
               mutual growth and success.

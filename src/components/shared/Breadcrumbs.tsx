@@ -48,7 +48,7 @@ export default function Breadcrumbs({
 
   return (
     <nav
-      className={`flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400 ${className}`}
+      className={`flex items-center space-x-2 text-sm text-gray-600 ${className}`}
       aria-label="Breadcrumb"
     >
       {showHome && (
@@ -61,7 +61,7 @@ export default function Breadcrumbs({
             <span className="sr-only">Home</span>
           </Link>
           {breadcrumbItems.length > 0 && (
-            <ChevronRight className="h-4 w-4 text-gray-400 dark:text-gray-500" />
+            <ChevronRight className="h-4 w-4 text-gray-400" />
           )}
         </>
       )}
@@ -72,7 +72,7 @@ export default function Breadcrumbs({
         return (
           <div key={item.href} className="flex items-center space-x-2">
             {item.icon && (
-              <span className="text-gray-500 dark:text-gray-400">
+              <span className="text-gray-500">
                 {item.icon}
               </span>
             )}
@@ -88,7 +88,7 @@ export default function Breadcrumbs({
                 >
                   {item.label}
                 </Link>
-                <ChevronRight className="h-4 w-4 text-gray-400 dark:text-gray-500" />
+                <ChevronRight className="h-4 w-4 text-gray-400" />
               </>
             )}
           </div>

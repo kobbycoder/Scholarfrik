@@ -187,7 +187,7 @@ const HomeHerosection = () => {
                 <div className="space-y-3">
                   {/* Rating Section */}
                   <div className="flex items-center gap-2">
-                    <span className="text-xl lg:text-2xl font-bold text-gray-800 dark:text-white">
+                    <span className="text-xl lg:text-2xl font-bold text-gray-800">
                       4.9
                     </span>
                     <div className="flex gap-0.5">
@@ -210,16 +210,16 @@ const HomeHerosection = () => {
                       ].map((avatar) => (
                         <div
                           key={avatar.id}
-                          className="h-6 w-6 rounded-full border-2 border-white dark:border-neutral-900"
+                          className="h-6 w-6 rounded-full border-2 border-white"
                           style={{ backgroundColor: avatar.bg }}
                         />
                       ))}
                     </div>
                     <div>
-                      <div className="text-base font-bold text-gray-800 dark:text-white">
+                      <div className="text-base font-bold text-gray-800">
                         100k+
                       </div>
-                      <div className="text-xs text-white dark:text-muted-foreground">
+                      <div className="text-xs text-white">
                         Student Reviews
                       </div>
                     </div>
@@ -268,17 +268,17 @@ const HomeHerosection = () => {
               {/* Navigation Arrows */}
               <button
                 onClick={scrollPrev}
-                className="absolute left-4 top-1/2 -translate-y-1/2 z-30 bg-white/80 dark:bg-gray-800/80 hover:bg-white dark:hover:bg-gray-800 rounded-full p-2 shadow-lg transition-all duration-300 hover:scale-110"
+                className="absolute left-4 top-1/2 -translate-y-1/2 z-30 bg-white/80 hover:bg-white rounded-full p-2 shadow-lg transition-all duration-300 hover:scale-110"
                 aria-label="Previous slide"
               >
-                <ChevronLeft className="h-5 w-5 text-gray-900 dark:text-white" />
+                <ChevronLeft className="h-5 w-5 text-gray-900" />
               </button>
               <button
                 onClick={scrollNext}
-                className="absolute right-4 top-1/2 -translate-y-1/2 z-30 bg-white/80 dark:bg-gray-800/80 hover:bg-white dark:hover:bg-gray-800 rounded-full p-2 shadow-lg transition-all duration-300 hover:scale-110"
+                className="absolute right-4 top-1/2 -translate-y-1/2 z-30 bg-white/80 hover:bg-white rounded-full p-2 shadow-lg transition-all duration-300 hover:scale-110"
                 aria-label="Next slide"
               >
-                <ChevronRight className="h-5 w-5 text-gray-900 dark:text-white" />
+                <ChevronRight className="h-5 w-5 text-gray-900" />
               </button>
 
               {/* Navigation Dots */}

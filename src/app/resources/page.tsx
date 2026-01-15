@@ -179,15 +179,15 @@ const programs = [
 
 export default function ResourcesPage() {
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-gray-50">
       <Container>
         <div className="py-8 lg:py-12">
           {/* Header */}
           <div className="text-center mb-12">
-            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
               Study Resources
             </h1>
-            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-8">
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
               Access free study materials, textbooks, and academic resources
               shared by African students worldwide
             </p>
@@ -199,42 +199,42 @@ export default function ResourcesPage() {
                 <input
                   type="text"
                   placeholder="Search for study materials, textbooks, or resources..."
-                  className="w-full pl-12 pr-4 py-4 rounded-2xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent"
+                  className="w-full pl-12 pr-4 py-4 rounded-2xl border border-gray-300 bg-white text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent"
                 />
               </div>
             </div>
 
             {/* Quick Stats */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto">
-              <div className="bg-white dark:bg-gray-800 rounded-lg p-4 text-center">
+              <div className="bg-white rounded-lg p-4 text-center">
                 <div className="text-2xl font-bold text-scholarfrik-accent">
                   1,114
                 </div>
-                <div className="text-sm text-gray-600 dark:text-gray-300">
+                <div className="text-sm text-gray-600">
                   Resources
                 </div>
               </div>
-              <div className="bg-white dark:bg-gray-800 rounded-lg p-4 text-center">
+              <div className="bg-white rounded-lg p-4 text-center">
                 <div className="text-2xl font-bold text-scholarfrik-accent">
                   10
                 </div>
-                <div className="text-sm text-gray-600 dark:text-gray-300">
+                <div className="text-sm text-gray-600">
                   Universities
                 </div>
               </div>
-              <div className="bg-white dark:bg-gray-800 rounded-lg p-4 text-center">
+              <div className="bg-white rounded-lg p-4 text-center">
                 <div className="text-2xl font-bold text-scholarfrik-accent">
                   6
                 </div>
-                <div className="text-sm text-gray-600 dark:text-gray-300">
+                <div className="text-sm text-gray-600">
                   Categories
                 </div>
               </div>
-              <div className="bg-white dark:bg-gray-800 rounded-lg p-4 text-center">
+              <div className="bg-white rounded-lg p-4 text-center">
                 <div className="text-2xl font-bold text-scholarfrik-accent">
                   5,501
                 </div>
-                <div className="text-sm text-gray-600 dark:text-gray-300">
+                <div className="text-sm text-gray-600">
                   Downloads
                 </div>
               </div>
@@ -243,7 +243,7 @@ export default function ResourcesPage() {
 
           {/* Resource Categories */}
           <div className="mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">
               Browse by Category
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
@@ -253,18 +253,18 @@ export default function ResourcesPage() {
                   href={`/resources/category/${category.name
                     .toLowerCase()
                     .replace(" ", "-")}`}
-                  className="bg-white dark:bg-gray-800 rounded-xl p-6 text-center hover:shadow-lg transition-shadow duration-300 group"
+                  className="bg-white rounded-xl p-6 text-center hover:shadow-lg transition-shadow duration-300 group"
                 >
                   <div className="flex justify-center mb-3 text-scholarfrik-accent group-hover:scale-110 transition-transform duration-300">
                     {category.icon}
                   </div>
-                  <h3 className="font-semibold text-gray-900 dark:text-white text-sm mb-1">
+                  <h3 className="font-semibold text-gray-900 text-sm mb-1">
                     {category.name}
                   </h3>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">
+                  <p className="text-xs text-gray-500 mb-2">
                     {category.count} resources
                   </p>
-                  <p className="text-xs text-gray-600 dark:text-gray-300">
+                  <p className="text-xs text-gray-600">
                     {category.description}
                   </p>
                 </Link>
@@ -275,11 +275,11 @@ export default function ResourcesPage() {
           {/* Filters */}
           <div className="mb-8">
             <div className="flex flex-col sm:flex-row gap-4 items-center justify-between">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+              <h2 className="text-2xl font-bold text-gray-900">
                 Featured Resources
               </h2>
               <div className="flex flex-col sm:flex-row gap-3">
-                <select className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                <select className="px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900">
                   <option>All Universities</option>
                   {universities.map((uni) => (
                     <option key={uni} value={uni}>
@@ -287,7 +287,7 @@ export default function ResourcesPage() {
                     </option>
                   ))}
                 </select>
-                <select className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                <select className="px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900">
                   <option>All Programs</option>
                   {programs.map((program) => (
                     <option key={program} value={program}>
@@ -295,7 +295,7 @@ export default function ResourcesPage() {
                     </option>
                   ))}
                 </select>
-                <select className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                <select className="px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900">
                   <option>Most Downloaded</option>
                   <option>Highest Rated</option>
                   <option>Most Recent</option>
@@ -309,7 +309,7 @@ export default function ResourcesPage() {
             {featuredResources.map((resource) => (
               <div
                 key={resource.id}
-                className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
+                className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
               >
                 <div className="relative h-32">
                   <Image
@@ -332,26 +332,26 @@ export default function ResourcesPage() {
                 </div>
 
                 <div className="p-6">
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 line-clamp-2">
+                  <h3 className="text-lg font-bold text-gray-900 mb-2 line-clamp-2">
                     {resource.title}
                   </h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">
+                  <p className="text-sm text-gray-600 mb-2">
                     {resource.university} • {resource.program}
                   </p>
-                  <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 line-clamp-2">
+                  <p className="text-gray-600 text-sm mb-4 line-clamp-2">
                     {resource.description}
                   </p>
 
                   {/* Resource Details */}
                   <div className="space-y-2 mb-4">
-                    <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
+                    <div className="flex items-center justify-between text-sm text-gray-500">
                       <div className="flex items-center space-x-1">
                         <Download className="h-4 w-4" />
                         <span>{resource.downloads} downloads</span>
                       </div>
                       <span>{resource.fileSize}</span>
                     </div>
-                    <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
+                    <div className="flex items-center justify-between text-sm text-gray-500">
                       <span>By {resource.uploadedBy}</span>
                       <span>
                         {new Date(resource.uploadDate).toLocaleDateString()}
@@ -364,7 +364,7 @@ export default function ResourcesPage() {
                     {resource.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-2 py-1 rounded text-xs"
+                        className="bg-gray-100 text-gray-600 px-2 py-1 rounded text-xs"
                       >
                         {tag}
                       </span>
@@ -377,7 +377,7 @@ export default function ResourcesPage() {
                       <Download className="h-4 w-4" />
                       Download
                     </button>
-                    <button className="px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg transition-colors cursor-pointer">
+                    <button className="px-4 py-2 border border-gray-300 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors cursor-pointer">
                       <ExternalLink className="h-4 w-4" />
                     </button>
                   </div>
@@ -405,16 +405,16 @@ export default function ResourcesPage() {
           </div>
 
           {/* Guidelines */}
-          <div className="bg-white dark:bg-gray-800 rounded-2xl p-8">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white text-center mb-8">
+          <div className="bg-white rounded-2xl p-8">
+            <h2 className="text-2xl font-bold text-gray-900 text-center mb-8">
               Resource Guidelines
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div>
-                <h3 className="font-semibold text-gray-900 dark:text-white mb-3">
+                <h3 className="font-semibold text-gray-900 mb-3">
                   What You Can Share
                 </h3>
-                <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-300">
+                <ul className="space-y-2 text-sm text-gray-600">
                   <li>• Your own lecture notes and study guides</li>
                   <li>• Past exam papers (with permission)</li>
                   <li>• Open-source textbooks and materials</li>
@@ -424,10 +424,10 @@ export default function ResourcesPage() {
                 </ul>
               </div>
               <div>
-                <h3 className="font-semibold text-gray-900 dark:text-white mb-3">
+                <h3 className="font-semibold text-gray-900 mb-3">
                   Important Guidelines
                 </h3>
-                <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-300">
+                <ul className="space-y-2 text-sm text-gray-600">
                   <li>• Respect copyright and intellectual property</li>
                   <li>
                     • Only share materials you have permission to distribute

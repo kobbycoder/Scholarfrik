@@ -48,15 +48,15 @@ export default function PostsTab({
 
   if (posts.length === 0) {
     return (
-      <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-8 sm:p-12">
+      <div className="bg-white border border-gray-200 rounded-xl p-8 sm:p-12">
         <div className="text-center">
           <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
             <MessageSquare className="h-8 w-8 text-gray-400" />
           </div>
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+          <h3 className="text-lg font-semibold text-gray-900 mb-2">
             No posts yet
           </h3>
-          <p className="text-gray-500 dark:text-gray-400 text-sm sm:text-base mb-6">
+          <p className="text-gray-500 text-sm sm:text-base mb-6">
             Start sharing your academic journey with the community!
           </p>
           <button

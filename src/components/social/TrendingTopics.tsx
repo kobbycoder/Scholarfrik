@@ -64,15 +64,15 @@ export default function TrendingTopics() {
 
   if (topics.length === 0) {
     return (
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4 sm:p-6">
-        <h3 className="text-lg font-bold text-scholarfrik-primary dark:text-scholarfrik-accent mb-4 flex items-center">
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sm:p-6">
+        <h3 className="text-lg font-bold text-scholarfrik-primary mb-4 flex items-center">
           <TrendingUp className="h-5 w-5 mr-2 text-scholarfrik-accent" />
           Trending Topics
         </h3>
         <div className="text-center py-8">
-          <Hash className="h-12 w-12 text-gray-400 dark:text-gray-500 mx-auto mb-2" />
-          <p className="text-sm text-gray-600 dark:text-gray-400">No trending topics yet</p>
-          <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+          <Hash className="h-12 w-12 text-gray-400 mx-auto mb-2" />
+          <p className="text-sm text-gray-600">No trending topics yet</p>
+          <p className="text-xs text-gray-500 mt-1">
             Use #hashtags in your posts!
           </p>
         </div>
@@ -81,8 +81,8 @@ export default function TrendingTopics() {
   }
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4 sm:p-6">
-      <h3 className="text-lg font-bold text-scholarfrik-primary dark:text-scholarfrik-accent mb-4 flex items-center">
+    <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sm:p-6">
+      <h3 className="text-lg font-bold text-scholarfrik-primary mb-4 flex items-center">
         <TrendingUp className="h-5 w-5 mr-2 text-scholarfrik-accent" />
         Trending Topics
       </h3>
@@ -94,17 +94,17 @@ export default function TrendingTopics() {
               // TODO: Filter posts by hashtag
               console.log("Filter by:", topic.tag);
             }}
-            className="w-full flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer transition-colors group"
+            className="w-full flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors group"
           >
             <div className="flex items-center space-x-3">
-              <span className="text-gray-400 dark:text-gray-500 group-hover:text-scholarfrik-accent transition-colors">
+              <span className="text-gray-400 group-hover:text-scholarfrik-accent transition-colors">
                 {index + 1}
               </span>
               <span className="text-scholarfrik-accent font-medium group-hover:underline">
                 {topic.tag}
               </span>
             </div>
-            <span className="text-xs text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded-full group-hover:bg-scholarfrik-accent/10 dark:group-hover:bg-scholarfrik-accent/20">
+            <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full group-hover:bg-scholarfrik-accent/10">
               {topic.count} {topic.count === 1 ? "post" : "posts"}
             </span>
           </button>
@@ -113,7 +113,7 @@ export default function TrendingTopics() {
 
       <button
         onClick={loadTrendingTopics}
-        className="w-full mt-4 py-2 text-sm text-scholarfrik-accent hover:bg-scholarfrik-accent/5 dark:hover:bg-scholarfrik-accent/10 rounded-lg transition-colors"
+        className="w-full mt-4 py-2 text-sm text-scholarfrik-accent hover:bg-scholarfrik-accent/5 rounded-lg transition-colors"
       >
         Refresh
       </button>

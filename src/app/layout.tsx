@@ -4,7 +4,6 @@ import "./globals.css";
 import Navbar from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
 import Modal from "@/components/modal/Modal";
-import { ThemeProvider } from "@/contexts/ThemeContext";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { SessionProvider } from "@/components/providers/SessionProvider";
@@ -29,27 +28,25 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={`${poppins.className} antialiased`}>
         <SessionProvider>
-          <ThemeProvider>
-            <LanguageProvider>
-              <AuthProvider>
-                <div className="flex flex-col min-h-screen">
-                  {/* navbar and children */}
-                  <div className="flex flex-col flex-1">
-                    <div>
-                      <Navbar />
-                    </div>
-                    <div>{children}</div>
-                  </div>
-                  {/* footer */}
+          <LanguageProvider>
+            <AuthProvider>
+              <div className="flex flex-col min-h-screen">
+                {/* navbar and children */}
+                <div className="flex flex-col flex-1">
                   <div>
-                    <Footer />
+                    <Navbar />
                   </div>
+                  <div>{children}</div>
                 </div>
-                {/* Global Modal */}
-                <Modal />
-              </AuthProvider>
-            </LanguageProvider>
-          </ThemeProvider>
+                {/* footer */}
+                <div>
+                  <Footer />
+                </div>
+              </div>
+              {/* Global Modal */}
+              <Modal />
+            </AuthProvider>
+          </LanguageProvider>
         </SessionProvider>
       </body>
     </html>

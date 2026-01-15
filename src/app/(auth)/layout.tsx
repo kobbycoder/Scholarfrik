@@ -27,7 +27,7 @@ export default function AuthLayout({
             </div>
 
             {/* Auth Form Container */}
-            <div className="bg-white dark:bg-black rounded-xl sm:rounded-2xl shadow-xl p-4 sm:p-6 md:p-8">
+            <div className="bg-white rounded-xl sm:rounded-2xl shadow-xl p-4 sm:p-6 md:p-8">
               {children}
             </div>
 

@@ -98,10 +98,10 @@ export default function VerifyEmailConfirmPage() {
             <div className="w-16 h-16 bg-scholarfrik-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
               <Loader2 className="h-8 w-8 text-scholarfrik-accent animate-spin" />
             </div>
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">
               Verifying Your Email
             </h1>
-            <p className="text-gray-600 dark:text-gray-300">
+            <p className="text-gray-600">
               Please wait while we verify your email address...
             </p>
           </div>
@@ -110,16 +110,16 @@ export default function VerifyEmailConfirmPage() {
       case "success":
         return (
           <div className="text-center">
-            <div className="w-16 h-16 bg-green-100 dark:bg-green-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
-              <CheckCircle className="h-8 w-8 text-green-600 dark:text-green-400" />
+            <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <CheckCircle className="h-8 w-8 text-green-600" />
             </div>
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">
               Email Verified!
             </h1>
-            <p className="text-gray-600 dark:text-gray-300 mb-6">{message}</p>
+            <p className="text-gray-600 mb-6">{message}</p>
 
-            <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-6 mb-6">
-              <p className="text-sm text-green-800 dark:text-green-200">
+            <div className="bg-green-50 border border-green-200 rounded-lg p-6 mb-6">
+              <p className="text-sm text-green-800">
                 Your account is now active. Redirecting you to the login page...
               </p>
             </div>
@@ -137,16 +137,16 @@ export default function VerifyEmailConfirmPage() {
       case "expired":
         return (
           <div className="text-center">
-            <div className="w-16 h-16 bg-yellow-100 dark:bg-yellow-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
-              <AlertCircle className="h-8 w-8 text-yellow-600 dark:text-yellow-400" />
+            <div className="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <AlertCircle className="h-8 w-8 text-yellow-600" />
             </div>
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">
               Link Expired
             </h1>
-            <p className="text-gray-600 dark:text-gray-300 mb-6">{message}</p>
+            <p className="text-gray-600 mb-6">{message}</p>
 
-            <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-6 mb-6">
-              <p className="text-sm text-yellow-800 dark:text-yellow-200">
+            <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6 mb-6">
+              <p className="text-sm text-yellow-800">
                 Verification links expire after 24 hours for security reasons.
                 You can request a new verification email.
               </p>
@@ -174,16 +174,16 @@ export default function VerifyEmailConfirmPage() {
       case "error":
         return (
           <div className="text-center">
-            <div className="w-16 h-16 bg-red-100 dark:bg-red-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
-              <XCircle className="h-8 w-8 text-red-600 dark:text-red-400" />
+            <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <XCircle className="h-8 w-8 text-red-600" />
             </div>
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">
               Verification Failed
             </h1>
-            <p className="text-gray-600 dark:text-gray-300 mb-6">{message}</p>
+            <p className="text-gray-600 mb-6">{message}</p>
 
-            <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-6 mb-6">
-              <p className="text-sm text-red-800 dark:text-red-200">
+            <div className="bg-red-50 border border-red-200 rounded-lg p-6 mb-6">
+              <p className="text-sm text-red-800">
                 This verification link may be invalid, expired, or already used.
                 Please request a new verification email or contact support if
                 the problem persists.
@@ -215,12 +215,12 @@ export default function VerifyEmailConfirmPage() {
       {renderContent()}
 
       {/* Help Section */}
-      <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+      <div className="mt-8 pt-6 border-t border-gray-200">
         <div className="text-center">
-          <h4 className="text-sm font-medium text-gray-900 dark:text-white mb-2">
+          <h4 className="text-sm font-medium text-gray-900 mb-2">
             Need Help?
           </h4>
-          <p className="text-xs text-gray-600 dark:text-gray-300 mb-3">
+          <p className="text-xs text-gray-600 mb-3">
             If you&apos;re having trouble verifying your email, contact our
             support team
           </p>

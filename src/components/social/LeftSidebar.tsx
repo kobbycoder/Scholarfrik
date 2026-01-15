@@ -50,7 +50,7 @@ export default function LeftSidebar({ communities = [] }: LeftSidebarProps) {
     <aside className="hidden lg:block w-64 flex-shrink-0">
       <div className="sticky top-20 space-y-4 lg:space-y-6">
         {/* Profile Tile */}
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-gray-200 dark:border-gray-700">
+        <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-200">
           <Link
             href={`/profile/${user?.id || ""}`}
             className="flex items-center space-x-3 hover:opacity-80 transition-opacity"
@@ -76,10 +76,10 @@ export default function LeftSidebar({ communities = [] }: LeftSidebarProps) {
               )}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="font-semibold text-gray-900 dark:text-white truncate">
+              <p className="font-semibold text-gray-900 truncate">
                 {user?.name || "User"}
               </p>
-              <p className="text-sm text-gray-500 dark:text-gray-400 truncate">
+              <p className="text-sm text-gray-500 truncate">
                 {getUsername(user?.name)}
               </p>
             </div>
@@ -87,7 +87,7 @@ export default function LeftSidebar({ communities = [] }: LeftSidebarProps) {
         </div>
 
         {/* Navigation Menu */}
-        <nav className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+        <nav className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
           <ul className="space-y-1 p-2">
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -99,7 +99,7 @@ export default function LeftSidebar({ communities = [] }: LeftSidebarProps) {
                     className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-all duration-200 ${
                       isActive
                         ? "bg-scholarfrik-accent/10 text-scholarfrik-accent font-semibold"
-                        : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
+                        : "text-gray-700 hover:bg-gray-100"
                     }`}
                   >
                     <Icon className="h-5 w-5" />
@@ -113,9 +113,9 @@ export default function LeftSidebar({ communities = [] }: LeftSidebarProps) {
 
         {/* Communities You Join */}
         {communities.length > 0 && (
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
-            <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
-              <h3 className="font-semibold text-gray-900 dark:text-white">
+          <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+            <div className="px-4 py-3 border-b border-gray-200">
+              <h3 className="font-semibold text-gray-900">
                 Communities You Join
               </h3>
             </div>
@@ -124,7 +124,7 @@ export default function LeftSidebar({ communities = [] }: LeftSidebarProps) {
                 <li key={community.id}>
                   <Link
                     href={`/pages/${community.id}`}
-                    className="flex items-center space-x-3 px-4 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                    className="flex items-center space-x-3 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors"
                   >
                     <div className="h-8 w-8 rounded-full bg-scholarfrik-secondary flex items-center justify-center text-white font-semibold flex-shrink-0 overflow-hidden">
                       {community.profile_picture_url ? (
@@ -147,10 +147,10 @@ export default function LeftSidebar({ communities = [] }: LeftSidebarProps) {
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-gray-900 dark:text-white truncate">
+                      <p className="text-sm font-medium text-gray-900 truncate">
                         {community.name}
                       </p>
-                      <p className="text-xs text-gray-500 dark:text-gray-400">
+                      <p className="text-xs text-gray-500">
                         {community.followers_count} members
                       </p>
                     </div>

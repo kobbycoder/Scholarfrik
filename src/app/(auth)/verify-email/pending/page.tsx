@@ -75,10 +75,10 @@ export default function VerifyEmailPendingPage() {
           <Mail className="h-8 w-8 text-scholarfrik-accent" />
         </div>
 
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+        <h1 className="text-3xl font-bold text-gray-900 mb-2">
           Check Your Email
         </h1>
-        <p className="text-gray-600 dark:text-gray-300">
+        <p className="text-gray-600">
           We&apos;ve sent a verification link to
         </p>
         {email && (
@@ -86,16 +86,16 @@ export default function VerifyEmailPendingPage() {
         )}
       </div>
 
-      <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-6 mb-6">
+      <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-6">
         <div className="flex items-start">
           <div className="flex-shrink-0">
-            <Mail className="h-5 w-5 text-blue-600 dark:text-blue-400 mt-0.5" />
+            <Mail className="h-5 w-5 text-blue-600 mt-0.5" />
           </div>
           <div className="ml-3">
-            <h3 className="text-sm font-medium text-blue-800 dark:text-blue-200">
+            <h3 className="text-sm font-medium text-blue-800">
               Verification Email Sent
             </h3>
-            <div className="mt-2 text-sm text-blue-700 dark:text-blue-300">
+            <div className="mt-2 text-sm text-blue-700">
               <p>
                 Please check your email inbox and click the verification link to
                 activate your account. The link will expire in 24 hours.
@@ -107,7 +107,7 @@ export default function VerifyEmailPendingPage() {
 
       <div className="space-y-4">
         <div className="text-center">
-          <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
+          <p className="text-sm text-gray-600 mb-4">
             Didn&apos;t receive the email? Check your spam folder or
           </p>
 
@@ -131,10 +131,10 @@ export default function VerifyEmailPendingPage() {
           </Button>
 
           {emailSent && (
-            <div className="mt-4 p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
+            <div className="mt-4 p-3 bg-green-50 border border-green-200 rounded-lg">
               <div className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600 dark:text-green-400" />
-                <p className="text-sm text-green-800 dark:text-green-200">
+                <CheckCircle className="h-4 w-4 text-green-600" />
+                <p className="text-sm text-green-800">
                   Verification email sent successfully!
                 </p>
               </div>
@@ -142,10 +142,10 @@ export default function VerifyEmailPendingPage() {
           )}
 
           {error && (
-            <div className="mt-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
+            <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg">
               <div className="flex items-start gap-2">
-                <AlertCircle className="h-4 w-4 text-red-600 dark:text-red-400 mt-0.5 flex-shrink-0" />
-                <p className="text-sm text-red-800 dark:text-red-200">
+                <AlertCircle className="h-4 w-4 text-red-600 mt-0.5 flex-shrink-0" />
+                <p className="text-sm text-red-800">
                   {error}
                 </p>
               </div>
@@ -154,7 +154,7 @@ export default function VerifyEmailPendingPage() {
         </div>
 
         <div className="text-center">
-          <p className="text-sm text-gray-600 dark:text-gray-300">
+          <p className="text-sm text-gray-600">
             Wrong email address?{" "}
             <Link
               href="/signup"
@@ -167,12 +167,12 @@ export default function VerifyEmailPendingPage() {
       </div>
 
       {/* Help Section */}
-      <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+      <div className="mt-8 pt-6 border-t border-gray-200">
         <div className="text-center">
-          <h4 className="text-sm font-medium text-gray-900 dark:text-white mb-2">
+          <h4 className="text-sm font-medium text-gray-900 mb-2">
             Need Help?
           </h4>
-          <p className="text-xs text-gray-600 dark:text-gray-300 mb-3">
+          <p className="text-xs text-gray-600 mb-3">
             If you&apos;re having trouble verifying your email, contact our
             support team
           </p>

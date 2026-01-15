@@ -84,7 +84,7 @@ export default function ConversationList({
 
   if (conversations.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center h-full text-gray-500 dark:text-gray-400 p-8">
+      <div className="flex flex-col items-center justify-center h-full text-gray-500 p-8">
         <MessageCircle className="h-12 w-12 mb-4 opacity-50" />
         <p className="text-center">No conversations yet</p>
         <p className="text-sm text-center mt-2">
@@ -110,7 +110,7 @@ export default function ConversationList({
           <Link
             key={conversation.id}
             href={`/messages/${conversation.id}`}
-            className={`block p-4 border-b border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors ${
+            className={`block p-4 border-b border-gray-200 hover:bg-gray-50 transition-colors ${
               isSelected ? "bg-scholarfrik-accent/5" : ""
             }`}
           >
@@ -138,11 +138,11 @@ export default function ConversationList({
               {/* Content */}
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between mb-1">
-                  <h3 className="font-semibold text-gray-900 dark:text-white truncate">
+                  <h3 className="font-semibold text-gray-900 truncate">
                     {otherUser.first_name} {otherUser.last_name}
                   </h3>
                   {conversation.last_message && (
-                    <span className="text-xs text-gray-500 dark:text-gray-400 flex-shrink-0 ml-2">
+                    <span className="text-xs text-gray-500 flex-shrink-0 ml-2">
                       {formatDistanceToNow(
                         new Date(conversation.last_message.created_at),
                         { addSuffix: true }
@@ -154,8 +154,8 @@ export default function ConversationList({
                   <p
                     className={`text-sm truncate ${
                       hasUnread
-                        ? "font-medium text-gray-900 dark:text-white"
-                        : "text-gray-600 dark:text-gray-400"
+                        ? "font-medium text-gray-900"
+                        : "text-gray-600"
                     }`}
                   >
                     {lastMessagePreview}

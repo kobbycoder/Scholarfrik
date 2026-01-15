@@ -189,15 +189,15 @@ const featuredSpeakers = [
 
 export default function EventsPage() {
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-gray-50">
       <Container>
         <div className="py-8 lg:py-12">
           {/* Header */}
           <div className="text-center mb-12">
-            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
               Academic Events
             </h1>
-            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-8">
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
               Discover workshops, conferences, and networking opportunities for
               African students worldwide
             </p>
@@ -209,42 +209,42 @@ export default function EventsPage() {
                 <input
                   type="text"
                   placeholder="Search for events, conferences, or workshops..."
-                  className="w-full pl-12 pr-4 py-4 rounded-2xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent"
+                  className="w-full pl-12 pr-4 py-4 rounded-2xl border border-gray-300 bg-white text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent"
                 />
               </div>
             </div>
 
             {/* Quick Stats */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto">
-              <div className="bg-white dark:bg-gray-800 rounded-lg p-4 text-center">
+              <div className="bg-white rounded-lg p-4 text-center">
                 <div className="text-2xl font-bold text-scholarfrik-accent">
                   109
                 </div>
-                <div className="text-sm text-gray-600 dark:text-gray-300">
+                <div className="text-sm text-gray-600">
                   Events
                 </div>
               </div>
-              <div className="bg-white dark:bg-gray-800 rounded-lg p-4 text-center">
+              <div className="bg-white rounded-lg p-4 text-center">
                 <div className="text-2xl font-bold text-scholarfrik-accent">
                   6
                 </div>
-                <div className="text-sm text-gray-600 dark:text-gray-300">
+                <div className="text-sm text-gray-600">
                   Categories
                 </div>
               </div>
-              <div className="bg-white dark:bg-gray-800 rounded-lg p-4 text-center">
+              <div className="bg-white rounded-lg p-4 text-center">
                 <div className="text-2xl font-bold text-scholarfrik-accent">
                   1,240
                 </div>
-                <div className="text-sm text-gray-600 dark:text-gray-300">
+                <div className="text-sm text-gray-600">
                   Attendees
                 </div>
               </div>
-              <div className="bg-white dark:bg-gray-800 rounded-lg p-4 text-center">
+              <div className="bg-white rounded-lg p-4 text-center">
                 <div className="text-2xl font-bold text-scholarfrik-accent">
                   15
                 </div>
-                <div className="text-sm text-gray-600 dark:text-gray-300">
+                <div className="text-sm text-gray-600">
                   Countries
                 </div>
               </div>
@@ -253,7 +253,7 @@ export default function EventsPage() {
 
           {/* Event Categories */}
           <div className="mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">
               Browse by Category
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
@@ -261,18 +261,18 @@ export default function EventsPage() {
                 <Link
                   key={index}
                   href={`/events/category/${category.name.toLowerCase()}`}
-                  className="bg-white dark:bg-gray-800 rounded-xl p-6 text-center hover:shadow-lg transition-shadow duration-300 group"
+                  className="bg-white rounded-xl p-6 text-center hover:shadow-lg transition-shadow duration-300 group"
                 >
                   <div className="flex justify-center mb-3 text-scholarfrik-accent group-hover:scale-110 transition-transform duration-300">
                     {category.icon}
                   </div>
-                  <h3 className="font-semibold text-gray-900 dark:text-white text-sm mb-1">
+                  <h3 className="font-semibold text-gray-900 text-sm mb-1">
                     {category.name}
                   </h3>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">
+                  <p className="text-xs text-gray-500 mb-2">
                     {category.count} events
                   </p>
-                  <p className="text-xs text-gray-600 dark:text-gray-300">
+                  <p className="text-xs text-gray-600">
                     {category.description}
                   </p>
                 </Link>
@@ -283,18 +283,18 @@ export default function EventsPage() {
           {/* Filters */}
           <div className="mb-8">
             <div className="flex flex-col sm:flex-row gap-4 items-center justify-between">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+              <h2 className="text-2xl font-bold text-gray-900">
                 Upcoming Events
               </h2>
               <div className="flex flex-col sm:flex-row gap-3">
-                <select className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                <select className="px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900">
                   <option>All Types</option>
                   <option>Conferences</option>
                   <option>Workshops</option>
                   <option>Webinars</option>
                   <option>Networking</option>
                 </select>
-                <select className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                <select className="px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900">
                   <option>All Locations</option>
                   <option>Online</option>
                   <option>Cape Town</option>
@@ -302,7 +302,7 @@ export default function EventsPage() {
                   <option>Nairobi</option>
                   <option>Accra</option>
                 </select>
-                <select className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                <select className="px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900">
                   <option>All Prices</option>
                   <option>Free</option>
                   <option>Paid</option>
@@ -316,7 +316,7 @@ export default function EventsPage() {
             {upcomingEvents.map((event) => (
               <div
                 key={event.id}
-                className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
+                className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
               >
                 <div className="relative h-48">
                   <Image
@@ -334,8 +334,8 @@ export default function EventsPage() {
                     <span
                       className={`px-3 py-1 rounded-full text-sm font-medium ${
                         event.isOnline
-                          ? "bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-400"
-                          : "bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400"
+                          ? "bg-blue-100 text-blue-800"
+                          : "bg-green-100 text-green-800"
                       }`}
                     >
                       {event.isOnline ? "Online" : "In-Person"}
@@ -344,34 +344,34 @@ export default function EventsPage() {
                 </div>
 
                 <div className="p-6">
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">
                     {event.title}
                   </h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-300 mb-3">
+                  <p className="text-sm text-gray-600 mb-3">
                     Organized by {event.organizer}
                   </p>
-                  <p className="text-gray-600 dark:text-gray-300 mb-4 line-clamp-2">
+                  <p className="text-gray-600 mb-4 line-clamp-2">
                     {event.description}
                   </p>
 
                   {/* Event Details */}
                   <div className="space-y-2 mb-4">
-                    <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                    <div className="flex items-center text-sm text-gray-500">
                       <Calendar className="h-4 w-4 mr-2" />
                       <span>
                         {new Date(event.date).toLocaleDateString()} at{" "}
                         {event.time}
                       </span>
                     </div>
-                    <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                    <div className="flex items-center text-sm text-gray-500">
                       <MapPin className="h-4 w-4 mr-2" />
                       <span>{event.location}</span>
                     </div>
-                    <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                    <div className="flex items-center text-sm text-gray-500">
                       <Users className="h-4 w-4 mr-2" />
                       <span>{event.attendees} attendees</span>
                     </div>
-                    <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                    <div className="flex items-center text-sm text-gray-500">
                       <span className="font-medium text-scholarfrik-accent">
                         {event.price}
                       </span>
@@ -383,7 +383,7 @@ export default function EventsPage() {
                     {event.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-2 py-1 rounded text-xs"
+                        className="bg-gray-100 text-gray-600 px-2 py-1 rounded text-xs"
                       >
                         {tag}
                       </span>
@@ -395,7 +395,7 @@ export default function EventsPage() {
                     <button className="flex-1 bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white py-2 px-4 rounded-lg font-medium transition-colors cursor-pointer">
                       Register Now
                     </button>
-                    <button className="px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg transition-colors cursor-pointer">
+                    <button className="px-4 py-2 border border-gray-300 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors cursor-pointer">
                       <ExternalLink className="h-4 w-4" />
                     </button>
                   </div>
@@ -406,14 +406,14 @@ export default function EventsPage() {
 
           {/* Featured Speakers */}
           <div className="mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">
               Featured Speakers
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {featuredSpeakers.map((speaker, index) => (
                 <div
                   key={index}
-                  className="bg-white dark:bg-gray-800 rounded-xl p-6 text-center shadow-lg"
+                  className="bg-white rounded-xl p-6 text-center shadow-lg"
                 >
                   <div className="w-20 h-20 mx-auto mb-4 rounded-full overflow-hidden">
                     <Image
@@ -424,13 +424,13 @@ export default function EventsPage() {
                       className="object-cover w-full h-full"
                     />
                   </div>
-                  <h3 className="font-bold text-gray-900 dark:text-white mb-1">
+                  <h3 className="font-bold text-gray-900 mb-1">
                     {speaker.name}
                   </h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-300 mb-1">
+                  <p className="text-sm text-gray-600 mb-1">
                     {speaker.title}
                   </p>
-                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">
+                  <p className="text-sm text-gray-500 mb-2">
                     {speaker.university}
                   </p>
                   <p className="text-xs text-scholarfrik-accent font-medium">
@@ -460,16 +460,16 @@ export default function EventsPage() {
           </div>
 
           {/* Event Guidelines */}
-          <div className="bg-white dark:bg-gray-800 rounded-2xl p-8">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white text-center mb-8">
+          <div className="bg-white rounded-2xl p-8">
+            <h2 className="text-2xl font-bold text-gray-900 text-center mb-8">
               Event Guidelines
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div>
-                <h3 className="font-semibold text-gray-900 dark:text-white mb-3">
+                <h3 className="font-semibold text-gray-900 mb-3">
                   What Events Are Welcome
                 </h3>
-                <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-300">
+                <ul className="space-y-2 text-sm text-gray-600">
                   <li>• Academic conferences and symposiums</li>
                   <li>• Educational workshops and training sessions</li>
                   <li>• Professional networking events</li>
@@ -479,10 +479,10 @@ export default function EventsPage() {
                 </ul>
               </div>
               <div>
-                <h3 className="font-semibold text-gray-900 dark:text-white mb-3">
+                <h3 className="font-semibold text-gray-900 mb-3">
                   Submission Requirements
                 </h3>
-                <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-300">
+                <ul className="space-y-2 text-sm text-gray-600">
                   <li>• Clear event description and objectives</li>
                   <li>• Accurate date, time, and location information</li>
                   <li>• Contact information for organizers</li>

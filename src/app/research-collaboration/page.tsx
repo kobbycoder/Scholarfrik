@@ -159,15 +159,15 @@ const benefits = [
 
 export default function ResearchCollaborationPage() {
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-gray-50">
       <Container>
         <div className="py-8 lg:py-12">
           {/* Header */}
           <div className="text-center mb-12">
-            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
               Research Collaboration
             </h1>
-            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-8">
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
               Connect with African researchers worldwide. Collaborate on
               groundbreaking projects, share knowledge, and advance academic
               research together.
@@ -193,7 +193,7 @@ export default function ResearchCollaborationPage() {
 
           {/* Collaboration Types */}
           <div className="mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">
               Types of Collaboration
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -202,10 +202,10 @@ export default function ResearchCollaborationPage() {
                   <div className="w-16 h-16 bg-scholarfrik-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
                     <div className="text-scholarfrik-accent">{type.icon}</div>
                   </div>
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+                  <h3 className="text-lg font-semibold text-gray-900 mb-2">
                     {type.title}
                   </h3>
-                  <p className="text-gray-600 dark:text-gray-300 text-sm">
+                  <p className="text-gray-600 text-sm">
                     {type.description}
                   </p>
                 </div>
@@ -214,8 +214,8 @@ export default function ResearchCollaborationPage() {
           </div>
 
           {/* Benefits Section */}
-          <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 mb-16">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white text-center mb-8">
+          <div className="bg-white rounded-2xl p-8 mb-16">
+            <h2 className="text-2xl font-bold text-gray-900 text-center mb-8">
               Benefits of Research Collaboration
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -224,7 +224,7 @@ export default function ResearchCollaborationPage() {
                   <div className="w-6 h-6 bg-scholarfrik-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
                     <span className="text-white text-xs font-bold">✓</span>
                   </div>
-                  <p className="text-gray-600 dark:text-gray-300">{benefit}</p>
+                  <p className="text-gray-600">{benefit}</p>
                 </div>
               ))}
             </div>
@@ -233,11 +233,11 @@ export default function ResearchCollaborationPage() {
           {/* Active Research Projects */}
           <div className="mb-16">
             <div className="flex items-center justify-between mb-8">
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
+              <h2 className="text-3xl font-bold text-gray-900">
                 Active Research Projects
               </h2>
               <div className="flex items-center space-x-4">
-                <select className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                <select className="px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900">
                   <option>All Fields</option>
                   <option>Agricultural Sciences</option>
                   <option>Computer Science</option>
@@ -246,7 +246,7 @@ export default function ResearchCollaborationPage() {
                   <option>Public Health</option>
                   <option>Law</option>
                 </select>
-                <select className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                <select className="px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900">
                   <option>All Status</option>
                   <option>Recruiting</option>
                   <option>Active</option>
@@ -258,7 +258,7 @@ export default function ResearchCollaborationPage() {
               {researchProjects.map((project) => (
                 <div
                   key={project.id}
-                  className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
+                  className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
                 >
                   <div className="relative h-40">
                     <Image
@@ -271,8 +271,8 @@ export default function ResearchCollaborationPage() {
                       <span
                         className={`px-3 py-1 rounded-full text-sm font-medium ${
                           project.status === "Active"
-                            ? "bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400"
-                            : "bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-400"
+                            ? "bg-green-100 text-green-800"
+                            : "bg-blue-100 text-blue-800"
                         }`}
                       >
                         {project.status}
@@ -280,7 +280,7 @@ export default function ResearchCollaborationPage() {
                     </div>
                     {project.isFull && (
                       <div className="absolute top-4 right-4">
-                        <span className="bg-red-100 text-red-800 dark:bg-red-900/20 dark:text-red-400 px-3 py-1 rounded-full text-sm font-medium">
+                        <span className="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-medium">
                           Full
                         </span>
                       </div>
@@ -288,33 +288,33 @@ export default function ResearchCollaborationPage() {
                   </div>
 
                   <div className="p-6">
-                    <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
+                    <h3 className="text-xl font-bold text-gray-900 mb-2">
                       {project.title}
                     </h3>
-                    <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">
+                    <p className="text-sm text-gray-600 mb-2">
                       {project.field} • {project.university}
                     </p>
-                    <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
+                    <p className="text-sm text-gray-500 mb-4">
                       Led by {project.researcher}
                     </p>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4 line-clamp-3">
+                    <p className="text-gray-600 mb-4 line-clamp-3">
                       {project.description}
                     </p>
 
                     {/* Project Details */}
                     <div className="space-y-2 mb-4">
-                      <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                      <div className="flex items-center text-sm text-gray-500">
                         <Users className="h-4 w-4 mr-2" />
                         <span>
                           {project.collaborators}/{project.maxCollaborators}{" "}
                           collaborators
                         </span>
                       </div>
-                      <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                      <div className="flex items-center text-sm text-gray-500">
                         <Calendar className="h-4 w-4 mr-2" />
                         <span>Duration: {project.duration}</span>
                       </div>
-                      <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                      <div className="flex items-center text-sm text-gray-500">
                         <MapPin className="h-4 w-4 mr-2" />
                         <span>{project.university}</span>
                       </div>
@@ -322,10 +322,10 @@ export default function ResearchCollaborationPage() {
 
                     {/* Requirements */}
                     <div className="mb-4">
-                      <p className="text-sm font-medium text-gray-900 dark:text-white mb-1">
+                      <p className="text-sm font-medium text-gray-900 mb-1">
                         Requirements:
                       </p>
-                      <p className="text-sm text-gray-600 dark:text-gray-300">
+                      <p className="text-sm text-gray-600">
                         {project.requirements}
                       </p>
                     </div>
@@ -335,7 +335,7 @@ export default function ResearchCollaborationPage() {
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-2 py-1 rounded text-xs"
+                          className="bg-gray-100 text-gray-600 px-2 py-1 rounded text-xs"
                         >
                           {tag}
                         </span>
@@ -347,7 +347,7 @@ export default function ResearchCollaborationPage() {
                       disabled={project.isFull}
                       className={`w-full py-2 px-4 rounded-lg font-medium transition-colors ${
                         project.isFull
-                          ? "bg-gray-300 dark:bg-gray-600 text-gray-500 dark:text-gray-400 cursor-not-allowed"
+                          ? "bg-gray-300 text-gray-500 cursor-not-allowed"
                           : "bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white cursor-pointer"
                       }`}
                     >
@@ -361,7 +361,7 @@ export default function ResearchCollaborationPage() {
 
           {/* How It Works */}
           <div className="mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">
               How Research Collaboration Works
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -369,10 +369,10 @@ export default function ResearchCollaborationPage() {
                 <div className="w-16 h-16 bg-scholarfrik-accent rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="text-white font-bold text-xl">1</span>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">
                   Find Collaborators
                 </h3>
-                <p className="text-gray-600 dark:text-gray-300">
+                <p className="text-gray-600">
                   Search for researchers in your field or browse active research
                   projects looking for collaborators.
                 </p>
@@ -382,10 +382,10 @@ export default function ResearchCollaborationPage() {
                 <div className="w-16 h-16 bg-scholarfrik-secondary rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="text-white font-bold text-xl">2</span>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">
                   Connect & Discuss
                 </h3>
-                <p className="text-gray-600 dark:text-gray-300">
+                <p className="text-gray-600">
                   Reach out to potential collaborators, discuss research ideas,
                   and align on project objectives and methodologies.
                 </p>
@@ -395,10 +395,10 @@ export default function ResearchCollaborationPage() {
                 <div className="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="text-white font-bold text-xl">3</span>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">
                   Collaborate & Publish
                 </h3>
-                <p className="text-gray-600 dark:text-gray-300">
+                <p className="text-gray-600">
                   Work together on research, share resources, and co-author
                   publications that advance knowledge in your field.
                 </p>
@@ -407,8 +407,8 @@ export default function ResearchCollaborationPage() {
           </div>
 
           {/* Success Stories */}
-          <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 mb-16">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white text-center mb-8">
+          <div className="bg-white rounded-2xl p-8 mb-16">
+            <h2 className="text-2xl font-bold text-gray-900 text-center mb-8">
               Collaboration Success Stories
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -417,15 +417,15 @@ export default function ResearchCollaborationPage() {
                   <Award className="h-6 w-6 text-white" />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-900 dark:text-white mb-2">
+                  <h4 className="font-semibold text-gray-900 mb-2">
                     &quot;Our collaboration led to a Nature publication&quot;
                   </h4>
-                  <p className="text-gray-600 dark:text-gray-300 text-sm mb-2">
+                  <p className="text-gray-600 text-sm mb-2">
                     &quot;Working with researchers from three different African
                     universities, we published groundbreaking research on
                     sustainable agriculture that was featured in Nature.&quot;
                   </p>
-                  <p className="text-sm text-gray-500 dark:text-gray-400">
+                  <p className="text-sm text-gray-500">
                     - Dr. Grace Okafor, University of Ghana
                   </p>
                 </div>
@@ -436,15 +436,15 @@ export default function ResearchCollaborationPage() {
                   <Globe className="h-6 w-6 text-white" />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-900 dark:text-white mb-2">
+                  <h4 className="font-semibold text-gray-900 mb-2">
                     &quot;Cross-continental research partnership&quot;
                   </h4>
-                  <p className="text-gray-600 dark:text-gray-300 text-sm mb-2">
+                  <p className="text-gray-600 text-sm mb-2">
                     &quot;Through Scholarfrik, I connected with AI researchers
                     across Africa. Our collaborative project secured $500K in
                     funding and is now impacting healthcare delivery.&quot;
                   </p>
-                  <p className="text-sm text-gray-500 dark:text-gray-400">
+                  <p className="text-sm text-gray-500">
                     - Prof. Aisha Mbeki, University of Cape Town
                   </p>
                 </div>

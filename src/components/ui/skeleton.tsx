@@ -26,7 +26,7 @@ export function Skeleton({
   return (
     <div
       className={cn(
-        "animate-pulse bg-gray-200 dark:bg-gray-700",
+        "animate-pulse bg-gray-200",
         variantClasses[variant],
         className
       )}
@@ -62,12 +62,12 @@ export function PostCardSkeleton({
   return (
     <div
       className={cn(
-        "bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700",
+        "bg-white rounded-xl shadow-sm border border-gray-200",
         className
       )}
     >
       {/* Header */}
-      <div className="p-3 sm:p-4 border-b border-gray-100 dark:border-gray-700">
+      <div className="p-3 sm:p-4 border-b border-gray-100">
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center space-x-2 sm:space-x-3 flex-1 min-w-0">
             <Skeleton
@@ -103,12 +103,12 @@ export function PostCardSkeleton({
       </div>
 
       {/* Engagement Stats */}
-      <div className="px-3 sm:px-4 py-2 border-t border-gray-100 dark:border-gray-700">
+      <div className="px-3 sm:px-4 py-2 border-t border-gray-100">
         <Skeleton height={14} width="30%" />
       </div>
 
       {/* Action Buttons */}
-      <div className="px-3 sm:px-4 py-2 sm:py-3 border-t border-gray-100 dark:border-gray-700">
+      <div className="px-3 sm:px-4 py-2 sm:py-3 border-t border-gray-100">
         <div className="flex items-center justify-between gap-2">
           <Skeleton height={36} width="20%" variant="rounded" />
           <Skeleton height={36} width="20%" variant="rounded" />
@@ -228,12 +228,12 @@ export function SidebarCardSkeleton({
   return (
     <div
       className={cn(
-        "bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden",
+        "bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden",
         className
       )}
     >
       {title && (
-        <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
+        <div className="px-4 py-3 border-b border-gray-200">
           <Skeleton height={18} width="40%" />
         </div>
       )}
@@ -254,9 +254,9 @@ export function SidebarCardSkeleton({
 
 export function ProfileHeaderSkeleton() {
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+    <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
       {/* Cover Photo */}
-      <div className="relative h-48 sm:h-64 bg-gray-200 dark:bg-gray-700">
+      <div className="relative h-48 sm:h-64 bg-gray-200">
         <Skeleton
           height="100%"
           width="100%"
@@ -293,7 +293,7 @@ export function ProfileHeaderSkeleton() {
           </div>
 
           {/* Stats */}
-          <div className="flex items-center space-x-6 pt-3 border-t border-gray-100 dark:border-gray-700">
+          <div className="flex items-center space-x-6 pt-3 border-t border-gray-100">
             <Skeleton height={20} width={60} />
             <Skeleton height={20} width={60} />
             <Skeleton height={20} width={60} />
@@ -327,7 +327,7 @@ export function SearchInputSkeleton({ className }: { className?: string }) {
 
 export function PostSomethingCardSkeleton() {
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-3 sm:p-4 mb-4 sm:mb-6">
+    <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-3 sm:p-4 mb-4 sm:mb-6">
       <div className="flex items-center space-x-2 sm:space-x-3">
         <Skeleton
           variant="circular"
@@ -370,7 +370,7 @@ export function TableSkeleton({
   return (
     <div className={cn("space-y-2", className)}>
       {/* Header */}
-      <div className="flex space-x-4 pb-2 border-b border-gray-200 dark:border-gray-700">
+      <div className="flex space-x-4 pb-2 border-b border-gray-200">
         {Array.from({ length: columns }).map((_, index) => (
           <Skeleton key={index} height={16} width="100%" />
         ))}
@@ -393,7 +393,7 @@ export function TableSkeleton({
 
 export function StudentCardSkeleton() {
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4">
+    <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
       <div className="flex items-start space-x-3">
         <Skeleton
           variant="circular"
@@ -445,7 +445,7 @@ export function StudentListSkeleton({
 
 export function TrendingTopicsSkeleton() {
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4 sm:p-6">
+    <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sm:p-6">
       <div className="mb-4">
         <Skeleton height={20} width="40%" />
       </div>
@@ -518,7 +518,7 @@ export function ConversationListSkeleton({ count = 5 }: { count?: number }) {
       {Array.from({ length: count }).map((_, index) => (
         <div
           key={index}
-          className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700"
+          className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50"
         >
           <Skeleton
             variant="circular"
@@ -566,7 +566,7 @@ export function GridSkeleton({
       {Array.from({ length: items }).map((_, index) => (
         <div
           key={index}
-          className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4 sm:p-6"
+          className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sm:p-6"
         >
           <div className="space-y-3">
             <Skeleton height={20} width="60%" />

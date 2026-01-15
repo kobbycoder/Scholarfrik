@@ -86,25 +86,25 @@ export default function LoginPage() {
   return (
     <div>
       <div className="text-center mb-6 sm:mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">
+        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
           Welcome Back
         </h1>
-        <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300">
+        <p className="text-sm sm:text-base text-gray-600">
           Sign in to your Scholarfrik account
         </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
         {success && (
-          <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-3 sm:p-4">
-            <p className="text-xs sm:text-sm text-green-800 dark:text-green-200">
+          <div className="bg-green-50 border border-green-200 rounded-lg p-3 sm:p-4">
+            <p className="text-xs sm:text-sm text-green-800">
               {success}
             </p>
           </div>
         )}
         {error && (
-          <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-3 sm:p-4">
-            <p className="text-xs sm:text-sm text-red-800 dark:text-red-200">
+          <div className="bg-red-50 border border-red-200 rounded-lg p-3 sm:p-4">
+            <p className="text-xs sm:text-sm text-red-800">
               {error}
             </p>
           </div>
@@ -112,7 +112,7 @@ export default function LoginPage() {
         <div>
           <label
             htmlFor="email"
-            className="block text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5 sm:mb-2"
+            className="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5 sm:mb-2"
           >
             Email Address
           </label>
@@ -125,7 +125,7 @@ export default function LoginPage() {
               required
               value={formData.email}
               onChange={handleInputChange}
-              className="w-full pl-10 pr-4 py-2.5 sm:py-3 text-sm sm:text-base border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+              className="w-full pl-10 pr-4 py-2.5 sm:py-3 text-sm sm:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent bg-white text-gray-900"
               placeholder="Enter your email address"
             />
           </div>
@@ -134,7 +134,7 @@ export default function LoginPage() {
         <div>
           <label
             htmlFor="password"
-            className="block text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5 sm:mb-2"
+            className="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5 sm:mb-2"
           >
             Password
           </label>
@@ -147,13 +147,13 @@ export default function LoginPage() {
               required
               value={formData.password}
               onChange={handleInputChange}
-              className="w-full pl-10 pr-12 py-2.5 sm:py-3 text-sm sm:text-base border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+              className="w-full pl-10 pr-12 py-2.5 sm:py-3 text-sm sm:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent bg-white text-gray-900"
               placeholder="Enter your password"
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+              className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" />
@@ -175,7 +175,7 @@ export default function LoginPage() {
             />
             <label
               htmlFor="remember-me"
-              className="ml-2 block text-xs sm:text-sm text-gray-700 dark:text-gray-300"
+              className="ml-2 block text-xs sm:text-sm text-gray-700"
             >
               Remember me
             </label>
@@ -212,7 +212,7 @@ export default function LoginPage() {
 
         {/* Signup Link */}
         <div className="text-center">
-          <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300">
+          <p className="text-xs sm:text-sm text-gray-600">
             Don&apos;t have an account?{" "}
             <Link
               href="/signup"
@@ -228,10 +228,10 @@ export default function LoginPage() {
       <div className="mt-6 sm:mt-8">
         <div className="relative">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-gray-300 dark:border-gray-600" />
+            <div className="w-full border-t border-gray-300" />
           </div>
           <div className="relative flex justify-center text-xs sm:text-sm">
-            <span className="px-2 bg-white dark:bg-black text-gray-500">
+            <span className="px-2 bg-white text-gray-500">
               Or continue with
             </span>
           </div>
@@ -243,11 +243,11 @@ export default function LoginPage() {
             variant="outline"
             onClick={handleGoogleSignIn}
             disabled={isGoogleLoading || isLoading}
-            className="w-full text-gray-900 dark:text-white py-2.5 sm:py-3 text-sm sm:text-base border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full text-gray-900 py-2.5 sm:py-3 text-sm sm:text-base border border-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isGoogleLoading ? (
               <div className="flex items-center justify-center gap-2">
-                <div className="w-4 h-4 border-2 border-gray-900 dark:border-white border-t-transparent rounded-full animate-spin" />
+                <div className="w-4 h-4 border-2 border-gray-900 border-t-transparent rounded-full animate-spin" />
                 <span>Signing in...</span>
               </div>
             ) : (

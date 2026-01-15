@@ -113,7 +113,7 @@ export default function CommentSection({
     <div className="space-y-6">
       {/* Header with sort options */}
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-scholarfrik-primary dark:text-scholarfrik-accent flex items-center">
+        <h3 className="text-lg font-semibold text-scholarfrik-primary flex items-center">
           <MessageCircle className="h-5 w-5 mr-2" />
           Comments ({comments.length})
         </h3>
@@ -128,7 +128,7 @@ export default function CommentSection({
                 className={`px-3 py-1 rounded-lg text-sm font-medium transition-colors ${
                   sortBy === sort
                     ? "bg-scholarfrik-accent text-white"
-                    : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700"
+                    : "text-gray-600 hover:bg-gray-100"
                 }`}
               >
                 {sort.charAt(0).toUpperCase() + sort.slice(1)}
@@ -152,10 +152,10 @@ export default function CommentSection({
 
       {/* Comments List */}
       {comments.length === 0 ? (
-        <div className="text-center py-12 bg-gray-50 dark:bg-gray-800 rounded-lg">
-          <MessageCircle className="h-12 w-12 text-gray-400 dark:text-gray-500 mx-auto mb-3" />
-          <p className="text-gray-600 dark:text-gray-400 font-medium mb-1">No comments yet</p>
-          <p className="text-sm text-gray-500 dark:text-gray-400">Be the first to comment!</p>
+        <div className="text-center py-12 bg-gray-50 rounded-lg">
+          <MessageCircle className="h-12 w-12 text-gray-400 mx-auto mb-3" />
+          <p className="text-gray-600 font-medium mb-1">No comments yet</p>
+          <p className="text-sm text-gray-500">Be the first to comment!</p>
         </div>
       ) : (
         <div className="space-y-4">

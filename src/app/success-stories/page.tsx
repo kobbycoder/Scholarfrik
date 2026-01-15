@@ -141,50 +141,50 @@ const achievementCategories = [
 
 export default function SuccessStoriesPage() {
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-gray-50">
       <Container>
         <div className="py-8 lg:py-12">
           {/* Header */}
           <div className="text-center mb-12">
-            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
               Success Stories
             </h1>
-            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-8">
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
               Discover how African students are achieving their dreams and
               making a difference through Scholarfrik connections
             </p>
 
             {/* Quick Stats */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto">
-              <div className="bg-white dark:bg-gray-800 rounded-lg p-4 text-center">
+              <div className="bg-white rounded-lg p-4 text-center">
                 <div className="text-2xl font-bold text-scholarfrik-accent">
                   189
                 </div>
-                <div className="text-sm text-gray-600 dark:text-gray-300">
+                <div className="text-sm text-gray-600">
                   Success Stories
                 </div>
               </div>
-              <div className="bg-white dark:bg-gray-800 rounded-lg p-4 text-center">
+              <div className="bg-white rounded-lg p-4 text-center">
                 <div className="text-2xl font-bold text-scholarfrik-accent">
                   45
                 </div>
-                <div className="text-sm text-gray-600 dark:text-gray-300">
+                <div className="text-sm text-gray-600">
                   Countries
                 </div>
               </div>
-              <div className="bg-white dark:bg-gray-800 rounded-lg p-4 text-center">
+              <div className="bg-white rounded-lg p-4 text-center">
                 <div className="text-2xl font-bold text-scholarfrik-accent">
                   $15M
                 </div>
-                <div className="text-sm text-gray-600 dark:text-gray-300">
+                <div className="text-sm text-gray-600">
                   Scholarships Secured
                 </div>
               </div>
-              <div className="bg-white dark:bg-gray-800 rounded-lg p-4 text-center">
+              <div className="bg-white rounded-lg p-4 text-center">
                 <div className="text-2xl font-bold text-scholarfrik-accent">
                   2.5M
                 </div>
-                <div className="text-sm text-gray-600 dark:text-gray-300">
+                <div className="text-sm text-gray-600">
                   Lives Impacted
                 </div>
               </div>
@@ -193,22 +193,22 @@ export default function SuccessStoriesPage() {
 
           {/* Achievement Categories */}
           <div className="mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">
               Types of Achievements
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
               {achievementCategories.map((category, index) => (
                 <div
                   key={index}
-                  className="bg-white dark:bg-gray-800 rounded-xl p-6 text-center hover:shadow-lg transition-shadow duration-300"
+                  className="bg-white rounded-xl p-6 text-center hover:shadow-lg transition-shadow duration-300"
                 >
-                  <h3 className="font-semibold text-gray-900 dark:text-white text-sm mb-1">
+                  <h3 className="font-semibold text-gray-900 text-sm mb-1">
                     {category.name}
                   </h3>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">
+                  <p className="text-xs text-gray-500 mb-2">
                     {category.count} stories
                   </p>
-                  <p className="text-xs text-gray-600 dark:text-gray-300">
+                  <p className="text-xs text-gray-600">
                     {category.description}
                   </p>
                 </div>
@@ -218,14 +218,14 @@ export default function SuccessStoriesPage() {
 
           {/* Featured Success Stories */}
           <div className="mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">
               Featured Success Stories
             </h2>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               {successStories.map((story) => (
                 <div
                   key={story.id}
-                  className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
+                  className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
                 >
                   <div className="relative h-48">
                     <Image
@@ -248,13 +248,13 @@ export default function SuccessStoriesPage() {
                   </div>
 
                   <div className="p-6">
-                    <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
+                    <h3 className="text-xl font-bold text-gray-900 mb-2">
                       {story.name}
                     </h3>
-                    <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">
+                    <p className="text-sm text-gray-600 mb-2">
                       {story.program} • {story.university}
                     </p>
-                    <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
+                    <p className="text-sm text-gray-500 mb-4">
                       {story.location}
                     </p>
 
@@ -262,16 +262,16 @@ export default function SuccessStoriesPage() {
                       <h4 className="font-semibold text-scholarfrik-accent mb-2">
                         {story.achievement}
                       </h4>
-                      <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+                      <p className="text-gray-600 text-sm leading-relaxed">
                         {story.story}
                       </p>
                     </div>
 
                     {/* Quote */}
-                    <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 mb-4">
+                    <div className="bg-gray-50 rounded-lg p-4 mb-4">
                       <div className="flex items-start space-x-2">
                         <Quote className="h-4 w-4 text-scholarfrik-accent mt-0.5 flex-shrink-0" />
-                        <p className="text-sm text-gray-600 dark:text-gray-300 italic">
+                        <p className="text-sm text-gray-600 italic">
                           &quot;{story.quote}&quot;
                         </p>
                       </div>
@@ -282,7 +282,7 @@ export default function SuccessStoriesPage() {
                       {story.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-2 py-1 rounded text-xs"
+                          className="bg-gray-100 text-gray-600 px-2 py-1 rounded text-xs"
                         >
                           {tag}
                         </span>
@@ -302,7 +302,7 @@ export default function SuccessStoriesPage() {
 
           {/* How Scholarfrik Helps */}
           <div className="mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">
               How Scholarfrik Helps Students Succeed
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -310,10 +310,10 @@ export default function SuccessStoriesPage() {
                 <div className="w-16 h-16 bg-scholarfrik-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
                   <GraduationCap className="h-8 w-8 text-scholarfrik-accent" />
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">
+                <h3 className="text-xl font-bold text-gray-900 mb-3">
                   Academic Support
                 </h3>
-                <p className="text-gray-600 dark:text-gray-300">
+                <p className="text-gray-600">
                   Connect with study groups, access resources, and get academic
                   guidance from peers and mentors.
                 </p>
@@ -323,23 +323,23 @@ export default function SuccessStoriesPage() {
                 <div className="w-16 h-16 bg-scholarfrik-secondary/10 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Star className="h-8 w-8 text-scholarfrik-secondary" />
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">
+                <h3 className="text-xl font-bold text-gray-900 mb-3">
                   Opportunities
                 </h3>
-                <p className="text-gray-600 dark:text-gray-300">
+                <p className="text-gray-600">
                   Discover scholarships, research collaborations, internships,
                   and career opportunities.
                 </p>
               </div>
 
               <div className="text-center">
-                <div className="w-16 h-16 bg-green-100 dark:bg-green-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <MapPin className="h-8 w-8 text-green-600 dark:text-green-400" />
+                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <MapPin className="h-8 w-8 text-green-600" />
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">
+                <h3 className="text-xl font-bold text-gray-900 mb-3">
                   Global Network
                 </h3>
-                <p className="text-gray-600 dark:text-gray-300">
+                <p className="text-gray-600">
                   Build connections with African students worldwide and expand
                   your professional network.
                 </p>
@@ -366,11 +366,11 @@ export default function SuccessStoriesPage() {
           </div>
 
           {/* Call to Action */}
-          <div className="text-center bg-white dark:bg-gray-800 rounded-2xl p-8">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+          <div className="text-center bg-white rounded-2xl p-8">
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">
               Ready to Write Your Success Story?
             </h2>
-            <p className="text-gray-600 dark:text-gray-300 mb-6 max-w-2xl mx-auto">
+            <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
               Join thousands of African students who are already building their
               academic networks and achieving their goals through Scholarfrik.
             </p>

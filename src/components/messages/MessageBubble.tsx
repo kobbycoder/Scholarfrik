@@ -71,7 +71,7 @@ export default function MessageBubble({
           className={`rounded-2xl px-4 py-2 ${
             isOwnMessage
               ? "bg-scholarfrik-accent text-white rounded-br-md"
-              : "bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white rounded-bl-md"
+              : "bg-gray-100 text-gray-900 rounded-bl-md"
           }`}
         >
           <p className="text-sm whitespace-pre-wrap break-words">{content}</p>
@@ -79,7 +79,7 @@ export default function MessageBubble({
 
         {/* Timestamp and Read Status */}
         <div
-          className={`flex items-center space-x-1 mt-1 text-xs text-gray-500 dark:text-gray-400 ${
+          className={`flex items-center space-x-1 mt-1 text-xs text-gray-500 ${
             isOwnMessage ? "flex-row-reverse space-x-reverse" : ""
           }`}
         >
@@ -87,7 +87,7 @@ export default function MessageBubble({
             {formatDistanceToNow(new Date(createdAt), { addSuffix: true })}
           </span>
           {editedAt && (
-            <span className="italic text-gray-400 dark:text-gray-500">
+            <span className="italic text-gray-400">
               (edited)
             </span>
           )}

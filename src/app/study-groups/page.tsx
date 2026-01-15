@@ -149,15 +149,15 @@ const benefits = [
 
 export default function StudyGroupsPage() {
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-gray-50">
       <Container>
         <div className="py-8 lg:py-12">
           {/* Header */}
           <div className="text-center mb-12">
-            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
               Study Groups
             </h1>
-            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-8">
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
               Join focused study groups with African students worldwide.
               Collaborate, share resources, and achieve your academic goals
               together.
@@ -182,7 +182,7 @@ export default function StudyGroupsPage() {
 
           {/* Benefits Section */}
           <div className="mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">
               Why Join Study Groups?
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -193,10 +193,10 @@ export default function StudyGroupsPage() {
                       {benefit.icon}
                     </div>
                   </div>
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+                  <h3 className="text-lg font-semibold text-gray-900 mb-2">
                     {benefit.title}
                   </h3>
-                  <p className="text-gray-600 dark:text-gray-300 text-sm">
+                  <p className="text-gray-600 text-sm">
                     {benefit.description}
                   </p>
                 </div>
@@ -207,11 +207,11 @@ export default function StudyGroupsPage() {
           {/* Featured Study Groups */}
           <div className="mb-16">
             <div className="flex items-center justify-between mb-8">
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
+              <h2 className="text-3xl font-bold text-gray-900">
                 Available Study Groups
               </h2>
               <div className="flex items-center space-x-4">
-                <select className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                <select className="px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900">
                   <option>All Subjects</option>
                   <option>Computer Science</option>
                   <option>Medicine</option>
@@ -220,7 +220,7 @@ export default function StudyGroupsPage() {
                   <option>Law</option>
                   <option>Agriculture</option>
                 </select>
-                <select className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+                <select className="px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900">
                   <option>All Levels</option>
                   <option>Undergraduate</option>
                   <option>Graduate</option>
@@ -233,7 +233,7 @@ export default function StudyGroupsPage() {
               {studyGroups.map((group) => (
                 <div
                   key={group.id}
-                  className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
+                  className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
                 >
                   <div className="relative h-32">
                     <Image
@@ -257,32 +257,32 @@ export default function StudyGroupsPage() {
                   </div>
 
                   <div className="p-6">
-                    <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
+                    <h3 className="text-lg font-bold text-gray-900 mb-2">
                       {group.name}
                     </h3>
-                    <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">
+                    <p className="text-sm text-gray-600 mb-2">
                       {group.subject}
                     </p>
-                    <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">
+                    <p className="text-sm text-gray-500 mb-3">
                       {group.university}
                     </p>
-                    <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 line-clamp-2">
+                    <p className="text-gray-600 text-sm mb-4 line-clamp-2">
                       {group.description}
                     </p>
 
                     {/* Group Details */}
                     <div className="space-y-2 mb-4">
-                      <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                      <div className="flex items-center text-sm text-gray-500">
                         <Users className="h-4 w-4 mr-2" />
                         <span>
                           {group.members}/{group.maxMembers} members
                         </span>
                       </div>
-                      <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                      <div className="flex items-center text-sm text-gray-500">
                         <Calendar className="h-4 w-4 mr-2" />
                         <span>{group.schedule}</span>
                       </div>
-                      <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                      <div className="flex items-center text-sm text-gray-500">
                         <MapPin className="h-4 w-4 mr-2" />
                         <span>{group.location}</span>
                       </div>
@@ -293,7 +293,7 @@ export default function StudyGroupsPage() {
                       {group.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-2 py-1 rounded text-xs"
+                          className="bg-gray-100 text-gray-600 px-2 py-1 rounded text-xs"
                         >
                           {tag}
                         </span>
@@ -305,7 +305,7 @@ export default function StudyGroupsPage() {
                       disabled={group.isFull}
                       className={`w-full py-2 px-4 rounded-lg font-medium transition-colors ${
                         group.isFull
-                          ? "bg-gray-300 dark:bg-gray-600 text-gray-500 dark:text-gray-400 cursor-not-allowed"
+                          ? "bg-gray-300 text-gray-500 cursor-not-allowed"
                           : "bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white cursor-pointer"
                       }`}
                     >
@@ -319,7 +319,7 @@ export default function StudyGroupsPage() {
 
           {/* How It Works */}
           <div className="mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">
               How Study Groups Work
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -327,10 +327,10 @@ export default function StudyGroupsPage() {
                 <div className="w-16 h-16 bg-scholarfrik-accent rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="text-white font-bold text-xl">1</span>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">
                   Find or Create
                 </h3>
-                <p className="text-gray-600 dark:text-gray-300">
+                <p className="text-gray-600">
                   Browse existing study groups or create your own based on your
                   academic needs and interests.
                 </p>
@@ -340,10 +340,10 @@ export default function StudyGroupsPage() {
                 <div className="w-16 h-16 bg-scholarfrik-secondary rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="text-white font-bold text-xl">2</span>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">
                   Connect & Collaborate
                 </h3>
-                <p className="text-gray-600 dark:text-gray-300">
+                <p className="text-gray-600">
                   Join the group, introduce yourself, and start collaborating
                   with fellow students on assignments and projects.
                 </p>
@@ -353,10 +353,10 @@ export default function StudyGroupsPage() {
                 <div className="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="text-white font-bold text-xl">3</span>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">
                   Study Together
                 </h3>
-                <p className="text-gray-600 dark:text-gray-300">
+                <p className="text-gray-600">
                   Attend regular study sessions, share resources, and support
                   each other in achieving academic success.
                 </p>
@@ -365,8 +365,8 @@ export default function StudyGroupsPage() {
           </div>
 
           {/* Success Stories */}
-          <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 mb-16">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white text-center mb-8">
+          <div className="bg-white rounded-2xl p-8 mb-16">
+            <h2 className="text-2xl font-bold text-gray-900 text-center mb-8">
               Success Stories
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -375,16 +375,16 @@ export default function StudyGroupsPage() {
                   <Star className="h-6 w-6 text-white" />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-900 dark:text-white mb-2">
+                  <h4 className="font-semibold text-gray-900 mb-2">
                     &quot;Our CS study group helped me ace my algorithms
                     exam!&quot;
                   </h4>
-                  <p className="text-gray-600 dark:text-gray-300 text-sm mb-2">
+                  <p className="text-gray-600 text-sm mb-2">
                     &quot;We met weekly to solve coding problems together. The
                     collaborative approach made complex concepts much easier to
                     understand.&quot;
                   </p>
-                  <p className="text-sm text-gray-500 dark:text-gray-400">
+                  <p className="text-sm text-gray-500">
                     - Aisha Mbeki, University of Cape Town
                   </p>
                 </div>
@@ -395,16 +395,16 @@ export default function StudyGroupsPage() {
                   <Users className="h-6 w-6 text-white" />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-900 dark:text-white mb-2">
+                  <h4 className="font-semibold text-gray-900 mb-2">
                     &quot;Medical study group connected me with students across
                     Africa&quot;
                   </h4>
-                  <p className="text-gray-600 dark:text-gray-300 text-sm mb-2">
+                  <p className="text-gray-600 text-sm mb-2">
                     &quot;Sharing case studies and medical knowledge with
                     students from different countries broadened my perspective
                     significantly.&quot;
                   </p>
-                  <p className="text-sm text-gray-500 dark:text-gray-400">
+                  <p className="text-sm text-gray-500">
                     - Kwame Asante, Makerere University
                   </p>
                 </div>

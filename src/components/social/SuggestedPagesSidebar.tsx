@@ -35,13 +35,13 @@ export default function SuggestedPagesSidebar() {
 
   if (pages.length === 0) {
     return (
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4">
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
         <div className="flex items-center justify-between mb-3">
-          <h3 className="font-semibold text-gray-900 dark:text-white">
+          <h3 className="font-semibold text-gray-900">
             Suggested Pages
           </h3>
         </div>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">
+        <p className="text-sm text-gray-500 mb-3">
           No pages available yet
         </p>
         <Link
@@ -56,12 +56,12 @@ export default function SuggestedPagesSidebar() {
   }
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
-      <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
+    <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div className="px-4 py-3 border-b border-gray-200">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2">
             <FileText className="h-5 w-5 text-scholarfrik-accent" />
-            <h3 className="font-semibold text-gray-900 dark:text-white">
+            <h3 className="font-semibold text-gray-900">
               Suggested Pages
             </h3>
           </div>
@@ -80,7 +80,7 @@ export default function SuggestedPagesSidebar() {
             <li key={page.id}>
               <Link
                 href={`/pages/${page.id}`}
-                className="flex items-start space-x-3 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                className="flex items-start space-x-3 px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors"
               >
                 <div className="h-10 w-10 rounded-full bg-scholarfrik-secondary flex items-center justify-center text-white font-semibold flex-shrink-0 overflow-hidden">
                   {page.profile_picture_url ? (
@@ -96,15 +96,15 @@ export default function SuggestedPagesSidebar() {
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-gray-900 dark:text-white truncate">
+                  <p className="text-sm font-medium text-gray-900 truncate">
                     {page.name}
                   </p>
                   {page.description && (
-                    <p className="text-xs text-gray-500 dark:text-gray-400 line-clamp-1">
+                    <p className="text-xs text-gray-500 line-clamp-1">
                       {page.description}
                     </p>
                   )}
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                  <p className="text-xs text-gray-500 mt-1">
                     {page.followers_count} followers
                   </p>
                 </div>
@@ -113,7 +113,7 @@ export default function SuggestedPagesSidebar() {
           );
         })}
       </ul>
-      <div className="px-4 py-2 border-t border-gray-200 dark:border-gray-700">
+      <div className="px-4 py-2 border-t border-gray-200">
         <Link
           href="/pages"
           className="text-sm text-scholarfrik-accent hover:underline"

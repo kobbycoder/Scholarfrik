@@ -36,7 +36,7 @@ export default function MobileBottomNav() {
   }
 
   return (
-    <nav className="lg:hidden fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 z-50 safe-area-inset-bottom">
+    <nav className="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-50 safe-area-inset-bottom">
       <div className="flex items-center justify-around h-16 px-2">
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -48,7 +48,7 @@ export default function MobileBottomNav() {
               className={`flex flex-col items-center justify-center flex-1 h-full transition-colors min-w-0 ${
                 isActive
                   ? "text-scholarfrik-accent"
-                  : "text-gray-500 dark:text-gray-400"
+                  : "text-gray-500"
               }`}
             >
               <Icon className="h-5 w-5 sm:h-6 sm:w-6 mb-0.5 sm:mb-1" />

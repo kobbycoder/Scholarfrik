@@ -39,7 +39,7 @@ export default function LanguageSelector() {
       {/* Language Selector Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center space-x-2 text-gray-600 dark:text-gray-300 hover:text-scholarfrik-secondary dark:hover:text-scholarfrik-secondary transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-scholarfrik-accent focus:ring-offset-2 dark:focus:ring-offset-gray-800 rounded-md px-2 py-1"
+        className="flex items-center space-x-2 text-gray-600 hover:text-scholarfrik-secondary transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-scholarfrik-accent focus:ring-offset-2 rounded-md px-2 py-1"
         aria-label="Select language"
       >
         <svg
@@ -77,27 +77,27 @@ export default function LanguageSelector() {
 
       {/* Dropdown Menu */}
       {isOpen && (
-        <div className="absolute right-0 top-full mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 py-2 z-50 animate-in fade-in-0 zoom-in-95 duration-200">
+        <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50 animate-in fade-in-0 zoom-in-95 duration-200">
           {languages.map((lang) => (
             <button
               key={lang.code}
               onClick={() => handleLanguageChange(lang.code)}
-              className={`w-full flex items-center space-x-3 px-4 py-2 text-left hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200 ${
+              className={`w-full flex items-center space-x-3 px-4 py-2 text-left hover:bg-gray-50 transition-colors duration-200 ${
                 language === lang.code
-                  ? "bg-scholarfrik-primary/10 text-scholarfrik-primary dark:text-scholarfrik-accent"
-                  : "text-gray-700 dark:text-gray-300"
+                  ? "bg-scholarfrik-primary/10 text-scholarfrik-primary"
+                  : "text-gray-700"
               }`}
             >
               <span className="text-lg">{lang.flag}</span>
               <div className="flex flex-col">
                 <span className="font-medium">{lang.name}</span>
-                <span className="text-xs text-gray-500 dark:text-gray-400">
+                <span className="text-xs text-gray-500">
                   {lang.code.toUpperCase()}
                 </span>
               </div>
               {language === lang.code && (
                 <svg
-                  className="w-4 h-4 ml-auto text-scholarfrik-primary dark:text-scholarfrik-accent"
+                  className="w-4 h-4 ml-auto text-scholarfrik-primary"
                   fill="currentColor"
                   viewBox="0 0 20 20"
                 >

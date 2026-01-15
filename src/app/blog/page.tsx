@@ -125,15 +125,15 @@ export default function BlogPage() {
   const regularPosts = blogPosts.filter((post) => !post.featured);
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-gray-50">
       <Container>
         <div className="py-8 lg:py-12">
           {/* Header */}
           <div className="text-center mb-12">
-            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
               Scholarfrik Blog
             </h1>
-            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               Inspiring stories, practical resources, and expert advice for
               African students worldwide
             </p>
@@ -141,14 +141,14 @@ export default function BlogPage() {
 
           {/* Featured Posts */}
           <div className="mb-16">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-8">
+            <h2 className="text-2xl font-bold text-gray-900 mb-8">
               Featured Stories
             </h2>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               {featuredPosts.map((post) => (
                 <article
                   key={post.id}
-                  className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
+                  className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
                 >
                   <div className="relative h-48">
                     <Image
@@ -164,13 +164,13 @@ export default function BlogPage() {
                     </div>
                   </div>
                   <div className="p-6">
-                    <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3 line-clamp-2">
+                    <h3 className="text-xl font-bold text-gray-900 mb-3 line-clamp-2">
                       {post.title}
                     </h3>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4 line-clamp-3">
+                    <p className="text-gray-600 mb-4 line-clamp-3">
                       {post.excerpt}
                     </p>
-                    <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 mb-4">
+                    <div className="flex items-center justify-between text-sm text-gray-500 mb-4">
                       <div className="flex items-center space-x-4">
                         <div className="flex items-center space-x-1">
                           <User className="h-4 w-4" />
@@ -200,7 +200,7 @@ export default function BlogPage() {
 
           {/* Categories */}
           <div className="mb-16">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-8">
+            <h2 className="text-2xl font-bold text-gray-900 mb-8">
               Browse by Category
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
@@ -210,15 +210,15 @@ export default function BlogPage() {
                   href={`/blog/category/${category.name
                     .toLowerCase()
                     .replace(" ", "-")}`}
-                  className="bg-white dark:bg-gray-800 rounded-xl p-4 text-center hover:shadow-lg transition-shadow duration-300 group"
+                  className="bg-white rounded-xl p-4 text-center hover:shadow-lg transition-shadow duration-300 group"
                 >
                   <div className="flex justify-center mb-2 text-scholarfrik-accent group-hover:scale-110 transition-transform duration-300">
                     {category.icon}
                   </div>
-                  <h3 className="font-semibold text-gray-900 dark:text-white text-sm mb-1">
+                  <h3 className="font-semibold text-gray-900 text-sm mb-1">
                     {category.name}
                   </h3>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">
+                  <p className="text-xs text-gray-500">
                     {category.count} articles
                   </p>
                 </Link>
@@ -228,14 +228,14 @@ export default function BlogPage() {
 
           {/* All Posts */}
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-8">
+            <h2 className="text-2xl font-bold text-gray-900 mb-8">
               Latest Articles
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {regularPosts.map((post) => (
                 <article
                   key={post.id}
-                  className="bg-white dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden"
+                  className="bg-white rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden"
                 >
                   <div className="relative h-32">
                     <Image
@@ -251,13 +251,13 @@ export default function BlogPage() {
                     </div>
                   </div>
                   <div className="p-4">
-                    <h3 className="font-bold text-gray-900 dark:text-white mb-2 line-clamp-2 text-sm">
+                    <h3 className="font-bold text-gray-900 mb-2 line-clamp-2 text-sm">
                       {post.title}
                     </h3>
-                    <p className="text-gray-600 dark:text-gray-300 text-xs mb-3 line-clamp-2">
+                    <p className="text-gray-600 text-xs mb-3 line-clamp-2">
                       {post.excerpt}
                     </p>
-                    <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
+                    <div className="flex items-center justify-between text-xs text-gray-500">
                       <span>{new Date(post.date).toLocaleDateString()}</span>
                       <span>{post.readTime}</span>
                     </div>

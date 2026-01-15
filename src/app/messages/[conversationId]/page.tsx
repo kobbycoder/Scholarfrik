@@ -230,12 +230,12 @@ export default function ConversationPage() {
           </div>
 
           {/* Messages Layout */}
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+          <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
             <div className="flex h-[calc(100vh-300px)] min-h-[600px]">
               {/* Conversation List - Hidden on mobile when viewing conversation */}
-              <div className="hidden md:block w-1/3 border-r border-gray-200 dark:border-gray-700 flex flex-col">
-                <div className="p-4 border-b border-gray-200 dark:border-gray-700">
-                  <h2 className="font-semibold text-gray-900 dark:text-white">
+              <div className="hidden md:block w-1/3 border-r border-gray-200 flex flex-col">
+                <div className="p-4 border-b border-gray-200">
+                  <h2 className="font-semibold text-gray-900">
                     Conversations
                   </h2>
                 </div>
@@ -250,11 +250,11 @@ export default function ConversationPage() {
               {/* Chat View */}
               <div className="flex-1 flex flex-col">
                 {/* Chat Header */}
-                <div className="p-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
+                <div className="p-4 border-b border-gray-200 flex items-center justify-between">
                   <div className="flex items-center space-x-3">
                     <Link
                       href="/messages"
-                      className="md:hidden p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full transition-colors"
+                      className="md:hidden p-2 hover:bg-gray-100 rounded-full transition-colors"
                     >
                       <ArrowLeft className="h-5 w-5" />
                     </Link>
@@ -279,11 +279,11 @@ export default function ConversationPage() {
                         <div>
                           <Link
                             href={`/profile/${otherUser.id}`}
-                            className="font-semibold text-gray-900 dark:text-white hover:text-scholarfrik-accent transition-colors"
+                            className="font-semibold text-gray-900 hover:text-scholarfrik-accent transition-colors"
                           >
                             {otherUser.first_name} {otherUser.last_name}
                           </Link>
-                          <p className="text-xs text-gray-500 dark:text-gray-400">
+                          <p className="text-xs text-gray-500">
                             @{otherUser.email.split("@")[0]}
                           </p>
                         </div>
@@ -295,14 +295,14 @@ export default function ConversationPage() {
                 {/* Messages Container */}
                 <div
                   ref={messagesContainerRef}
-                  className="flex-1 overflow-y-auto p-4 bg-gray-50 dark:bg-gray-900"
+                  className="flex-1 overflow-y-auto p-4 bg-gray-50"
                 >
                   {loading ? (
                     <div className="flex items-center justify-center h-full">
                       <Loader2 className="h-6 w-6 animate-spin text-scholarfrik-accent" />
                     </div>
                   ) : messages.length === 0 ? (
-                    <div className="flex items-center justify-center h-full text-gray-500 dark:text-gray-400">
+                    <div className="flex items-center justify-center h-full text-gray-500">
                       <div className="text-center">
                         <p>No messages yet</p>
                         <p className="text-sm mt-2">Start the conversation!</p>

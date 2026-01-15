@@ -152,15 +152,15 @@ const faqCategories = [
 
 export default function FAQPage() {
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-gray-50">
       <Container>
         <div className="py-8 lg:py-12">
           {/* Header */}
           <div className="text-center mb-12">
-            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
               Frequently Asked Questions
             </h1>
-            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               Find answers to common questions about Scholarfrik and how to make
               the most of your student networking experience
             </p>
@@ -172,7 +172,7 @@ export default function FAQPage() {
               <input
                 type="text"
                 placeholder="Search for answers..."
-                className="w-full px-6 py-4 pr-12 rounded-2xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent"
+                className="w-full px-6 py-4 pr-12 rounded-2xl border border-gray-300 bg-white text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent"
               />
               <div className="absolute right-4 top-1/2 transform -translate-y-1/2">
                 <HelpCircle className="h-6 w-6 text-gray-400" />
@@ -185,11 +185,11 @@ export default function FAQPage() {
             {faqCategories.map((category, categoryIndex) => (
               <div
                 key={categoryIndex}
-                className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8"
+                className="bg-white rounded-2xl shadow-lg p-8"
               >
                 <div className="flex items-center space-x-3 mb-8">
                   <div className="text-scholarfrik-accent">{category.icon}</div>
-                  <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+                  <h2 className="text-2xl font-bold text-gray-900">
                     {category.title}
                   </h2>
                 </div>
@@ -198,16 +198,16 @@ export default function FAQPage() {
                   {category.questions.map((faq, faqIndex) => (
                     <details
                       key={faqIndex}
-                      className="group border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden hover:shadow-md transition-shadow duration-300"
+                      className="group border border-gray-200 rounded-xl overflow-hidden hover:shadow-md transition-shadow duration-300"
                     >
-                      <summary className="flex items-center justify-between p-6 cursor-pointer bg-gray-50 dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors duration-300">
-                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white pr-4">
+                      <summary className="flex items-center justify-between p-6 cursor-pointer bg-gray-50 hover:bg-gray-100 transition-colors duration-300">
+                        <h3 className="text-lg font-semibold text-gray-900 pr-4">
                           {faq.question}
                         </h3>
-                        <ChevronDown className="h-5 w-5 text-gray-500 dark:text-gray-400 group-open:rotate-180 transition-transform duration-300 flex-shrink-0" />
+                        <ChevronDown className="h-5 w-5 text-gray-500 group-open:rotate-180 transition-transform duration-300 flex-shrink-0" />
                       </summary>
                       <div className="p-6 pt-0">
-                        <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
+                        <p className="text-gray-600 leading-relaxed">
                           {faq.answer}
                         </p>
                       </div>
@@ -245,12 +245,12 @@ export default function FAQPage() {
 
           {/* Quick Links */}
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white dark:bg-gray-800 rounded-xl p-6 text-center">
+            <div className="bg-white rounded-xl p-6 text-center">
               <Users className="h-8 w-8 text-scholarfrik-accent mx-auto mb-3" />
-              <h4 className="font-semibold text-gray-900 dark:text-white mb-2">
+              <h4 className="font-semibold text-gray-900 mb-2">
                 Getting Started Guide
               </h4>
-              <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
+              <p className="text-sm text-gray-600 mb-4">
                 New to Scholarfrik? Follow our step-by-step guide to set up your
                 profile and start connecting.
               </p>
@@ -262,12 +262,12 @@ export default function FAQPage() {
               </a>
             </div>
 
-            <div className="bg-white dark:bg-gray-800 rounded-xl p-6 text-center">
+            <div className="bg-white rounded-xl p-6 text-center">
               <Shield className="h-8 w-8 text-scholarfrik-accent mx-auto mb-3" />
-              <h4 className="font-semibold text-gray-900 dark:text-white mb-2">
+              <h4 className="font-semibold text-gray-900 mb-2">
                 Safety & Privacy
               </h4>
-              <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
+              <p className="text-sm text-gray-600 mb-4">
                 Learn about our safety measures and how to protect your privacy
                 while networking with students.
               </p>
@@ -279,12 +279,12 @@ export default function FAQPage() {
               </a>
             </div>
 
-            <div className="bg-white dark:bg-gray-800 rounded-xl p-6 text-center">
+            <div className="bg-white rounded-xl p-6 text-center">
               <BookOpen className="h-8 w-8 text-scholarfrik-accent mx-auto mb-3" />
-              <h4 className="font-semibold text-gray-900 dark:text-white mb-2">
+              <h4 className="font-semibold text-gray-900 mb-2">
                 Community Guidelines
               </h4>
-              <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
+              <p className="text-sm text-gray-600 mb-4">
                 Understand our community standards and how to be a positive
                 member of the Scholarfrik network.
               </p>
