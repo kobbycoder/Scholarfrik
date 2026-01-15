@@ -54,13 +54,13 @@ export default function DiscoverClient({ initialPosts }: DiscoverClientProps) {
   const getFeedType = () => {
     switch (activeTab) {
       case "feed":
-        return "trending";
+        return "all";
       case "for_you":
         return "for_you";
       case "following":
         return "following";
       default:
-        return "trending";
+        return "all";
     }
   };
 

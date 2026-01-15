@@ -1,10 +1,10 @@
 "use client";
 
-import { useSession } from "next-auth/react";
+import { useSession, signOut } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Home, Sparkles, Users } from "lucide-react";
+import { Home, Sparkles, Users, MessageCircle, LogOut } from "lucide-react";
 import { PageWithFollowedAt } from "@/types/social";
 
 interface LeftSidebarProps {
@@ -44,7 +44,18 @@ export default function LeftSidebar({ communities = [] }: LeftSidebarProps) {
       icon: Users,
       href: "/discover?tab=following",
     },
+    {
+      id: "messages",
+      label: "Messages",
+      icon: MessageCircle,
+      href: "/messages",
+      isExternal: true,
+    },
   ];
+
+  const handleLogout = async () => {
+    await signOut({ callbackUrl: "/" });
+  };
 
   return (
     <aside className="hidden lg:block w-64 flex-shrink-0">
@@ -91,7 +102,7 @@ export default function LeftSidebar({ communities = [] }: LeftSidebarProps) {
           <ul className="space-y-1 p-2">
             {navItems.map((item) => {
               const Icon = item.icon;
-              const isActive = currentTab === item.id;
+              const isActive = item.isExternal ? false : currentTab === item.id;
               return (
                 <li key={item.id}>
                   <Link
@@ -110,6 +121,17 @@ export default function LeftSidebar({ communities = [] }: LeftSidebarProps) {
             })}
           </ul>
         </nav>
+
+        {/* Logout Button */}
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+          <button
+            onClick={handleLogout}
+            className="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-red-50 hover:text-red-600 transition-all duration-200"
+          >
+            <LogOut className="h-5 w-5" />
+            <span>Logout</span>
+          </button>
+        </div>
 
         {/* Communities You Join */}
         {communities.length > 0 && (

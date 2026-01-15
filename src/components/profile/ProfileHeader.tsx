@@ -1,22 +1,21 @@
 "use client";
 
 import { useState, useRef } from "react";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { followUser, unfollowUser } from "@/actions/social";
 import { compressImage, validateFile, isImageFile } from "@/lib/image-utils";
 import {
-  MapPin,
-  Calendar,
-  GraduationCap,
-  Building2,
-  Award,
-  Link as LinkIcon,
   Edit,
   Camera,
   MessageCircle,
   Loader2,
+  Share2,
+  Settings,
+  CheckCircle2,
+  TrendingUp,
+  ArrowLeft,
 } from "lucide-react";
-import { formatDistanceToNow } from "date-fns";
 
 interface Achievement {
   title: string;
@@ -62,6 +61,14 @@ interface ProfileHeaderProps {
   onMessageClick?: () => void;
 }
 
+// Helper function to format numbers (1.5K, 1.2K, etc.)
+function formatNumber(num: number): string {
+  if (num >= 1000) {
+    return (num / 1000).toFixed(1).replace(/\.0$/, "") + "K";
+  }
+  return num.toString();
+}
+
 export default function ProfileHeader({
   user,
   stats,
@@ -74,6 +81,7 @@ export default function ProfileHeader({
   onProfileUpdate,
   onMessageClick,
 }: Readonly<ProfileHeaderProps>) {
+  const router = useRouter();
   const [isFollowing, setIsFollowing] = useState(initialFollowing);
   const [loading, setLoading] = useState(false);
   const [uploadingProfilePic, setUploadingProfilePic] = useState(false);
@@ -250,10 +258,15 @@ export default function ProfileHeader({
     }
   };
 
+  // Generate username from email
+  const username =
+    user.email?.split("@")[0] ||
+    `${user.first_name}${user.last_name}`.toLowerCase();
+
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+    <div className="w-full overflow-hidden">
       {/* Cover Photo */}
-      <div className="relative h-32 bg-gradient-to-r from-scholarfrik-primary to-scholarfrik-secondary group">
+      <div className="relative w-full h-40 sm:h-48 bg-gradient-to-r from-scholarfrik-primary to-scholarfrik-secondary group">
         {user.cover_picture_url && (
           <Image
             src={user.cover_picture_url}
@@ -262,6 +275,32 @@ export default function ProfileHeader({
             className="object-cover"
           />
         )}
+        {/* Top Icons - Back on Left, Share and Settings on Right */}
+        <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
+          <button
+            onClick={() => router.back()}
+            className="p-2 bg-black/30 backdrop-blur-sm rounded-lg text-white hover:bg-black/50 transition-colors cursor-pointer"
+            aria-label="Go back"
+          >
+            <ArrowLeft className="h-4 w-4 sm:h-5 sm:w-5" />
+          </button>
+          <div className="flex items-center space-x-2">
+            <button
+              className="p-2 bg-black/30 backdrop-blur-sm rounded-lg text-white hover:bg-black/50 transition-colors"
+              aria-label="Share profile"
+            >
+              <Share2 className="h-4 w-4 sm:h-5 sm:w-5" />
+            </button>
+            {isOwnProfile && (
+              <button
+                className="p-2 bg-black/30 backdrop-blur-sm rounded-lg text-white hover:bg-black/50 transition-colors"
+                aria-label="Settings"
+              >
+                <Settings className="h-4 w-4 sm:h-5 sm:w-5" />
+              </button>
+            )}
+          </div>
+        </div>
         {/* Edit Cover Photo Overlay - Only for own profile */}
         {isOwnProfile && (
           <>
@@ -297,13 +336,13 @@ export default function ProfileHeader({
       </div>
 
       {/* Profile Content */}
-      <div className="px-6 pb-6">
+      <div className="w-full px-4 sm:px-6 pb-4 sm:pb-6 bg-white">
         {/* Avatar & Action Button */}
-        <div className="flex items-end justify-between -mt-16 mb-4">
+        <div className="flex items-end justify-between -mt-16 sm:-mt-20 mb-3 sm:mb-4">
           {/* Avatar */}
           <div className="relative group/avatar">
-            <div className="h-32 w-32 rounded-full bg-white p-1 shadow-lg">
-              <div className="h-full w-full rounded-full bg-scholarfrik-accent flex items-center justify-center text-white font-bold text-3xl overflow-hidden relative">
+            <div className="h-24 w-24 sm:h-32 sm:w-32 rounded-full bg-white p-1 shadow-lg">
+              <div className="h-full w-full rounded-full bg-scholarfrik-accent flex items-center justify-center text-white font-bold text-xl sm:text-3xl overflow-hidden relative">
                 {user.profile_picture_url ? (
                   <Image
                     src={user.profile_picture_url}
@@ -337,9 +376,9 @@ export default function ProfileHeader({
                     >
                       <div className="p-2 bg-black/50 rounded-full">
                         {uploadingProfilePic ? (
-                          <Loader2 className="h-5 w-5 text-white animate-spin" />
+                          <Loader2 className="h-4 w-4 sm:h-5 sm:w-5 text-white animate-spin" />
                         ) : (
-                          <Camera className="h-5 w-5 text-white" />
+                          <Camera className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
                         )}
                       </div>
                     </button>
@@ -348,193 +387,101 @@ export default function ProfileHeader({
               </div>
             </div>
           </div>
-
-          {/* Action Buttons */}
-          <div className="mb-4 flex items-center space-x-3">
-            {isOwnProfile ? (
-              <button
-                onClick={onEditClick}
-                className="flex items-center space-x-2 px-6 py-2 border-2 border-scholarfrik-accent text-scholarfrik-accent rounded-full font-semibold hover:bg-scholarfrik-accent/10 transition-all duration-300"
-              >
-                <Edit className="h-4 w-4" />
-                <span>Edit Profile</span>
-              </button>
-            ) : (
-              <>
-                <button
-                  onClick={handleFollow}
-                  disabled={loading}
-                  className={`px-6 py-2 rounded-full font-semibold transition-all duration-300 ${
-                    isFollowing
-                      ? "bg-gray-200 text-gray-800 cursor-pointer hover:bg-red-50 hover:text-red-600 hover:border-red-200 border border-gray-300"
-                      : "bg-scholarfrik-accent text-white hover:bg-scholarfrik-accent/90"
-                  } ${loading ? "opacity-50 cursor-not-allowed" : ""}`}
-                >
-                  {(() => {
-                    if (loading) return "Loading...";
-                    if (isFollowing) return "Following";
-                    return "Follow";
-                  })()}
-                </button>
-                <button
-                  onClick={onMessageClick}
-                  className="flex items-center space-x-2 px-6 py-2 border-2 cursor-pointer border-gray-300 text-gray-700 rounded-full font-semibold hover:bg-gray-50 transition-all duration-300"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>Message</span>
-                </button>
-              </>
-            )}
-          </div>
         </div>
 
-        {/* Name & Username */}
-        <div className="mb-3">
-          <h1 className="text-2xl font-bold text-scholarfrik-primary">
-            {user.first_name} {user.last_name}
-          </h1>
+        {/* Name, Verification, & Username */}
+        <div className="mb-3 sm:mb-4">
+          <div className="flex items-center space-x-2 mb-1">
+            <h1 className="text-lg sm:text-2xl font-bold text-gray-900">
+              {user.first_name} {user.last_name}
+            </h1>
+            {/* Verification Badge - You can add verification logic later */}
+            <CheckCircle2 className="h-5 w-5 sm:h-6 sm:w-6 text-scholarfrik-accent fill-current" />
+          </div>
+          <p className="text-xs sm:text-sm text-gray-500">@{username}</p>
         </div>
 
-        {/* Bio */}
-        {user.bio && (
-          <p className="text-gray-800 mb-3 leading-relaxed">{user.bio}</p>
-        )}
-
-        {/* Academic Info */}
-        <div className="space-y-2 mb-3">
-          {user.program_name && (
-            <div className="flex items-center text-gray-600 text-sm">
-              <GraduationCap className="h-4 w-4 mr-2 text-scholarfrik-accent" />
-              <span>{user.program_name}</span>
-              {user.academic_year && (
-                <span className="ml-2 text-gray-500">
-                  • Year {user.academic_year}
-                </span>
-              )}
+        {/* Stats - 3 Columns */}
+        <div className="flex items-center justify-around sm:justify-start sm:space-x-6 py-3 sm:py-4 border-y border-gray-200 mb-3 sm:mb-4">
+          <div className="text-center flex-1 sm:flex-none">
+            <div className="font-bold text-base sm:text-lg text-gray-900">
+              {stats.posts_count || 0}
             </div>
-          )}
-
-          {user.university_name && (
-            <div className="flex items-center text-gray-600 text-sm">
-              <Building2 className="h-4 w-4 mr-2 text-scholarfrik-accent" />
-              <span>{user.university_name}</span>
+            <div className="text-xs sm:text-xs text-gray-600 mt-0.5">
+              Rating
             </div>
-          )}
-
-          {(user.city_name || user.country_name) && (
-            <div className="flex items-center text-gray-600 text-sm">
-              <MapPin className="h-4 w-4 mr-2 text-scholarfrik-accent" />
-              <span>
-                {[user.city_name, user.country_name].filter(Boolean).join(", ")}
-              </span>
-            </div>
-          )}
-
-          {user.website && (
-            <div className="flex items-center text-gray-600 text-sm">
-              <LinkIcon className="h-4 w-4 mr-2 text-scholarfrik-accent" />
-              <a
-                href={user.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-scholarfrik-accent hover:underline"
-              >
-                {user.website}
-              </a>
-            </div>
-          )}
-
-          <div className="flex items-center text-gray-600 text-sm">
-            <Calendar className="h-4 w-4 mr-2 text-scholarfrik-accent" />
-            <span>
-              Joined{" "}
-              {formatDistanceToNow(new Date(user.created_at), {
-                addSuffix: true,
-              })}
-            </span>
           </div>
-        </div>
-
-        {/* Achievements */}
-        {user.achievements && user.achievements.length > 0 && (
-          <div className="mb-4 p-4 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg border border-yellow-200">
-            <div className="flex items-center mb-2">
-              <Award className="h-5 w-5 text-yellow-600 mr-2" />
-              <h3 className="font-semibold text-gray-800">
-                Academic Achievements
-              </h3>
-            </div>
-            <div className="space-y-1">
-              {user.achievements.slice(0, 3).map((achievement) => (
-                <div
-                  key={achievement.title}
-                  className="flex items-start space-x-2"
-                >
-                  <span className="text-yellow-600 mt-0.5">
-                    {achievement.icon || "🏆"}
-                  </span>
-                  <div className="flex-1">
-                    <p className="text-sm font-medium text-gray-800">
-                      {achievement.title}
-                    </p>
-                    {achievement.description && (
-                      <p className="text-xs text-gray-600">
-                        {achievement.description}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-            {user.achievements.length > 3 && (
-              <button className="text-xs text-scholarfrik-accent hover:underline mt-2">
-                View all {user.achievements.length} achievements →
-              </button>
-            )}
-          </div>
-        )}
-
-        {/* Mutual Connections */}
-        {!isOwnProfile &&
-          stats.mutual_connections &&
-          stats.mutual_connections > 0 && (
-            <div className="mb-4 text-sm text-gray-600">
-              <span className="font-medium text-gray-800">
-                {stats.mutual_connections}
-              </span>{" "}
-              mutual{" "}
-              {stats.mutual_connections === 1 ? "connection" : "connections"}
-            </div>
-          )}
-
-        {/* Stats */}
-        <div className="flex items-center space-x-6 pt-3 border-t border-gray-200">
-          <div className="text-center">
-            <div className="font-bold text-lg text-scholarfrik-primary">
-              {stats.posts_count}
-            </div>
-            <div className="text-xs text-gray-600">Posts</div>
-          </div>
-
-          <button
-            onClick={onFollowingClick}
-            className="text-center hover:bg-gray-50 px-3 py-1 rounded transition-colors"
-          >
-            <div className="font-bold text-lg text-scholarfrik-primary">
-              {stats.following_count}
-            </div>
-            <div className="text-xs text-gray-600">Following</div>
-          </button>
 
           <button
             onClick={onFollowersClick}
-            className="text-center hover:bg-gray-50 px-3 py-1 rounded transition-colors"
+            className="text-center flex-1 sm:flex-none hover:bg-gray-50 px-2 sm:px-3 py-1 rounded transition-colors"
           >
-            <div className="font-bold text-lg text-scholarfrik-primary">
-              {stats.followers_count}
+            <div className="font-bold text-base sm:text-lg text-gray-900">
+              {formatNumber(stats.followers_count)}
             </div>
-            <div className="text-xs text-gray-600">Followers</div>
+            <div className="text-xs sm:text-xs text-gray-600 mt-0.5">
+              Followers
+            </div>
           </button>
+
+          <button
+            onClick={onFollowingClick}
+            className="text-center flex-1 sm:flex-none hover:bg-gray-50 px-2 sm:px-3 py-1 rounded transition-colors"
+          >
+            <div className="font-bold text-base sm:text-lg text-gray-900">
+              {formatNumber(stats.following_count)}
+            </div>
+            <div className="text-xs sm:text-xs text-gray-600 mt-0.5">
+              Following
+            </div>
+          </button>
+        </div>
+
+        {/* Action Buttons */}
+        <div className="flex items-center space-x-2 sm:space-x-3 mb-3 sm:mb-4">
+          {isOwnProfile ? (
+            <>
+              <button
+                onClick={onEditClick}
+                className="flex-1 sm:flex-none flex items-center justify-center space-x-2 px-4 sm:px-6 py-2.5 sm:py-3 bg-scholarfrik-accent text-white rounded-lg sm:rounded-full font-semibold hover:bg-scholarfrik-accent/90 transition-all duration-300"
+              >
+                <Edit className="h-4 w-4 sm:h-4 sm:w-4" />
+                <span className="text-sm sm:text-base">Edit profile</span>
+              </button>
+              <button
+                className="flex-1 sm:flex-none flex items-center justify-center space-x-2 px-4 sm:px-6 py-2.5 sm:py-3 bg-white border-2 border-gray-300 text-scholarfrik-accent rounded-lg sm:rounded-full font-semibold hover:bg-gray-50 transition-all duration-300"
+                aria-label="Insights"
+              >
+                <TrendingUp className="h-4 w-4 sm:h-4 sm:w-4" />
+                <span className="text-sm sm:text-base">Insights</span>
+              </button>
+            </>
+          ) : (
+            <>
+              <button
+                onClick={handleFollow}
+                disabled={loading}
+                className={`flex-1 sm:flex-none px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg sm:rounded-full font-semibold transition-all duration-300 text-sm sm:text-base ${
+                  isFollowing
+                    ? "bg-gray-200 text-gray-800 cursor-pointer hover:bg-red-50 hover:text-red-600 hover:border-red-200 border border-gray-300"
+                    : "bg-scholarfrik-accent text-white hover:bg-scholarfrik-accent/90"
+                } ${loading ? "opacity-50 cursor-not-allowed" : ""}`}
+              >
+                {(() => {
+                  if (loading) return "Loading...";
+                  if (isFollowing) return "Following";
+                  return "Follow";
+                })()}
+              </button>
+              <button
+                onClick={onMessageClick}
+                className="flex items-center justify-center space-x-2 px-4 sm:px-6 py-2.5 sm:py-3 border-2 cursor-pointer border-gray-300 text-gray-700 rounded-lg sm:rounded-full font-semibold hover:bg-gray-50 transition-all duration-300 text-sm sm:text-base"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span>Message</span>
+              </button>
+            </>
+          )}
         </div>
       </div>
     </div>

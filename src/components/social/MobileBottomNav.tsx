@@ -2,12 +2,15 @@
 
 import { usePathname, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { Home, Sparkles, Users } from "lucide-react";
+import { useSession } from "next-auth/react";
+import { Home, Users, MessageCircle, User } from "lucide-react";
 
 export default function MobileBottomNav() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const { data: session } = useSession();
   const currentTab = searchParams.get("tab") || "feed";
+  const userId = session?.user?.id;
 
   const navItems = [
     {
@@ -15,23 +18,36 @@ export default function MobileBottomNav() {
       label: "Feed",
       icon: Home,
       href: "/discover?tab=feed",
-    },
-    {
-      id: "for_you",
-      label: "For You",
-      icon: Sparkles,
-      href: "/discover?tab=for_you",
+      isActive: pathname === "/discover" && currentTab === "feed",
     },
     {
       id: "following",
       label: "Following",
       icon: Users,
       href: "/discover?tab=following",
+      isActive: pathname === "/discover" && currentTab === "following",
+    },
+    {
+      id: "messages",
+      label: "Messages",
+      icon: MessageCircle,
+      href: "/messages",
+      isActive: pathname === "/messages" || pathname?.startsWith("/messages/"),
+    },
+    {
+      id: "profile",
+      label: "Profile",
+      icon: User,
+      href: userId ? `/profile/${userId}` : "/dashboard",
+      isActive:
+        pathname === `/profile/${userId}` ||
+        pathname === "/dashboard" ||
+        pathname === "/profile",
     },
   ];
 
-  // Only show on mobile and when on discover page
-  if (pathname !== "/discover") {
+  // Show on mobile for authenticated users on relevant pages
+  if (!session || pathname === "/" || pathname?.startsWith("/login") || pathname?.startsWith("/signup")) {
     return null;
   }
 
@@ -40,13 +56,12 @@ export default function MobileBottomNav() {
       <div className="flex items-center justify-around h-16 px-2">
         {navItems.map((item) => {
           const Icon = item.icon;
-          const isActive = currentTab === item.id;
           return (
             <Link
               key={item.id}
               href={item.href}
               className={`flex flex-col items-center justify-center flex-1 h-full transition-colors min-w-0 ${
-                isActive
+                item.isActive
                   ? "text-scholarfrik-accent"
                   : "text-gray-500"
               }`}

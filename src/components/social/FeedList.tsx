@@ -10,7 +10,7 @@ import { RefreshCw } from "lucide-react";
 import { PostFeedSkeleton } from "@/components/ui/skeleton";
 
 interface FeedListProps {
-  feedType: "for_you" | "following" | "trending" | "saved";
+  feedType: "for_you" | "following" | "trending" | "saved" | "all";
   postTypeFilter?: PostType;
   timeRange?: string;
   initialPosts?: PostWithAuthor[];
@@ -106,6 +106,8 @@ export default function FeedList({
             No posts yet
           </h3>
           <p className="text-gray-600 mb-6">
+            {feedType === "all" &&
+              "Be the first to share something with the community!"}
             {feedType === "for_you" &&
               "Be the first to share something with the community!"}
             {feedType === "following" &&
@@ -113,7 +115,7 @@ export default function FeedList({
             {feedType === "trending" && "No trending posts in this time range"}
             {feedType === "saved" && "You haven't saved any posts yet"}
           </p>
-          {feedType === "for_you" && (
+          {(feedType === "all" || feedType === "for_you") && (
             <button
               onClick={() => setCreateModalOpen(true)}
               className="px-6 py-3 bg-scholarfrik-accent text-white rounded-lg hover:bg-scholarfrik-accent/90 transition-colors font-medium"

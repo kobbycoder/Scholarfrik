@@ -6,6 +6,7 @@ import Link from "next/link";
 import { PostWithAuthor } from "@/types/social";
 import { likePost, unlikePost, savePost, unsavePost } from "@/actions/social";
 import CommentSection from "./CommentSection";
+import ImageLightbox from "./ImageLightbox";
 import {
   Heart,
   MessageCircle,
@@ -39,6 +40,8 @@ export default function PostCard({
   const [commentsCount, setCommentsCount] = useState(post.comments_count);
   const [showComments, setShowComments] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
 
   const isOwnPost = currentUserId === post.user_id;
 
@@ -315,42 +318,110 @@ export default function PostCard({
 
         {/* Media URLs */}
         {post.media_urls && post.media_urls.length > 0 && (
-          <div
-            className={`mt-4 grid gap-2 ${
-              post.media_urls.length === 1
-                ? "grid-cols-1"
-                : post.media_urls.length === 2
-                  ? "grid-cols-2"
-                  : "grid-cols-2 sm:grid-cols-2"
-            }`}
-          >
-            {post.media_urls.slice(0, 4).map((url, index) => {
-              const isVideo =
-                url.match(/\.(mp4|webm|mov)$/i) || url.includes("video");
+          <div className="mt-4">
+            {/* Separate images and videos */}
+            {(() => {
+              const images = post.media_urls.filter(
+                (url) =>
+                  !url.match(/\.(mp4|webm|mov)$/i) && !url.includes("video")
+              );
+              const videos = post.media_urls.filter(
+                (url) =>
+                  url.match(/\.(mp4|webm|mov)$/i) || url.includes("video")
+              );
+
+              // Standard height for all media (400px)
+              const mediaHeight = "h-96";
 
               return (
-                <div
-                  key={index}
-                  className="relative aspect-square rounded-lg overflow-hidden bg-gray-100"
-                >
-                  {isVideo ? (
-                    <video
-                      src={url}
-                      controls
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <Image
-                      src={url}
-                      alt={`Post media ${index + 1}`}
-                      fill
-                      className="object-cover"
-                    />
+                <>
+                  {/* Images Grid */}
+                  {images.length > 0 && (
+                    <div
+                      className={`grid gap-2 ${
+                        images.length === 1
+                          ? "grid-cols-1"
+                          : images.length === 2
+                            ? "grid-cols-2"
+                            : "grid-cols-2"
+                      }`}
+                    >
+                      {images.slice(0, 4).map((url, index) => (
+                        <button
+                          key={index}
+                          onClick={() => {
+                            setLightboxIndex(
+                              images.findIndex((img) => img === url)
+                            );
+                            setLightboxOpen(true);
+                          }}
+                          className={`relative ${mediaHeight} rounded-lg overflow-hidden bg-gray-100 hover:opacity-90 transition-opacity cursor-pointer group`}
+                        >
+                          <Image
+                            src={url}
+                            alt={`Post image ${index + 1}`}
+                            fill
+                            className="object-cover"
+                            sizes="(max-width: 768px) 50vw, 33vw"
+                          />
+                          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors" />
+                        </button>
+                      ))}
+                      {images.length > 4 && (
+                        <button
+                          onClick={() => {
+                            setLightboxIndex(0);
+                            setLightboxOpen(true);
+                          }}
+                          className={`relative ${mediaHeight} rounded-lg overflow-hidden bg-gray-900/80 hover:bg-gray-900/90 transition-colors cursor-pointer flex items-center justify-center text-white font-semibold`}
+                        >
+                          <span className="text-lg">
+                            +{images.length - 4} more
+                          </span>
+                        </button>
+                      )}
+                    </div>
                   )}
-                </div>
+
+                  {/* Videos */}
+                  {videos.length > 0 && (
+                    <div
+                      className={`${images.length > 0 ? "mt-2" : ""} grid gap-2 ${
+                        videos.length === 1 ? "grid-cols-1" : "grid-cols-1"
+                      }`}
+                    >
+                      {videos.map((url, index) => (
+                        <div
+                          key={`video-${index}`}
+                          className={`relative w-full ${mediaHeight} rounded-lg overflow-hidden bg-gray-100`}
+                        >
+                          <video
+                            src={url}
+                            controls
+                            className="w-full h-full object-contain"
+                            preload="metadata"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </>
               );
-            })}
+            })()}
           </div>
+        )}
+
+        {/* Image Lightbox */}
+        {post.media_urls && (
+          <ImageLightbox
+            images={post.media_urls.filter(
+              (url) =>
+                !url.match(/\.(mp4|webm|mov)$/i) && !url.includes("video")
+            )}
+            initialIndex={lightboxIndex}
+            isOpen={lightboxOpen}
+            onClose={() => setLightboxOpen(false)}
+          />
         )}
 
         {/* Link Preview */}

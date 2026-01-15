@@ -35,11 +35,6 @@ export default auth((req) => {
     return NextResponse.redirect(loginUrl);
   }
 
-  // Redirect authenticated users from home page to discover
-  if (isAuthenticated && pathname === "/") {
-    return NextResponse.redirect(new URL("/discover", req.url));
-  }
-
   // Redirect to dashboard if accessing auth routes while authenticated
   if (isAuthRoute && isAuthenticated) {
     // Check if profile is completed

@@ -9,7 +9,7 @@ import PostCard from "../social/PostCard";
 import AboutTab from "../dashboard/AboutTab";
 import ActivityTab from "../dashboard/ActivityTab";
 import { PostWithAuthor } from "@/types/social";
-import { FileText, User, Clock } from "lucide-react";
+import { FileText, User, Grid3x3, Trophy } from "lucide-react";
 
 interface ProfileUser {
   id: string;
@@ -43,7 +43,7 @@ interface ProfileClientProps {
   currentUserId: string;
 }
 
-type ProfileTab = "posts" | "about" | "activity";
+type ProfileTab = "posts" | "about" | "activity" | "gallery" | "awards";
 
 export default function ProfileClient({
   user,
@@ -54,7 +54,7 @@ export default function ProfileClient({
   currentUserId,
 }: ProfileClientProps) {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<ProfileTab>("posts");
+  const [activeTab, setActiveTab] = useState<ProfileTab>("about");
   const [followingModalOpen, setFollowingModalOpen] = useState(false);
   const [followersModalOpen, setFollowersModalOpen] = useState(false);
   const [stats, setStats] = useState(initialStats);
@@ -67,19 +67,26 @@ export default function ProfileClient({
 
   const tabs = [
     {
-      id: "posts" as ProfileTab,
-      label: "Posts",
-      icon: FileText,
-    },
-    {
       id: "about" as ProfileTab,
       label: "About",
       icon: User,
     },
     {
-      id: "activity" as ProfileTab,
-      label: "Activity",
-      icon: Clock,
+      id: "posts" as ProfileTab,
+      label: "Posts",
+      icon: FileText,
+    },
+    {
+      id: "gallery" as ProfileTab | "gallery",
+      label: "",
+      icon: Grid3x3,
+      iconOnly: true,
+    },
+    {
+      id: "awards" as ProfileTab | "awards",
+      label: "",
+      icon: Trophy,
+      iconOnly: true,
     },
   ];
 
@@ -119,10 +126,10 @@ export default function ProfileClient({
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
-      <Container>
-        <div className="max-w-4xl mx-auto space-y-6">
-          {/* Profile Header */}
+    <div className="min-h-screen bg-gray-50">
+      {/* Profile Header - Full Width on Mobile, Constrained on Desktop */}
+      <div className="w-full">
+        <div className="sm:mx-auto sm:w-[90vw] lg:w-[85vw] 2xl:w-[80vw]">
           <ProfileHeader
             user={user}
             stats={stats}
@@ -134,97 +141,140 @@ export default function ProfileClient({
             onProfileUpdate={handleProfileUpdate}
             onMessageClick={handleMessageClick}
           />
+        </div>
+      </div>
 
-          {/* Tab Navigation */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-            <div className="flex border-b border-gray-200">
-              {tabs.map((tab) => {
-                const isActive = activeTab === tab.id;
+      {/* Tab Navigation - Full Width on Mobile, Constrained on Desktop */}
+      <div className="w-full bg-white border-b border-gray-200">
+        <div className="sm:mx-auto sm:w-[90vw] lg:w-[85vw] 2xl:w-[80vw]">
+          <div className="flex border-b border-gray-200">
+            {tabs.map((tab) => {
+              const isActive = activeTab === tab.id;
+              const Icon = tab.icon;
+              const isIconOnly = "iconOnly" in tab && tab.iconOnly;
 
-                return (
-                  <button
-                    key={tab.id}
-                    onClick={() => setActiveTab(tab.id)}
-                    className={`flex-1 px-4 sm:px-6 py-3 sm:py-4 font-medium transition-all duration-300 ${
-                      isActive
-                        ? "text-scholarfrik-accent border-b-2 border-scholarfrik-accent font-semibold"
-                        : "text-gray-500 hover:text-gray-700 hover:bg-gray-50"
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Tab Content */}
-            <div className="p-4 sm:p-6">
-              {activeTab === "posts" && (
-                <div className="space-y-4">
-                  {initialPosts.length === 0 ? (
-                    <div className="text-center py-12">
-                      <FileText className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-                      <p className="text-gray-600 font-medium mb-2">
-                        {isOwnProfile
-                          ? "You haven't posted anything yet"
-                          : "No posts yet"}
-                      </p>
-                      {isOwnProfile && (
-                        <button
-                          onClick={() => (window.location.href = "/dashboard")}
-                          className="mt-4 px-6 py-2 bg-scholarfrik-accent text-white rounded-full font-medium hover:bg-scholarfrik-accent/90 transition-colors"
-                        >
-                          Create Your First Post
-                        </button>
-                      )}
-                    </div>
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`flex-1 px-2 sm:px-6 py-3 sm:py-4 font-medium transition-all duration-300 flex items-center justify-center space-x-1 sm:space-x-2 ${
+                    isActive
+                      ? "text-gray-900 border-b-2 border-gray-900 font-semibold"
+                      : "text-gray-500 hover:text-gray-700 hover:bg-gray-50"
+                  }`}
+                >
+                  {isIconOnly ? (
+                    <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
                   ) : (
-                    initialPosts.map((post) => (
-                      <PostCard
-                        key={post.id}
-                        post={post}
-                        currentUserId={currentUserId}
-                      />
-                    ))
+                    <>
+                      <Icon className="h-4 w-4 sm:h-5 sm:w-5 hidden sm:block" />
+                      <span className="text-sm sm:text-base">{tab.label}</span>
+                    </>
                   )}
-                </div>
-              )}
-
-              {activeTab === "about" && (
-                <AboutTab
-                  user={{
-                    program: user.program_name,
-                    university: user.university_name,
-                    location:
-                      user.country_name && user.city_name
-                        ? `${user.city_name}, ${user.country_name}`
-                        : user.country_name || user.city_name,
-                    year: user.academic_year,
-                    bio: user.bio,
-                  }}
-                />
-              )}
-
-              {activeTab === "activity" && <ActivityTab />}
-            </div>
+                </button>
+              );
+            })}
           </div>
+        </div>
+      </div>
 
-          {/* Modals */}
-          <FollowListModal
-            isOpen={followingModalOpen}
-            onClose={() => setFollowingModalOpen(false)}
-            userId={user.id}
-            type="following"
-          />
+      {/* Tab Content */}
+      <Container>
+        <div className="w-full bg-white">
+          <div className="px-2 sm:px-4 pt-2 sm:pt-6 pb-2 sm:pb-6">
+            {activeTab === "about" && (
+              <AboutTab
+                user={{
+                  program: user.program_name || undefined,
+                  university: user.university_name || undefined,
+                  location:
+                    user.city_name && user.country_name
+                      ? `${user.city_name}, ${user.country_name}`
+                      : user.city_name || user.country_name || undefined,
+                  year: user.academic_year || undefined,
+                  bio: user.bio || undefined,
+                }}
+                isOwnProfile={isOwnProfile}
+              />
+            )}
 
-          <FollowListModal
-            isOpen={followersModalOpen}
-            onClose={() => setFollowersModalOpen(false)}
-            userId={user.id}
-            type="followers"
-          />
+            {activeTab === "posts" && (
+              <div className="space-y-2 sm:space-y-4">
+                {initialPosts.length === 0 ? (
+                  <div className="text-center py-12">
+                    <FileText className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+                    <p className="text-gray-600 font-medium mb-2">
+                      {isOwnProfile
+                        ? "You haven't posted anything yet"
+                        : "No posts yet"}
+                    </p>
+                    {isOwnProfile && (
+                      <button
+                        onClick={() => (window.location.href = "/dashboard")}
+                        className="mt-4 px-6 py-2 bg-scholarfrik-accent text-white rounded-full font-medium hover:bg-scholarfrik-accent/90 transition-colors"
+                      >
+                        Create Your First Post
+                      </button>
+                    )}
+                  </div>
+                ) : (
+                  initialPosts.map((post) => (
+                    <PostCard
+                      key={post.id}
+                      post={post}
+                      currentUserId={currentUserId}
+                    />
+                  ))
+                )}
+              </div>
+            )}
+
+            {activeTab === "gallery" && (
+              <div className="text-center py-12">
+                <Grid3x3 className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+                <p className="text-gray-600 font-medium mb-2">
+                  Gallery coming soon
+                </p>
+                <p className="text-sm text-gray-500">
+                  View photos and media shared by{" "}
+                  {isOwnProfile ? "you" : user.first_name}
+                </p>
+              </div>
+            )}
+
+            {activeTab === "awards" && (
+              <div className="text-center py-12">
+                <Trophy className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+                <p className="text-gray-600 font-medium mb-2">
+                  Awards & Achievements
+                </p>
+                <p className="text-sm text-gray-500">
+                  {isOwnProfile
+                    ? "Your achievements will appear here"
+                    : `${user.first_name}'s achievements will appear here`}
+                </p>
+              </div>
+            )}
+
+            {activeTab === "activity" && <ActivityTab />}
+          </div>
         </div>
       </Container>
+
+      {/* Modals */}
+      <FollowListModal
+        isOpen={followingModalOpen}
+        onClose={() => setFollowingModalOpen(false)}
+        userId={user.id}
+        type="following"
+      />
+
+      <FollowListModal
+        isOpen={followersModalOpen}
+        onClose={() => setFollowersModalOpen(false)}
+        userId={user.id}
+        type="followers"
+      />
     </div>
   );
 }

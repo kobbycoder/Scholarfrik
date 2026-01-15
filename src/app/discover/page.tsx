@@ -13,7 +13,7 @@ export default async function DiscoverPage() {
     redirect("/login?callbackUrl=/discover");
   }
 
-  // Fetch initial trending posts on the server
+  // Fetch initial "all" posts on the server (for the Feed tab)
   let initialPosts: PostWithAuthor[] = [];
 
   try {
@@ -38,19 +38,17 @@ export default async function DiscoverPage() {
           'profile_picture_url', u.profile_picture_url,
           'email', u.email
         ) as author,
-        ${userFields},
-        (p.likes_count + p.comments_count * 3 + p.shares_count * 5) as trending_score
+        ${userFields}
       FROM posts p
       INNER JOIN users u ON p.user_id = u.id
       WHERE p.visibility = 'public'
-        AND p.created_at > NOW() - INTERVAL '30 days'
       ORDER BY p.created_at DESC
       LIMIT 20
     `;
 
     initialPosts = posts as PostWithAuthor[];
   } catch (error) {
-    console.error("Error fetching trending posts:", error);
+    console.error("Error fetching all posts:", error);
     // Continue with empty posts - will show empty state
   }
 

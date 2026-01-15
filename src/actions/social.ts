@@ -521,7 +521,7 @@ export async function unsavePost(postId: string) {
  * Get feed posts
  */
 export async function getFeed(
-  type: "for_you" | "following" | "trending" | "saved",
+  type: "for_you" | "following" | "trending" | "saved" | "all",
   options: {
     limit?: number;
     offset?: number;
