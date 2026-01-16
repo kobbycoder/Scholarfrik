@@ -196,6 +196,7 @@ export async function GET(request: NextRequest) {
           'id', u.id,
           'first_name', u.first_name,
           'last_name', u.last_name,
+          'username', u.username,
           'profile_picture_url', u.profile_picture_url,
           'email', u.email
         ) as author,
@@ -208,9 +209,14 @@ export async function GET(request: NextRequest) {
           EXISTS(
             SELECT 1 FROM saved_posts 
             WHERE post_id = p.id AND user_id = ${viewerId}
-          ) as is_saved_by_user`
+          ) as is_saved_by_user,
+          EXISTS(
+            SELECT 1 FROM post_shares 
+            WHERE post_id = p.id AND user_id = ${viewerId}
+          ) as is_shared_by_user`
             : sql`false as is_liked_by_user,
-          false as is_saved_by_user`
+          false as is_saved_by_user,
+          false as is_shared_by_user`
         }
       FROM posts p
       INNER JOIN users u ON p.user_id = u.id

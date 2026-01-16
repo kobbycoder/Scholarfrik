@@ -39,6 +39,7 @@ interface Conversation {
     last_name: string;
     profile_picture_url?: string | null;
     email: string;
+    username?: string | null;
   };
 }
 
@@ -235,9 +236,7 @@ export default function ConversationPage() {
               {/* Conversation List - Hidden on mobile when viewing conversation */}
               <div className="hidden md:block w-1/3 border-r border-gray-200 flex flex-col">
                 <div className="p-4 border-b border-gray-200">
-                  <h2 className="font-semibold text-gray-900">
-                    Conversations
-                  </h2>
+                  <h2 className="font-semibold text-gray-900">Conversations</h2>
                 </div>
                 <div className="flex-1 overflow-hidden">
                   <ConversationList
@@ -284,7 +283,10 @@ export default function ConversationPage() {
                             {otherUser.first_name} {otherUser.last_name}
                           </Link>
                           <p className="text-xs text-gray-500">
-                            @{otherUser.email.split("@")[0]}
+                            @
+                            {otherUser.username ||
+                              otherUser.first_name + "Schola" ||
+                              otherUser.email.split("@")[0]}
                           </p>
                         </div>
                       </>

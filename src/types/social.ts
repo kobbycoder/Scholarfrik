@@ -47,11 +47,13 @@ export interface PostWithAuthor extends Post {
     id: string;
     first_name: string;
     last_name: string;
+    username?: string | null;
     profile_picture_url: string | null;
     email: string;
   };
   is_liked_by_user?: boolean;
   is_saved_by_user?: boolean;
+  is_shared_by_user?: boolean;
 }
 
 export interface CreatePostInput {
@@ -110,6 +112,7 @@ export interface CommentWithAuthor extends PostComment {
     id: string;
     first_name: string;
     last_name: string;
+    username?: string | null;
     profile_picture_url: string | null;
   };
   replies?: CommentWithAuthor[];

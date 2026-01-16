@@ -34,6 +34,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
           'id', CASE WHEN c.user1_id = ${userId} THEN u2.id ELSE u1.id END,
           'first_name', CASE WHEN c.user1_id = ${userId} THEN u2.first_name ELSE u1.first_name END,
           'last_name', CASE WHEN c.user1_id = ${userId} THEN u2.last_name ELSE u1.last_name END,
+          'username', CASE WHEN c.user1_id = ${userId} THEN u2.username ELSE u1.username END,
           'profile_picture_url', CASE WHEN c.user1_id = ${userId} THEN u2.profile_picture_url ELSE u1.profile_picture_url END,
           'email', CASE WHEN c.user1_id = ${userId} THEN u2.email ELSE u1.email END
         ) as other_user

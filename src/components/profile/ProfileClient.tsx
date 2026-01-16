@@ -8,6 +8,7 @@ import FollowListModal from "./FollowListModal";
 import PostCard from "../social/PostCard";
 import AboutTab from "../dashboard/AboutTab";
 import ActivityTab from "../dashboard/ActivityTab";
+import EditProfileModal from "../dashboard/EditProfileModal";
 import { PostWithAuthor } from "@/types/social";
 import { FileText, User, Grid3x3, Trophy } from "lucide-react";
 
@@ -25,6 +26,8 @@ interface ProfileUser {
   academic_year?: string;
   created_at: Date;
   website?: string;
+  username?: string;
+  cover_picture_url?: string | null;
 }
 
 interface ProfileStats {
@@ -57,6 +60,7 @@ export default function ProfileClient({
   const [activeTab, setActiveTab] = useState<ProfileTab>("about");
   const [followingModalOpen, setFollowingModalOpen] = useState(false);
   const [followersModalOpen, setFollowersModalOpen] = useState(false);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [stats, setStats] = useState(initialStats);
   const [isFollowing, setIsFollowing] = useState(initialFollowing);
 
@@ -138,6 +142,7 @@ export default function ProfileClient({
             onFollowingClick={() => setFollowingModalOpen(true)}
             onFollowersClick={() => setFollowersModalOpen(true)}
             onFollowChange={handleFollowChange}
+            onEditClick={() => setIsEditModalOpen(true)}
             onProfileUpdate={handleProfileUpdate}
             onMessageClick={handleMessageClick}
           />
@@ -157,7 +162,7 @@ export default function ProfileClient({
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex-1 px-2 sm:px-6 py-3 sm:py-4 font-medium transition-all duration-300 flex items-center justify-center space-x-1 sm:space-x-2 ${
+                  className={`flex-1 px-2 sm:px-6 py-3 sm:py-4 font-medium transition-all duration-300 flex items-center justify-center space-x-1 sm:space-x-2 cursor-pointer ${
                     isActive
                       ? "text-gray-900 border-b-2 border-gray-900 font-semibold"
                       : "text-gray-500 hover:text-gray-700 hover:bg-gray-50"
@@ -210,10 +215,10 @@ export default function ProfileClient({
                     </p>
                     {isOwnProfile && (
                       <button
-                        onClick={() => (window.location.href = "/dashboard")}
-                        className="mt-4 px-6 py-2 bg-scholarfrik-accent text-white rounded-full font-medium hover:bg-scholarfrik-accent/90 transition-colors"
+                        onClick={() => (window.location.href = "/discover")}
+                        className="mt-4 px-6 py-2 bg-scholarfrik-accent text-white rounded-full font-medium hover:bg-scholarfrik-accent/90 transition-colors cursor-pointer"
                       >
-                        Create Your First Post
+                        Go to Discover
                       </button>
                     )}
                   </div>
@@ -275,6 +280,25 @@ export default function ProfileClient({
         userId={user.id}
         type="followers"
       />
+
+      {/* Edit Profile Modal - Only for own profile */}
+      {isOwnProfile && (
+        <EditProfileModal
+          isOpen={isEditModalOpen}
+          onClose={() => setIsEditModalOpen(false)}
+          initialData={{
+            bio: user.bio,
+            websiteUrl: user.website,
+            profilePicture: user.profile_picture_url || undefined,
+            coverPicture: user.cover_picture_url || undefined,
+            username: user.username || undefined,
+          }}
+          onSuccess={() => {
+            setIsEditModalOpen(false);
+            handleProfileUpdate();
+          }}
+        />
+      )}
     </div>
   );
 }

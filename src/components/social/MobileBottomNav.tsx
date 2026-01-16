@@ -38,16 +38,18 @@ export default function MobileBottomNav() {
       id: "profile",
       label: "Profile",
       icon: User,
-      href: userId ? `/profile/${userId}` : "/dashboard",
-      isActive:
-        pathname === `/profile/${userId}` ||
-        pathname === "/dashboard" ||
-        pathname === "/profile",
+      href: userId ? `/profile/${userId}` : "/discover",
+      isActive: pathname === `/profile/${userId}` || pathname === "/profile",
     },
   ];
 
   // Show on mobile for authenticated users on relevant pages
-  if (!session || pathname === "/" || pathname?.startsWith("/login") || pathname?.startsWith("/signup")) {
+  if (
+    !session ||
+    pathname === "/" ||
+    pathname?.startsWith("/login") ||
+    pathname?.startsWith("/signup")
+  ) {
     return null;
   }
 
@@ -61,9 +63,7 @@ export default function MobileBottomNav() {
               key={item.id}
               href={item.href}
               className={`flex flex-col items-center justify-center flex-1 h-full transition-colors min-w-0 ${
-                item.isActive
-                  ? "text-scholarfrik-accent"
-                  : "text-gray-500"
+                item.isActive ? "text-scholarfrik-accent" : "text-gray-500"
               }`}
             >
               <Icon className="h-5 w-5 sm:h-6 sm:w-6 mb-0.5 sm:mb-1" />

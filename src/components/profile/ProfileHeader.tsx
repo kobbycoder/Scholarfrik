@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { followUser, unfollowUser } from "@/actions/social";
 import { compressImage, validateFile, isImageFile } from "@/lib/image-utils";
+import { generateUsername } from "@/lib/username-utils";
 import {
   Edit,
   Camera,
@@ -28,6 +29,7 @@ interface ProfileUser {
   first_name: string;
   last_name: string;
   email: string;
+  username?: string | null;
   profile_picture_url: string | null;
   cover_picture_url?: string | null;
   bio?: string;
@@ -258,10 +260,8 @@ export default function ProfileHeader({
     }
   };
 
-  // Generate username from email
-  const username =
-    user.email?.split("@")[0] ||
-    `${user.first_name}${user.last_name}`.toLowerCase();
+  // Use username from database or generate fallback
+  const displayUsername = user.username || generateUsername(user.first_name);
 
   return (
     <div className="w-full overflow-hidden">
@@ -398,7 +398,7 @@ export default function ProfileHeader({
             {/* Verification Badge - You can add verification logic later */}
             <CheckCircle2 className="h-5 w-5 sm:h-6 sm:w-6 text-scholarfrik-accent fill-current" />
           </div>
-          <p className="text-xs sm:text-sm text-gray-500">@{username}</p>
+          <p className="text-xs sm:text-sm text-gray-500">@{displayUsername}</p>
         </div>
 
         {/* Stats - 3 Columns */}
@@ -443,13 +443,13 @@ export default function ProfileHeader({
             <>
               <button
                 onClick={onEditClick}
-                className="flex-1 sm:flex-none flex items-center justify-center space-x-2 px-4 sm:px-6 py-2.5 sm:py-3 bg-scholarfrik-accent text-white rounded-lg sm:rounded-full font-semibold hover:bg-scholarfrik-accent/90 transition-all duration-300"
+                className="flex-1 sm:flex-none flex items-center justify-center space-x-2 px-4 sm:px-6 py-2.5 sm:py-3 bg-scholarfrik-accent text-white rounded-lg sm:rounded-full font-semibold hover:bg-scholarfrik-accent/90 transition-all duration-300 cursor-pointer"
               >
                 <Edit className="h-4 w-4 sm:h-4 sm:w-4" />
                 <span className="text-sm sm:text-base">Edit profile</span>
               </button>
               <button
-                className="flex-1 sm:flex-none flex items-center justify-center space-x-2 px-4 sm:px-6 py-2.5 sm:py-3 bg-white border-2 border-gray-300 text-scholarfrik-accent rounded-lg sm:rounded-full font-semibold hover:bg-gray-50 transition-all duration-300"
+                className="flex-1 sm:flex-none flex items-center justify-center space-x-2 px-4 sm:px-6 py-2.5 sm:py-3 bg-white border-2 border-gray-300 text-scholarfrik-accent rounded-lg sm:rounded-full font-semibold hover:bg-gray-50 transition-all duration-300 cursor-pointer"
                 aria-label="Insights"
               >
                 <TrendingUp className="h-4 w-4 sm:h-4 sm:w-4" />

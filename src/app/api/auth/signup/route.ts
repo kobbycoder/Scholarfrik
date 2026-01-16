@@ -31,6 +31,7 @@ export async function POST(request: NextRequest) {
     const {
       firstName,
       lastName,
+      username,
       email,
       password,
       program,
@@ -48,6 +49,39 @@ export async function POST(request: NextRequest) {
         password: !!password,
       });
       return apiError("Missing required fields", 400, "MISSING_FIELDS");
+    }
+
+    // Validate and set username (use generated if not provided)
+    let finalUsername = username?.trim();
+    if (!finalUsername) {
+      // Generate username from first name
+      const capitalizedFirstName =
+        firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
+      finalUsername = `${capitalizedFirstName}Schola`;
+    }
+
+    // Validate username format
+    if (finalUsername.length < 3 || finalUsername.length > 30) {
+      return apiError(
+        "Username must be between 3 and 30 characters",
+        400,
+        "INVALID_USERNAME"
+      );
+    }
+    if (!/^[a-zA-Z][a-zA-Z0-9_]*$/.test(finalUsername)) {
+      return apiError(
+        "Username must start with a letter and contain only letters, numbers, and underscores",
+        400,
+        "INVALID_USERNAME"
+      );
+    }
+
+    // Check if username is already taken (case-insensitive)
+    const existingUsername = await sql`
+      SELECT id FROM users WHERE LOWER(username) = LOWER(${finalUsername}) LIMIT 1
+    `;
+    if (existingUsername.length > 0) {
+      return apiError("Username is already taken", 400, "USERNAME_TAKEN");
     }
 
     // Validate email format
@@ -119,7 +153,9 @@ export async function POST(request: NextRequest) {
 
     if (location) {
       // Location format is "City Name, Country Name"
-      const [cityName, countryName] = location.split(", ").map((s: string) => s.trim());
+      const [cityName, countryName] = location
+        .split(", ")
+        .map((s: string) => s.trim());
 
       // Get country_id
       if (countryName) {
@@ -149,6 +185,7 @@ export async function POST(request: NextRequest) {
         password_hash,
         first_name,
         last_name,
+        username,
         country_id,
         city_id,
         program_of_study,
@@ -166,6 +203,7 @@ export async function POST(request: NextRequest) {
         ${passwordHash},
         ${firstName.trim()},
         ${lastName.trim()},
+        ${finalUsername},
         ${countryId},
         ${cityId},
         ${program || null},
@@ -178,7 +216,7 @@ export async function POST(request: NextRequest) {
         CURRENT_TIMESTAMP,
         CURRENT_TIMESTAMP
       )
-      RETURNING id, email, first_name, last_name, email_verified, created_at
+      RETURNING id, email, first_name, last_name, username, email_verified, created_at
     `;
 
     if (newUser.length === 0) {

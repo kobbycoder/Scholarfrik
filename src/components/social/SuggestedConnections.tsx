@@ -11,6 +11,7 @@ interface SuggestedUser {
   id: string;
   first_name: string;
   last_name: string;
+  username?: string | null;
   profile_picture_url: string | null;
   email: string;
   program_name?: string;
@@ -145,8 +146,11 @@ export default function SuggestedConnections() {
                   <p className="font-semibold text-sm text-scholarfrik-primary group-hover:text-scholarfrik-accent transition-colors truncate">
                     {user.first_name} {user.last_name}
                   </p>
+                  <p className="text-xs text-gray-500 mt-0.5">
+                    {user.username || user.first_name + "Schola"}
+                  </p>
                   {user.program_name && (
-                    <p className="text-xs text-gray-600 truncate">
+                    <p className="text-xs text-gray-600 truncate mt-1">
                       {user.program_name}
                     </p>
                   )}

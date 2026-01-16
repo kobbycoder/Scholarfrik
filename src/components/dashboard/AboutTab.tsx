@@ -1,7 +1,5 @@
 "use client";
 
-
-
 interface AboutTabProps {
   readonly user: {
     program?: string;
@@ -29,7 +27,8 @@ export default function AboutTab({ user }: AboutTabProps) {
                 <span className="font-medium">{user.program}</span>
                 {user.year && (
                   <>
-                    {" "}| <span className="text-gray-600">Year {user.year}</span>
+                    {" "}
+                    | <span className="text-gray-600">{user.year}</span>
                   </>
                 )}
               </p>
@@ -64,7 +63,6 @@ export default function AboutTab({ user }: AboutTabProps) {
           )}
         </div>
       </div>
-
     </div>
   );
 }

@@ -16,6 +16,7 @@ export async function GET() {
         u.email,
         u.first_name,
         u.last_name,
+        u.username,
         u.profile_picture_url,
         u.cover_picture_url,
         u.bio,
@@ -57,6 +58,7 @@ export async function GET() {
         coverPicture: user.cover_picture_url,
         bio: user.bio,
         websiteUrl: user.website_url,
+        username: user.username,
         program: user.program_of_study,
         university: user.university,
         location: user.location,
@@ -120,13 +122,55 @@ export async function PATCH(request: Request) {
     try {
       // Get current values first
       const current = await sql`
-        SELECT bio, website_url, profile_picture_url, cover_picture_url
+        SELECT bio, website_url, profile_picture_url, cover_picture_url, username
         FROM users
         WHERE id = ${session.user.id}
       `;
 
       if (current.length === 0) {
         return NextResponse.json({ error: "User not found" }, { status: 404 });
+      }
+
+      // Validate username if provided
+      const usernameFromBody = body.username;
+      if (usernameFromBody !== undefined) {
+        const trimmed = usernameFromBody?.trim() || null;
+
+        if (trimmed) {
+          // Validate format
+          if (trimmed.length < 3 || trimmed.length > 30) {
+            return NextResponse.json(
+              { error: "Username must be between 3 and 30 characters" },
+              { status: 400 }
+            );
+          }
+          if (!/^[a-zA-Z][a-zA-Z0-9_]*$/.test(trimmed)) {
+            return NextResponse.json(
+              {
+                error:
+                  "Username must start with a letter and contain only letters, numbers, and underscores",
+              },
+              { status: 400 }
+            );
+          }
+
+          // Check if username is already taken (if changed)
+          const currentUsername = current[0].username;
+          if (trimmed.toLowerCase() !== currentUsername?.toLowerCase()) {
+            const existing = await sql`
+              SELECT id FROM users 
+              WHERE LOWER(username) = LOWER(${trimmed}) 
+              AND id != ${session.user.id}
+              LIMIT 1
+            `;
+            if (existing.length > 0) {
+              return NextResponse.json(
+                { error: "Username is already taken" },
+                { status: 400 }
+              );
+            }
+          }
+        }
       }
 
       // Update with provided values, keeping existing ones for undefined fields
@@ -137,6 +181,7 @@ export async function PATCH(request: Request) {
           website_url = ${websiteUrl !== undefined ? websiteUrl?.trim() || null : current[0].website_url},
           profile_picture_url = ${profilePicture !== undefined ? profilePicture?.trim() || null : current[0].profile_picture_url},
           cover_picture_url = ${coverPicture !== undefined ? coverPicture?.trim() || null : current[0].cover_picture_url},
+          username = ${usernameFromBody !== undefined ? usernameFromBody?.trim() || null : current[0].username},
           updated_at = CURRENT_TIMESTAMP
         WHERE id = ${session.user.id}
       `;

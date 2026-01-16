@@ -8,7 +8,6 @@ export default auth((req) => {
 
   // Define protected routes
   const protectedRoutes = [
-    "/dashboard",
     "/discover",
     "/profile",
     "/search",
@@ -35,7 +34,7 @@ export default auth((req) => {
     return NextResponse.redirect(loginUrl);
   }
 
-  // Redirect to dashboard if accessing auth routes while authenticated
+  // Redirect to discover if accessing auth routes while authenticated
   if (isAuthRoute && isAuthenticated) {
     // Check if profile is completed
     if (!user?.profileCompleted && !isProfileCompletionRoute) {
@@ -60,7 +59,7 @@ export default auth((req) => {
       return NextResponse.redirect(new URL("/login", req.url));
     }
     if (user?.profileCompleted) {
-      return NextResponse.redirect(new URL("/dashboard", req.url));
+      return NextResponse.redirect(new URL("/discover", req.url));
     }
   }
 

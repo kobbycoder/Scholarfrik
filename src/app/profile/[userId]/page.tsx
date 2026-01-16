@@ -59,6 +59,7 @@ export default async function ProfilePage({
         u.first_name,
         u.last_name,
         u.email,
+        u.username,
         u.profile_picture_url,
         u.cover_picture_url,
         u.bio,
@@ -133,6 +134,7 @@ export default async function ProfilePage({
           'id', u.id,
           'first_name', u.first_name,
           'last_name', u.last_name,
+          'username', u.username,
           'profile_picture_url', u.profile_picture_url,
           'email', u.email
         ) as author,

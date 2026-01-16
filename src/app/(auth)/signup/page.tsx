@@ -16,6 +16,11 @@ import {
   User,
   GraduationCap,
   MapPin,
+  CheckCircle2,
+  XCircle,
+  Loader2,
+  Check,
+  X,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
@@ -23,11 +28,13 @@ import { getAllLookupData } from "@/actions/lookup";
 import type { Program, AcademicYear, University, City } from "@/types";
 import Image from "next/image";
 import { useModal } from "@/hooks/useModal";
+import { generateUsername } from "@/lib/username-utils";
 
 export default function SignupPage() {
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
+    username: "",
     email: "",
     password: "",
     confirmPassword: "",
@@ -38,8 +45,30 @@ export default function SignupPage() {
   });
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+  // Password validation requirements
+  const passwordRequirements = {
+    minLength: formData.password.length >= 8,
+    hasUppercase: /[A-Z]/.test(formData.password),
+    hasLowercase: /[a-z]/.test(formData.password),
+    hasNumber: /\d/.test(formData.password),
+    hasSpecialChar: /[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/.test(
+      formData.password
+    ),
+  };
+
+  const passwordsMatch =
+    formData.password &&
+    formData.confirmPassword &&
+    formData.password === formData.confirmPassword;
+  const allRequirementsMet = Object.values(passwordRequirements).every(Boolean);
   const [isLoading, setIsLoading] = useState(false);
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+  const [usernameStatus, setUsernameStatus] = useState<{
+    checking: boolean;
+    available?: boolean;
+    error?: string;
+  }>({ checking: false });
   const [programs, setPrograms] = useState<Program[]>([]);
   const [academicYears, setAcademicYears] = useState<AcademicYear[]>([]);
   const [universities, setUniversities] = useState<University[]>([]);
@@ -115,6 +144,53 @@ export default function SignupPage() {
       ...prev,
       [name]: value,
     }));
+
+    // Check username availability when typing
+    if (name === "username") {
+      checkUsernameAvailability(value);
+    }
+
+    // Auto-generate username from first name if username is empty
+    if (name === "firstName" && !formData.username) {
+      const generated = generateUsername(value);
+      setFormData((prev) => ({
+        ...prev,
+        username: generated,
+      }));
+      if (value.trim()) {
+        checkUsernameAvailability(generated);
+      }
+    }
+  };
+
+  const checkUsernameAvailability = async (username: string) => {
+    const trimmed = username.trim();
+    if (!trimmed || trimmed.length < 3) {
+      setUsernameStatus({ checking: false });
+      return;
+    }
+
+    setUsernameStatus({ checking: true });
+
+    try {
+      const response = await fetch(
+        `/api/user/check-username?username=${encodeURIComponent(trimmed)}`
+      );
+      const data = await response.json();
+
+      setUsernameStatus({
+        checking: false,
+        available: data.available,
+        error: data.error,
+      });
+    } catch (err) {
+      setUsernameStatus({
+        checking: false,
+        available: false,
+        error: "Failed to check username",
+      });
+      console.error("Error checking username:", err);
+    }
   };
 
   const handleSelectChange = (name: string, value: string) => {
@@ -153,6 +229,8 @@ export default function SignupPage() {
         body: JSON.stringify({
           firstName: formData.firstName,
           lastName: formData.lastName,
+          username:
+            formData.username.trim() || generateUsername(formData.firstName),
           email: formData.email,
           password: formData.password,
           program: formData.program,
@@ -228,7 +306,7 @@ export default function SignupPage() {
       setTimeout(() => {
         router.push(
           `/verify-email/pending?email=${encodeURIComponent(formData.email)}`
-        );  
+        );
       }, 1500);
     } catch (err: unknown) {
       console.error("Signup error:", err);
@@ -324,6 +402,71 @@ export default function SignupPage() {
 
           <div>
             <label
+              htmlFor="username"
+              className="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5 sm:mb-2"
+            >
+              Username *
+              <span className="text-xs text-gray-500 ml-1 font-normal">
+                (e.g., JohnSchola)
+              </span>
+            </label>
+            <div className="relative">
+              <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm">
+                @
+              </span>
+              <input
+                type="text"
+                id="username"
+                name="username"
+                required
+                value={formData.username}
+                onChange={handleInputChange}
+                className={`w-full pl-8 pr-10 py-2.5 sm:py-3 text-sm sm:text-base border rounded-lg focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent bg-white text-gray-900 ${
+                  usernameStatus.checking
+                    ? "border-gray-300"
+                    : usernameStatus.available === true
+                      ? "border-green-500"
+                      : usernameStatus.available === false
+                        ? "border-red-500"
+                        : "border-gray-300"
+                }`}
+                placeholder="JohnSchola"
+                pattern="[a-zA-Z][a-zA-Z0-9_]{2,29}"
+                title="3-30 characters, must start with a letter, only letters, numbers, and underscores"
+              />
+              <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                {usernameStatus.checking && (
+                  <Loader2 className="h-4 w-4 text-gray-400 animate-spin" />
+                )}
+                {!usernameStatus.checking &&
+                  usernameStatus.available === true && (
+                    <CheckCircle2 className="h-4 w-4 text-green-500" />
+                  )}
+                {!usernameStatus.checking &&
+                  usernameStatus.available === false && (
+                    <XCircle className="h-4 w-4 text-red-500" />
+                  )}
+              </div>
+            </div>
+            {usernameStatus.error && (
+              <p className="mt-1 text-xs text-red-600">
+                {usernameStatus.error}
+              </p>
+            )}
+            {usernameStatus.available === false && !usernameStatus.error && (
+              <p className="mt-1 text-xs text-red-600">
+                Username is already taken
+              </p>
+            )}
+            {usernameStatus.available === true && (
+              <p className="mt-1 text-xs text-green-600">
+                Username is available
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label
               htmlFor="email"
               className="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5 sm:mb-2"
             >
@@ -378,14 +521,16 @@ export default function SignupPage() {
                 htmlFor="year"
                 className="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5 sm:mb-2"
               >
-                Academic Year *
+                Academic Level *
               </label>
               <SearchableSelect
                 options={yearOptions}
                 value={formData.year}
                 onChange={(value) => handleSelectChange("year", value)}
                 placeholder={
-                  loadingData ? "Loading academic years..." : "Select your year"
+                  loadingData
+                    ? "Loading academic levels..."
+                    : "Select your academic level"
                 }
                 disabled={loadingData}
                 name="year"
@@ -463,13 +608,19 @@ export default function SignupPage() {
                 required
                 value={formData.password}
                 onChange={handleInputChange}
-                className="w-full pl-10 pr-12 py-2.5 sm:py-3 text-sm sm:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent bg-white text-gray-900"
+                className={`w-full pl-10 pr-12 py-2.5 sm:py-3 text-sm sm:text-base border rounded-lg focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent bg-white text-gray-900 ${
+                  formData.password
+                    ? allRequirementsMet
+                      ? "border-green-500"
+                      : "border-gray-300"
+                    : "border-gray-300"
+                }`}
                 placeholder="Create a strong password"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 cursor-pointer"
               >
                 {showPassword ? (
                   <EyeOff className="h-4 w-4" />
@@ -478,6 +629,86 @@ export default function SignupPage() {
                 )}
               </button>
             </div>
+            {/* Password Strength Guide */}
+            {formData.password && (
+              <div className="mt-2 p-3 bg-gray-50 rounded-lg border border-gray-200">
+                <p className="text-xs font-medium text-gray-700 mb-2">
+                  Password Requirements:
+                </p>
+                <ul className="space-y-1.5">
+                  <li
+                    className={`flex items-center space-x-2 text-xs ${
+                      passwordRequirements.minLength
+                        ? "text-green-600"
+                        : "text-gray-500"
+                    }`}
+                  >
+                    {passwordRequirements.minLength ? (
+                      <Check className="h-3 w-3" />
+                    ) : (
+                      <X className="h-3 w-3" />
+                    )}
+                    <span>At least 8 characters</span>
+                  </li>
+                  <li
+                    className={`flex items-center space-x-2 text-xs ${
+                      passwordRequirements.hasUppercase
+                        ? "text-green-600"
+                        : "text-gray-500"
+                    }`}
+                  >
+                    {passwordRequirements.hasUppercase ? (
+                      <Check className="h-3 w-3" />
+                    ) : (
+                      <X className="h-3 w-3" />
+                    )}
+                    <span>At least one uppercase letter (A-Z)</span>
+                  </li>
+                  <li
+                    className={`flex items-center space-x-2 text-xs ${
+                      passwordRequirements.hasLowercase
+                        ? "text-green-600"
+                        : "text-gray-500"
+                    }`}
+                  >
+                    {passwordRequirements.hasLowercase ? (
+                      <Check className="h-3 w-3" />
+                    ) : (
+                      <X className="h-3 w-3" />
+                    )}
+                    <span>At least one lowercase letter (a-z)</span>
+                  </li>
+                  <li
+                    className={`flex items-center space-x-2 text-xs ${
+                      passwordRequirements.hasNumber
+                        ? "text-green-600"
+                        : "text-gray-500"
+                    }`}
+                  >
+                    {passwordRequirements.hasNumber ? (
+                      <Check className="h-3 w-3" />
+                    ) : (
+                      <X className="h-3 w-3" />
+                    )}
+                    <span>At least one number (0-9)</span>
+                  </li>
+                  <li
+                    className={`flex items-center space-x-2 text-xs ${
+                      passwordRequirements.hasSpecialChar
+                        ? "text-green-600"
+                        : "text-gray-500"
+                    }`}
+                  >
+                    {passwordRequirements.hasSpecialChar ? (
+                      <Check className="h-3 w-3" />
+                    ) : (
+                      <X className="h-3 w-3" />
+                    )}
+                    <span>At least one special character (!@#$%^&*...)</span>
+                  </li>
+                </ul>
+              </div>
+            )}
           </div>
 
           <div>
@@ -502,7 +733,7 @@ export default function SignupPage() {
               <button
                 type="button"
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 cursor-pointer"
               >
                 {showConfirmPassword ? (
                   <EyeOff className="h-4 w-4" />
@@ -510,7 +741,25 @@ export default function SignupPage() {
                   <Eye className="h-4 w-4" />
                 )}
               </button>
+              {formData.confirmPassword && (
+                <div className="absolute right-10 top-1/2 transform -translate-y-1/2">
+                  {passwordsMatch ? (
+                    <CheckCircle2 className="h-4 w-4 text-green-500" />
+                  ) : (
+                    <XCircle className="h-4 w-4 text-red-500" />
+                  )}
+                </div>
+              )}
             </div>
+            {formData.confirmPassword && (
+              <p
+                className={`mt-1 text-xs ${
+                  passwordsMatch ? "text-green-600" : "text-red-600"
+                }`}
+              >
+                {passwordsMatch ? "Passwords match" : "Passwords do not match"}
+              </p>
+            )}
           </div>
         </div>
 
@@ -554,9 +803,7 @@ export default function SignupPage() {
             <div className="w-full border-t border-gray-300" />
           </div>
           <div className="relative flex justify-center text-xs sm:text-sm">
-            <span className="px-2 bg-white text-gray-500">
-              Or sign up with
-            </span>
+            <span className="px-2 bg-white text-gray-500">Or sign up with</span>
           </div>
         </div>
 

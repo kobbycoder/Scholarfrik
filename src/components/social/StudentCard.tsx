@@ -17,6 +17,7 @@ interface StudentCardProps {
     id: string;
     first_name: string;
     last_name: string;
+    username?: string | null;
     profile_picture_url: string | null;
     email: string;
     program_name?: string;
@@ -127,6 +128,9 @@ export default function StudentCard({
                 <h3 className="text-lg font-bold text-scholarfrik-primary truncate">
                   {student.first_name} {student.last_name}
                 </h3>
+                <p className="text-xs text-gray-500 mt-0.5">
+                  {student.username || student.first_name + "Schola"}
+                </p>
               </div>
 
               {/* Follow Button - Don't show for own profile */}

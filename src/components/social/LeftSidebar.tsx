@@ -1,28 +1,60 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { useSession, signOut } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Home, Sparkles, Users, MessageCircle, LogOut } from "lucide-react";
 import { PageWithFollowedAt } from "@/types/social";
+import { generateUsername } from "@/lib/username-utils";
 
 interface LeftSidebarProps {
-  communities?: PageWithFollowedAt[];
+  readonly communities?: PageWithFollowedAt[];
 }
 
 export default function LeftSidebar({ communities = [] }: LeftSidebarProps) {
   const { data: session } = useSession();
   const searchParams = useSearchParams();
   const user = session?.user;
+  const [username, setUsername] = useState<string | null>(null);
 
   // Get current tab from URL
   const currentTab = searchParams.get("tab") || "feed";
 
-  // Generate username from name
-  const getUsername = (name: string | null | undefined) => {
-    if (!name) return "@user";
-    return `@${name.toLowerCase().replace(/\s+/g, "")}`;
+  // Fetch username from database
+  useEffect(() => {
+    const fetchUsername = async () => {
+      if (!session?.user?.id) return;
+
+      try {
+        const response = await fetch("/api/user/profile");
+        if (response.ok) {
+          const data = await response.json();
+          setUsername(data.user?.username || null);
+        }
+      } catch (error) {
+        console.error("Error fetching username:", error);
+      }
+    };
+
+    fetchUsername();
+  }, [session?.user?.id]);
+
+  // Get display username with fallback
+  const getDisplayUsername = () => {
+    // Use database username if available
+    if (username) return `@${username}`;
+
+    // Fallback to generated username from name
+    if (!user?.name) return "@Schola";
+
+    // Extract first name from full name
+    const firstName = user.name.trim().split(/\s+/)[0];
+    if (!firstName) return "@Schola";
+
+    // Use generateUsername utility
+    return `@${generateUsername(firstName)}`;
   };
 
   const navItems = [
@@ -91,7 +123,7 @@ export default function LeftSidebar({ communities = [] }: LeftSidebarProps) {
                 {user?.name || "User"}
               </p>
               <p className="text-sm text-gray-500 truncate">
-                {getUsername(user?.name)}
+                {getDisplayUsername()}
               </p>
             </div>
           </Link>
@@ -126,7 +158,7 @@ export default function LeftSidebar({ communities = [] }: LeftSidebarProps) {
         <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
           <button
             onClick={handleLogout}
-            className="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-red-50 hover:text-red-600 transition-all duration-200"
+            className="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-red-50 hover:text-red-600 transition-all duration-200 cursor-pointer"
           >
             <LogOut className="h-5 w-5" />
             <span>Logout</span>

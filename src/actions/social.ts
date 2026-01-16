@@ -64,7 +64,7 @@ export async function createPost(data: {
 
     // Revalidate relevant paths
     revalidatePath("/discover");
-    revalidatePath("/dashboard");
+    revalidatePath("/discover");
 
     return {
       success: true,
@@ -242,7 +242,7 @@ export async function deletePost(postId: string) {
     // Revalidate relevant paths
     revalidatePath("/discover");
     revalidatePath("/profile");
-    revalidatePath("/dashboard");
+    revalidatePath("/discover");
 
     return {
       success: true,
@@ -509,6 +509,83 @@ export async function unsavePost(postId: string) {
     return {
       success: false,
       error: "Failed to unsave post. Please try again.",
+    };
+  }
+}
+
+/**
+ * Share a post (repost or quote)
+ */
+export async function sharePost(postId: string, shareComment?: string) {
+  try {
+    const headers = await getAuthHeaders();
+    const response = await fetch(`${BASE_URL}/api/posts/${postId}/share`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ share_comment: shareComment || null }),
+      cache: "no-store",
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      return {
+        success: false,
+        error: result.error?.message || "Failed to share post",
+      };
+    }
+
+    // Revalidate to update share count
+    revalidatePath("/discover");
+    revalidatePath("/discover");
+
+    return {
+      success: true,
+      message: result.message,
+    };
+  } catch (error) {
+    console.error("Error sharing post:", error);
+    return {
+      success: false,
+      error: "Failed to share post. Please try again.",
+    };
+  }
+}
+
+/**
+ * Unshare a post
+ */
+export async function unsharePost(postId: string) {
+  try {
+    const headers = await getAuthHeaders();
+    const response = await fetch(`${BASE_URL}/api/posts/${postId}/share`, {
+      method: "DELETE",
+      headers,
+      cache: "no-store",
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      return {
+        success: false,
+        error: result.error?.message || "Failed to unshare post",
+      };
+    }
+
+    // Revalidate to update share count
+    revalidatePath("/discover");
+    revalidatePath("/discover");
+
+    return {
+      success: true,
+      message: result.message,
+    };
+  } catch (error) {
+    console.error("Error unsharing post:", error);
+    return {
+      success: false,
+      error: "Failed to unshare post. Please try again.",
     };
   }
 }
@@ -796,7 +873,7 @@ export async function markAllNotificationsRead() {
     }
 
     // Revalidate notifications
-    revalidatePath("/dashboard");
+    revalidatePath("/discover");
 
     return {
       success: true,

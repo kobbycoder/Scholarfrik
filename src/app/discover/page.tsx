@@ -35,6 +35,7 @@ export default async function DiscoverPage() {
           'id', u.id,
           'first_name', u.first_name,
           'last_name', u.last_name,
+          'username', u.username,
           'profile_picture_url', u.profile_picture_url,
           'email', u.email
         ) as author,

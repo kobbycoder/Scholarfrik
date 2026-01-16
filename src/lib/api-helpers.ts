@@ -75,5 +75,12 @@ export function isValidPassword(password: string): {
     };
   }
 
+  if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)) {
+    return {
+      valid: false,
+      message: "Password must contain at least one special character",
+    };
+  }
+
   return { valid: true };
 }

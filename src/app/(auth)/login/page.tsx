@@ -56,8 +56,8 @@ export default function LoginPage() {
         setError("Invalid email or password. Please try again.");
         setIsLoading(false);
       } else if (result?.ok) {
-        // Login successful - redirect to dashboard
-        router.push("/dashboard");
+        // Login successful - redirect to discover
+        router.push("/discover");
         router.refresh();
       }
     } catch (err: unknown) {
@@ -74,7 +74,7 @@ export default function LoginPage() {
 
     try {
       await signIn("google", {
-        callbackUrl: "/dashboard",
+        callbackUrl: "/discover",
       });
     } catch (err: unknown) {
       console.error("Google sign-in error:", err);
@@ -97,16 +97,12 @@ export default function LoginPage() {
       <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
         {success && (
           <div className="bg-green-50 border border-green-200 rounded-lg p-3 sm:p-4">
-            <p className="text-xs sm:text-sm text-green-800">
-              {success}
-            </p>
+            <p className="text-xs sm:text-sm text-green-800">{success}</p>
           </div>
         )}
         {error && (
           <div className="bg-red-50 border border-red-200 rounded-lg p-3 sm:p-4">
-            <p className="text-xs sm:text-sm text-red-800">
-              {error}
-            </p>
+            <p className="text-xs sm:text-sm text-red-800">{error}</p>
           </div>
         )}
         <div>

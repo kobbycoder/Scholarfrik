@@ -7,6 +7,7 @@ import { PostWithAuthor } from "@/types/social";
 import { likePost, unlikePost, savePost, unsavePost } from "@/actions/social";
 import CommentSection from "./CommentSection";
 import ImageLightbox from "./ImageLightbox";
+import SharePostModal from "./SharePostModal";
 import {
   Heart,
   MessageCircle,
@@ -42,6 +43,7 @@ export default function PostCard({
   const [loading, setLoading] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
+  const [shareModalOpen, setShareModalOpen] = useState(false);
 
   const isOwnPost = currentUserId === post.user_id;
 
@@ -89,6 +91,11 @@ export default function PostCard({
     }
 
     setLoading(false);
+  };
+
+  // Handle share button click - opens share modal for external platforms
+  const handleShareClick = () => {
+    setShareModalOpen(true);
   };
 
   // Get post type styling
@@ -183,7 +190,7 @@ export default function PostCard({
             <div className="flex-1 min-w-0">
               <Link
                 href={`/profile/${post.user_id}`}
-                className="font-semibold text-scholarfrik-primary hover:text-scholarfrik-accent transition-colors"
+                className="font-semibold text-scholarfrik-primary hover:text-scholarfrik-accent transition-colors cursor-pointer"
               >
                 {post.author.first_name} {post.author.last_name}
               </Link>
@@ -210,7 +217,7 @@ export default function PostCard({
 
           {/* Post Menu */}
           <Menu as="div" className="relative">
-            <Menu.Button className="p-2 rounded-full hover:bg-gray-100 transition-colors">
+            <Menu.Button className="p-2 rounded-full hover:bg-gray-100 transition-colors cursor-pointer">
               <MoreVertical className="h-5 w-5 text-gray-600" />
             </Menu.Button>
 
@@ -231,7 +238,7 @@ export default function PostCard({
                         <button
                           className={`${
                             active ? "bg-gray-100" : ""
-                          } flex items-center w-full px-4 py-2 text-sm text-gray-700`}
+                          } flex items-center w-full px-4 py-2 text-sm text-gray-700 cursor-pointer`}
                         >
                           <Edit className="h-4 w-4 mr-3" />
                           Edit Post
@@ -243,7 +250,7 @@ export default function PostCard({
                         <button
                           className={`${
                             active ? "bg-gray-100" : ""
-                          } flex items-center w-full px-4 py-2 text-sm text-gray-700`}
+                          } flex items-center w-full px-4 py-2 text-sm text-gray-700 cursor-pointer`}
                         >
                           <Pin className="h-4 w-4 mr-3" />
                           {post.is_pinned
@@ -258,7 +265,7 @@ export default function PostCard({
                           onClick={onDelete}
                           className={`${
                             active ? "bg-red-50" : ""
-                          } flex items-center w-full px-4 py-2 text-sm text-red-600`}
+                          } flex items-center w-full px-4 py-2 text-sm text-red-600 cursor-pointer`}
                         >
                           <Trash2 className="h-4 w-4 mr-3" />
                           Delete Post
@@ -273,7 +280,7 @@ export default function PostCard({
                         <button
                           className={`${
                             active ? "bg-gray-100" : ""
-                          } flex items-center w-full px-4 py-2 text-sm text-gray-700`}
+                          } flex items-center w-full px-4 py-2 text-sm text-gray-700 cursor-pointer`}
                         >
                           Report Post
                         </button>
@@ -284,7 +291,7 @@ export default function PostCard({
                         <button
                           className={`${
                             active ? "bg-gray-100" : ""
-                          } flex items-center w-full px-4 py-2 text-sm text-gray-700`}
+                          } flex items-center w-full px-4 py-2 text-sm text-gray-700 cursor-pointer`}
                         >
                           Hide from Feed
                         </button>
@@ -430,7 +437,7 @@ export default function PostCard({
             href={post.link_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 block border border-gray-200 rounded-lg overflow-hidden hover:border-scholarfrik-accent transition-colors"
+            className="mt-4 block border border-gray-200 rounded-lg overflow-hidden hover:border-scholarfrik-accent transition-colors cursor-pointer"
           >
             {post.link_image && (
               <div className="relative h-48 bg-gray-100">
@@ -496,7 +503,7 @@ export default function PostCard({
               liked
                 ? "text-red-500 bg-red-50 hover:bg-red-100"
                 : "text-gray-600 hover:bg-gray-100"
-            } ${loading ? "opacity-50 cursor-not-allowed" : ""}`}
+            } ${loading ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
           >
             <Heart
               className={`h-4 w-4 sm:h-5 sm:w-5 ${liked ? "fill-current" : ""}`}
@@ -510,7 +517,7 @@ export default function PostCard({
           {/* Comment Button */}
           <button
             onClick={() => setShowComments(!showComments)}
-            className={`flex items-center space-x-1 sm:space-x-2 px-2 sm:px-4 py-2 rounded-lg transition-all duration-300 ${
+            className={`flex items-center space-x-1 sm:space-x-2 px-2 sm:px-4 py-2 rounded-lg transition-all duration-300 cursor-pointer ${
               showComments
                 ? "text-scholarfrik-accent bg-scholarfrik-accent/10"
                 : "text-gray-600 hover:bg-gray-100"
@@ -523,7 +530,11 @@ export default function PostCard({
           </button>
 
           {/* Share Button */}
-          <button className="flex items-center space-x-1 sm:space-x-2 px-2 sm:px-4 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition-all duration-300">
+          <button
+            onClick={handleShareClick}
+            disabled={loading}
+            className="flex items-center space-x-1 sm:space-x-2 px-2 sm:px-4 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition-all duration-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          >
             <Share2 className="h-4 w-4 sm:h-5 sm:w-5" />
             <span className="font-medium text-xs sm:text-sm hidden sm:inline">
               Share
@@ -538,7 +549,7 @@ export default function PostCard({
               saved
                 ? "text-scholarfrik-accent bg-scholarfrik-accent/10 hover:bg-scholarfrik-accent/20"
                 : "text-gray-600 hover:bg-gray-100"
-            } ${loading ? "opacity-50 cursor-not-allowed" : ""}`}
+            } ${loading ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
           >
             <Bookmark
               className={`h-4 w-4 sm:h-5 sm:w-5 ${saved ? "fill-current" : ""}`}
@@ -571,6 +582,13 @@ export default function PostCard({
           />
         </div>
       )}
+
+      {/* Share Post Modal */}
+      <SharePostModal
+        isOpen={shareModalOpen}
+        onClose={() => setShareModalOpen(false)}
+        post={post}
+      />
     </div>
   );
 }

@@ -121,8 +121,8 @@ export default function CompleteProfilePage() {
       // Small delay to ensure session is updated
       await new Promise((resolve) => setTimeout(resolve, 500));
 
-      // Redirect to dashboard
-      router.push("/dashboard");
+      // Redirect to discover
+      router.push("/discover");
       router.refresh();
     } catch (err: unknown) {
       console.error("Profile completion error:", err);
@@ -148,9 +148,7 @@ export default function CompleteProfilePage() {
           <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
             {error && (
               <div className="bg-red-50 border border-red-200 rounded-lg p-3 sm:p-4">
-                <p className="text-xs sm:text-sm text-red-800">
-                  {error}
-                </p>
+                <p className="text-xs sm:text-sm text-red-800">{error}</p>
               </div>
             )}
 
@@ -189,7 +187,7 @@ export default function CompleteProfilePage() {
                     htmlFor="year"
                     className="block text-xs sm:text-sm font-medium text-gray-700 mb-1.5 sm:mb-2"
                   >
-                    Academic Year *
+                    Academic Level *
                   </label>
                   <SearchableSelect
                     options={yearOptions}
@@ -197,8 +195,8 @@ export default function CompleteProfilePage() {
                     onChange={(value) => handleSelectChange("year", value)}
                     placeholder={
                       loadingData
-                        ? "Loading academic years..."
-                        : "Select your year"
+                        ? "Loading academic levels..."
+                        : "Select your academic level"
                     }
                     disabled={loadingData}
                     name="year"
