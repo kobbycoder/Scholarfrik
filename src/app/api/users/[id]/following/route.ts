@@ -29,6 +29,7 @@ export async function GET(
         u.id,
         u.first_name,
         u.last_name,
+        u.username,
         u.email,
         u.profile_picture_url,
         p.name as program_name,

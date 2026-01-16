@@ -5,11 +5,10 @@ import { useParams } from "next/navigation";
 import { useSession } from "next-auth/react";
 import Image from "next/image";
 import Container from "@/components/shared/Container";
-import Breadcrumbs from "@/components/shared/Breadcrumbs";
 import ConversationList from "@/components/messages/ConversationList";
 import MessageBubble from "@/components/messages/MessageBubble";
 import MessageInput from "@/components/messages/MessageInput";
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { ArrowLeft, Loader2, Video, Phone, MoreVertical } from "lucide-react";
 import Link from "next/link";
 
 interface Message {
@@ -212,134 +211,122 @@ export default function ConversationPage() {
   const otherUser = conversation?.other_user;
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <Container>
-        <div className="max-w-7xl mx-auto py-6">
-          {/* Breadcrumbs */}
-          <div className="mb-4">
-            <Breadcrumbs
-              items={[
-                { label: "Messages", href: "/messages" },
-                {
-                  label: otherUser
-                    ? `${otherUser.first_name} ${otherUser.last_name}`
-                    : "Conversation",
-                  href: `/messages/${conversationId}`,
-                },
-              ]}
-            />
-          </div>
+    <div className="min-h-screen bg-white flex">
+      {/* Conversation List - Hidden on mobile when viewing conversation */}
+      <div className="hidden md:flex md:w-[400px] border-r border-gray-200 flex-col bg-white h-screen">
+        <div className="p-4 border-b border-gray-200 bg-white">
+          <h2 className="font-semibold text-gray-900">Conversations</h2>
+        </div>
+        <div className="flex-1 overflow-hidden">
+          <ConversationList
+            currentUserId={session.user.id}
+            selectedConversationId={conversationId}
+          />
+        </div>
+      </div>
 
-          {/* Messages Layout */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-            <div className="flex h-[calc(100vh-300px)] min-h-[600px]">
-              {/* Conversation List - Hidden on mobile when viewing conversation */}
-              <div className="hidden md:block w-1/3 border-r border-gray-200 flex flex-col">
-                <div className="p-4 border-b border-gray-200">
-                  <h2 className="font-semibold text-gray-900">Conversations</h2>
-                </div>
-                <div className="flex-1 overflow-hidden">
-                  <ConversationList
-                    currentUserId={session.user.id}
-                    selectedConversationId={conversationId}
-                  />
-                </div>
-              </div>
-
-              {/* Chat View */}
-              <div className="flex-1 flex flex-col">
-                {/* Chat Header */}
-                <div className="p-4 border-b border-gray-200 flex items-center justify-between">
-                  <div className="flex items-center space-x-3">
-                    <Link
-                      href="/messages"
-                      className="md:hidden p-2 hover:bg-gray-100 rounded-full transition-colors"
-                    >
-                      <ArrowLeft className="h-5 w-5" />
-                    </Link>
-                    {otherUser && (
-                      <>
-                        <div className="h-10 w-10 rounded-full bg-scholarfrik-accent flex items-center justify-center text-white font-semibold overflow-hidden">
-                          {otherUser.profile_picture_url ? (
-                            <Image
-                              src={otherUser.profile_picture_url}
-                              alt={`${otherUser.first_name} ${otherUser.last_name}`}
-                              width={40}
-                              height={40}
-                              className="rounded-full object-cover"
-                            />
-                          ) : (
-                            <span>
-                              {otherUser.first_name[0]}
-                              {otherUser.last_name[0]}
-                            </span>
-                          )}
-                        </div>
-                        <div>
-                          <Link
-                            href={`/profile/${otherUser.id}`}
-                            className="font-semibold text-gray-900 hover:text-scholarfrik-accent transition-colors"
-                          >
-                            {otherUser.first_name} {otherUser.last_name}
-                          </Link>
-                          <p className="text-xs text-gray-500">
-                            @
-                            {otherUser.username ||
-                              otherUser.first_name + "Schola" ||
-                              otherUser.email.split("@")[0]}
-                          </p>
-                        </div>
-                      </>
+      {/* Chat View */}
+      <div className="flex-1 flex flex-col h-screen bg-white">
+        {/* Chat Header */}
+        <div className="px-3 sm:px-4 py-2 sm:py-3 border-b border-gray-200 bg-white flex items-center justify-between sticky top-0 z-10">
+          <div className="flex items-center space-x-2 sm:space-x-3 flex-1 min-w-0">
+            <Link
+              href="/messages"
+              className="md:hidden p-1.5 hover:bg-gray-100 rounded-full transition-colors cursor-pointer flex-shrink-0"
+            >
+              <ArrowLeft className="h-4 w-4 sm:h-5 sm:w-5 text-gray-700" />
+            </Link>
+            {otherUser && (
+              <>
+                <div className="relative flex-shrink-0">
+                  <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-full bg-scholarfrik-accent flex items-center justify-center text-white font-semibold overflow-hidden">
+                    {otherUser.profile_picture_url ? (
+                      <Image
+                        src={otherUser.profile_picture_url}
+                        alt={`${otherUser.first_name} ${otherUser.last_name}`}
+                        width={32}
+                        height={32}
+                        className="rounded-full object-cover sm:w-10 sm:h-10"
+                      />
+                    ) : (
+                      <span className="text-xs sm:text-sm">
+                        {otherUser.first_name[0]}
+                        {otherUser.last_name[0]}
+                      </span>
                     )}
                   </div>
+                  {/* Online status indicator - green dot */}
+                  <div className="absolute bottom-0 right-0 h-2 w-2 sm:h-3 sm:w-3 bg-green-500 border border-white sm:border-2 border-white rounded-full"></div>
                 </div>
-
-                {/* Messages Container */}
-                <div
-                  ref={messagesContainerRef}
-                  className="flex-1 overflow-y-auto p-4 bg-gray-50"
-                >
-                  {loading ? (
-                    <div className="flex items-center justify-center h-full">
-                      <Loader2 className="h-6 w-6 animate-spin text-scholarfrik-accent" />
-                    </div>
-                  ) : messages.length === 0 ? (
-                    <div className="flex items-center justify-center h-full text-gray-500">
-                      <div className="text-center">
-                        <p>No messages yet</p>
-                        <p className="text-sm mt-2">Start the conversation!</p>
-                      </div>
-                    </div>
-                  ) : (
-                    <>
-                      {messages.map((message) => (
-                        <MessageBubble
-                          key={message.id}
-                          id={message.id}
-                          content={message.content}
-                          sender={message.sender}
-                          senderId={message.sender_id}
-                          currentUserId={session.user.id}
-                          createdAt={message.created_at}
-                          readAt={message.read_at}
-                          editedAt={message.edited_at}
-                        />
-                      ))}
-                      <div ref={messagesEndRef} />
-                    </>
-                  )}
+                <div className="flex-1 min-w-0">
+                  <Link
+                    href={`/profile/${otherUser.id}`}
+                    className="text-sm sm:text-base font-semibold text-gray-900 hover:text-scholarfrik-accent transition-colors block truncate"
+                  >
+                    {otherUser.first_name} {otherUser.last_name}
+                  </Link>
+                  <p className="text-[10px] sm:text-xs text-green-600 font-medium">
+                    Online
+                  </p>
                 </div>
-
-                {/* Message Input */}
-                <MessageInput
-                  onSend={handleSendMessage}
-                  disabled={sending || !conversation}
-                />
-              </div>
-            </div>
+              </>
+            )}
+          </div>
+          <div className="flex items-center space-x-1 sm:space-x-2 flex-shrink-0">
+            <button className="p-1.5 sm:p-2 hover:bg-gray-100 rounded-full transition-colors cursor-pointer">
+              <Video className="h-4 w-4 sm:h-5 sm:w-5 text-gray-600" />
+            </button>
+            <button className="p-1.5 sm:p-2 hover:bg-gray-100 rounded-full transition-colors cursor-pointer">
+              <Phone className="h-4 w-4 sm:h-5 sm:w-5 text-gray-600" />
+            </button>
+            <button className="p-1.5 sm:p-2 hover:bg-gray-100 rounded-full transition-colors cursor-pointer">
+              <MoreVertical className="h-4 w-4 sm:h-5 sm:w-5 text-gray-600" />
+            </button>
           </div>
         </div>
-      </Container>
+
+        {/* Messages Container */}
+        <div
+          ref={messagesContainerRef}
+          className="flex-1 overflow-y-auto p-3 sm:p-4 bg-white"
+        >
+          {loading ? (
+            <div className="flex items-center justify-center h-full">
+              <Loader2 className="h-6 w-6 animate-spin text-scholarfrik-accent" />
+            </div>
+          ) : messages.length === 0 ? (
+            <div className="flex items-center justify-center h-full text-gray-500">
+              <div className="text-center">
+                <p>No messages yet</p>
+                <p className="text-sm mt-2">Start the conversation!</p>
+              </div>
+            </div>
+          ) : (
+            <>
+              {messages.map((message) => (
+                <MessageBubble
+                  key={message.id}
+                  id={message.id}
+                  content={message.content}
+                  sender={message.sender}
+                  senderId={message.sender_id}
+                  currentUserId={session.user.id}
+                  createdAt={message.created_at}
+                  readAt={message.read_at}
+                  editedAt={message.edited_at}
+                />
+              ))}
+              <div ref={messagesEndRef} />
+            </>
+          )}
+        </div>
+
+        {/* Message Input */}
+        <MessageInput
+          onSend={handleSendMessage}
+          disabled={sending || !conversation}
+        />
+      </div>
     </div>
   );
 }

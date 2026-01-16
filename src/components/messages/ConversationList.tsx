@@ -3,8 +3,8 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { formatDistanceToNow } from "date-fns";
-import { MessageCircle } from "lucide-react";
+import { format } from "date-fns";
+import { MessageCircle, Mic } from "lucide-react";
 import { ConversationListSkeleton } from "@/components/ui/skeleton";
 
 interface Conversation {
@@ -18,6 +18,7 @@ interface Conversation {
     last_name: string;
     profile_picture_url?: string | null;
     email: string;
+    username?: string | null;
   };
   last_message?: {
     id: string;
@@ -25,6 +26,7 @@ interface Conversation {
     sender_id: string;
     created_at: string;
     read_at?: string | null;
+    message_type?: string;
   } | null;
   unread_count: number;
 }
@@ -32,10 +34,12 @@ interface Conversation {
 interface ConversationListProps {
   currentUserId: string;
   selectedConversationId?: string;
+  searchQuery?: string;
 }
 
 export default function ConversationList({
   selectedConversationId,
+  searchQuery = "",
 }: ConversationListProps) {
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [loading, setLoading] = useState(true);
@@ -46,7 +50,7 @@ export default function ConversationList({
     // Poll for new conversations every 30 seconds
     const interval = setInterval(fetchConversations, 30000);
     return () => clearInterval(interval);
-  }, []);
+  }, [searchQuery]);
 
   const fetchConversations = async () => {
     try {
@@ -94,85 +98,154 @@ export default function ConversationList({
     );
   }
 
+  // Format timestamp helper
+  const formatTimestamp = (dateString: string) => {
+    const date = new Date(dateString);
+    const now = new Date();
+    const diffInHours = (now.getTime() - date.getTime()) / (1000 * 60 * 60);
+
+    if (diffInHours < 24) {
+      // Today - show time
+      return format(date, "h:mm a");
+    } else if (diffInHours < 48) {
+      // Yesterday
+      return "Yesterday";
+    } else if (diffInHours < 168) {
+      // This week - show day name
+      return format(date, "EEEE");
+    } else {
+      // Older - show date
+      return format(date, "d MMM");
+    }
+  };
+
+  // Filter conversations based on search query
+  const filteredConversations = conversations.filter((conv) => {
+    if (!searchQuery.trim()) return true;
+    const query = searchQuery.toLowerCase();
+    const fullName =
+      `${conv.other_user.first_name} ${conv.other_user.last_name}`.toLowerCase();
+    return fullName.includes(query);
+  });
+
   return (
     <div className="h-full overflow-y-auto">
-      {conversations.map((conversation) => {
-        const otherUser = conversation.other_user;
-        const isSelected = conversation.id === selectedConversationId;
-        const hasUnread = conversation.unread_count > 0;
-        const lastMessagePreview = conversation.last_message
-          ? conversation.last_message.content.length > 50
-            ? conversation.last_message.content.substring(0, 50) + "..."
-            : conversation.last_message.content
-          : "No messages yet";
+      {filteredConversations.length === 0 ? (
+        <div className="flex flex-col items-center justify-center h-full text-gray-500 p-8">
+          <MessageCircle className="h-12 w-12 mb-4 opacity-50" />
+          <p className="text-center">
+            {searchQuery ? "No conversations found" : "No conversations yet"}
+          </p>
+        </div>
+      ) : (
+        filteredConversations.map((conversation) => {
+          const otherUser = conversation.other_user;
+          const isSelected = conversation.id === selectedConversationId;
+          const hasUnread = conversation.unread_count > 0;
+          const lastMessage = conversation.last_message;
 
-        return (
-          <Link
-            key={conversation.id}
-            href={`/messages/${conversation.id}`}
-            className={`block p-4 border-b border-gray-200 hover:bg-gray-50 transition-colors ${
-              isSelected ? "bg-scholarfrik-accent/5" : ""
-            }`}
-          >
-            <div className="flex items-start space-x-3">
-              {/* Avatar */}
-              <div className="flex-shrink-0">
-                <div className="h-12 w-12 rounded-full bg-scholarfrik-accent flex items-center justify-center text-white font-semibold overflow-hidden">
-                  {otherUser.profile_picture_url ? (
-                    <Image
-                      src={otherUser.profile_picture_url}
-                      alt={`${otherUser.first_name} ${otherUser.last_name}`}
-                      width={48}
-                      height={48}
-                      className="rounded-full object-cover"
-                    />
-                  ) : (
-                    <span>
-                      {otherUser.first_name[0]}
-                      {otherUser.last_name[0]}
-                    </span>
-                  )}
+          let lastMessagePreview = "No messages yet";
+          let showMessageIcon = false;
+
+          if (lastMessage) {
+            if (
+              lastMessage.message_type === "voice" ||
+              lastMessage.content.includes("Voice message")
+            ) {
+              lastMessagePreview = "Voice message";
+              showMessageIcon = true;
+            } else if (
+              lastMessage.message_type === "sticker" ||
+              lastMessage.content.includes("Sticker")
+            ) {
+              lastMessagePreview = "Sticker";
+            } else {
+              lastMessagePreview =
+                lastMessage.content.length > 50
+                  ? lastMessage.content.substring(0, 50) + "..."
+                  : lastMessage.content;
+            }
+          }
+
+          return (
+            <Link
+              key={conversation.id}
+              href={`/messages/${conversation.id}`}
+              className={`block px-3 sm:px-4 py-2.5 sm:py-3 hover:bg-gray-50 transition-colors cursor-pointer border-b border-gray-100 ${
+                isSelected ? "bg-scholarfrik-accent/5" : ""
+              }`}
+            >
+              <div className="flex items-start space-x-2 sm:space-x-3">
+                {/* Avatar */}
+                <div className="flex-shrink-0 relative">
+                  <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-scholarfrik-accent flex items-center justify-center text-white font-semibold overflow-hidden">
+                    {otherUser.profile_picture_url ? (
+                      <Image
+                        src={otherUser.profile_picture_url}
+                        alt={`${otherUser.first_name} ${otherUser.last_name}`}
+                        width={48}
+                        height={48}
+                        className="rounded-full object-cover"
+                      />
+                    ) : (
+                      <span className="text-sm">
+                        {otherUser.first_name[0]}
+                        {otherUser.last_name[0]}
+                      </span>
+                    )}
+                  </div>
+                  {/* Online status indicator - could be added later */}
                 </div>
-              </div>
 
-              {/* Content */}
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center justify-between mb-1">
-                  <h3 className="font-semibold text-gray-900 truncate">
-                    {otherUser.first_name} {otherUser.last_name}
-                  </h3>
-                  {conversation.last_message && (
-                    <span className="text-xs text-gray-500 flex-shrink-0 ml-2">
-                      {formatDistanceToNow(
-                        new Date(conversation.last_message.created_at),
-                        { addSuffix: true }
+                {/* Content */}
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between mb-1">
+                    <div className="flex items-center space-x-2 flex-1 min-w-0">
+                      <h3
+                        className={`text-sm sm:text-base font-semibold truncate ${
+                          hasUnread ? "text-gray-900" : "text-gray-900"
+                        }`}
+                      >
+                        {otherUser.first_name} {otherUser.last_name}
+                      </h3>
+                      {/* Pin icon - could be added later for pinned chats */}
+                      {/* <Pin className="h-3 w-3 text-gray-400 flex-shrink-0" /> */}
+                    </div>
+                    {lastMessage && (
+                      <span className="text-[10px] sm:text-xs text-gray-500 flex-shrink-0 ml-1 sm:ml-2">
+                        {formatTimestamp(lastMessage.created_at)}
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-2 flex-1 min-w-0">
+                      {showMessageIcon && (
+                        <Mic className="h-3 w-3 text-gray-400 flex-shrink-0" />
                       )}
-                    </span>
-                  )}
-                </div>
-                <div className="flex items-center justify-between">
-                  <p
-                    className={`text-sm truncate ${
-                      hasUnread
-                        ? "font-medium text-gray-900"
-                        : "text-gray-600"
-                    }`}
-                  >
-                    {lastMessagePreview}
-                  </p>
-                  {hasUnread && (
-                    <span className="flex-shrink-0 ml-2 h-5 w-5 rounded-full bg-scholarfrik-accent text-white text-xs font-semibold flex items-center justify-center">
-                      {conversation.unread_count > 9
-                        ? "9+"
-                        : conversation.unread_count}
-                    </span>
-                  )}
+                      <p
+                        className={`text-xs sm:text-sm truncate ${
+                          hasUnread
+                            ? "font-medium text-gray-900"
+                            : "text-gray-500"
+                        }`}
+                      >
+                        {lastMessagePreview}
+                      </p>
+                    </div>
+                    {hasUnread && (
+                      <span className="flex-shrink-0 ml-1 sm:ml-2 h-4 w-4 sm:h-5 sm:w-5 rounded-full bg-scholarfrik-accent text-white text-[10px] sm:text-xs font-semibold flex items-center justify-center">
+                        {conversation.unread_count > 9
+                          ? "9+"
+                          : conversation.unread_count}
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
-          </Link>
-        );
-      })}
+            </Link>
+          );
+        })
+      )}
     </div>
   );
 }

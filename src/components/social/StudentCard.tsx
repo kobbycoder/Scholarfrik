@@ -147,7 +147,7 @@ export default function StudentCard({
                   {isFollowing ? (
                     <>
                       <UserCheck className="h-4 w-4" />
-                      <span>Following</span>
+                      <span>Unfollow</span>
                     </>
                   ) : (
                     <>

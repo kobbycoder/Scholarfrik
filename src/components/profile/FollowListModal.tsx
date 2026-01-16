@@ -16,6 +16,8 @@ interface User {
   university_name?: string;
   country_name?: string;
   city_name?: string;
+  is_following_by_current_user?: boolean;
+  username?: string | null;
 }
 
 interface FollowListModalProps {
@@ -143,6 +145,7 @@ export default function FollowListModal({
                 <StudentCard
                   student={user}
                   currentUserId={currentUserId}
+                  isFollowing={user.is_following_by_current_user || false}
                   onFollowChange={loadUsers}
                 />
               </button>
