@@ -1,6 +1,6 @@
 "use client";
-import { useState, Fragment } from "react";
-import { useRouter, usePathname } from "next/navigation";
+import { useState, Fragment, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { navigationLinks } from "@/constants";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,24 +10,35 @@ import NotificationDropdown from "../notifications/NotificationDropdown";
 import { useSession, signOut } from "next-auth/react";
 import { Dialog, Transition } from "@headlessui/react";
 import { Menu, X, Search, Home, UserPlus, Compass, LogOut } from "lucide-react";
+import SearchModal from "./SearchModal";
 
 const Navbar = () => {
-  const router = useRouter();
   const pathname = usePathname();
   const { status } = useSession();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [searchModalOpen, setSearchModalOpen] = useState(false);
 
   const isAuthenticated = status === "authenticated";
   const isLandingPage = pathname === "/";
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    if (searchQuery.trim()) {
-      // Navigate to search results or filter feed
-      router.push(`/discover?search=${encodeURIComponent(searchQuery.trim())}`);
-    }
+    setSearchModalOpen(true);
   };
+
+  // Keyboard shortcut for search (Cmd/Ctrl + K)
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+        e.preventDefault();
+        setSearchModalOpen(true);
+      }
+    };
+
+    globalThis.addEventListener("keydown", handleKeyDown);
+    return () => globalThis.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   const navigations = navigationLinks.map((link, index) => (
     <Link
@@ -47,8 +58,8 @@ const Navbar = () => {
     <div className="bg-scholarfrik-primary sticky top-0 z-50 shadow-lg">
       <Container>
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <div className="flex items-center space-x-3">
+          {/* Logo - Hidden on mobile */}
+          <div className="hidden md:flex items-center space-x-3">
             <Image
               src={"/images/logo-africa-left.png"}
               alt="logo"
@@ -57,6 +68,18 @@ const Navbar = () => {
               className="object-contain"
             />
           </div>
+
+          {/* Mobile Search Icon - Only show on mobile when authenticated */}
+          {!isLandingPage && isAuthenticated && (
+            <button
+              type="button"
+              onClick={() => setSearchModalOpen(true)}
+              className="md:hidden p-2 rounded-full hover:bg-scholarfrik-secondary/20 transition-colors text-scholarfrik-white hover:text-scholarfrik-accent"
+              aria-label="Open search"
+            >
+              <Search className="h-6 w-6" />
+            </button>
+          )}
 
           {/* Desktop Navigation Links or Search - Center */}
           {isLandingPage ? (
@@ -77,18 +100,25 @@ const Navbar = () => {
               </Link>
 
               {/* Search */}
-              <form onSubmit={handleSearch} className="flex-1">
-                <div className="relative">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+              <button
+                type="button"
+                onClick={() => setSearchModalOpen(true)}
+                className="flex-1 relative"
+                aria-label="Open search"
+              >
+                <div className="relative cursor-pointer">
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
                   <input
                     type="text"
                     placeholder="Search..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-9 pr-4 py-1.5 bg-white text-gray-900 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent text-sm"
+                    readOnly
+                    className="w-full pl-9 pr-16 py-1.5 bg-white text-gray-900 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent text-sm cursor-pointer pointer-events-none"
                   />
+                  <kbd className="absolute right-3 top-1/2 -translate-y-1/2 hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold text-gray-500 bg-gray-100 border border-gray-200 rounded pointer-events-none">
+                    ⌘K
+                  </kbd>
                 </div>
-              </form>
+              </button>
             </div>
           ) : (
             // On other pages when not authenticated: show nav links
@@ -414,6 +444,12 @@ const Navbar = () => {
           </div>
         </Dialog>
       </Transition.Root>
+
+      {/* Search Modal */}
+      <SearchModal
+        isOpen={searchModalOpen}
+        onClose={() => setSearchModalOpen(false)}
+      />
     </div>
   );
 };
