@@ -1,6 +1,6 @@
 import Container from "@/components/shared/Container";
 import Image from "next/image";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail } from "lucide-react";
 
 const ContactHerosection = () => {
   return (
@@ -27,33 +27,10 @@ const ContactHerosection = () => {
                 </div>
                 <div>
                   <p className="font-semibold text-gray-900 mb-1">Email</p>
-                  <p className="text-gray-600">contact@scholafrik.com</p>
+                  <p className="text-gray-600">support@scholafrik.com</p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-full bg-scholarfrik-accent flex items-center justify-center flex-shrink-0">
-                  <Phone className="h-5 w-5 text-gray-900" />
-                </div>
-                <div>
-                  <p className="font-semibold text-gray-900 mb-1">Phone</p>
-                  <p className="text-gray-600">+1 (555) 000-0000</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-full bg-scholarfrik-accent flex items-center justify-center flex-shrink-0">
-                  <MapPin className="h-5 w-5 text-gray-900" />
-                </div>
-                <div>
-                  <p className="font-semibold text-gray-900 mb-1">Office</p>
-                  <p className="text-gray-600">
-                    Building A, University District
-                    <br />
-                    Accra, Ghana
-                  </p>
-                </div>
-              </div>
             </div>
           </div>
 

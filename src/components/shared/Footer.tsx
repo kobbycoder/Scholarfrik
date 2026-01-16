@@ -205,17 +205,6 @@ const Footer = () => {
               </div>
               <div className="text-center md:text-left">
                 <h4 className="text-scholarfrik-accent font-medium mb-2">
-                  Phone Support
-                </h4>
-                <Link
-                  href="tel:+1-800-SCHOLAR"
-                  className="text-gray-300 hover:text-scholarfrik-accent transition-all duration-300 hover:translate-x-1 hover:scale-105"
-                >
-                  +1-800-SCHOLAR
-                </Link>
-              </div>
-              <div className="text-center md:text-left">
-                <h4 className="text-scholarfrik-accent font-medium mb-2">
                   Global Campus
                 </h4>
                 <span className="text-gray-300">Pan-African Education Hub</span>
