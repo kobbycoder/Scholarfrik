@@ -25,19 +25,19 @@ export default function MessagesClient({
       {/* Conversation List Sidebar */}
       <div className="w-full md:w-[400px] border-r border-gray-200 flex flex-col bg-white h-screen">
         {/* Header */}
-        <div className="p-3 sm:p-4 border-b border-gray-200 bg-white">
-          <div className="flex items-center justify-between mb-3 sm:mb-4">
-            <h1 className="text-base sm:text-lg font-semibold text-gray-900">
+        <div className="p-2.5 sm:p-3 md:p-4 border-b border-gray-200 bg-white">
+          <div className="flex items-center justify-between mb-2.5 sm:mb-3 md:mb-4">
+            <h1 className="text-sm sm:text-base md:text-lg font-semibold text-gray-900">
               Hello, <span className="font-bold">{firstName}</span>
             </h1>
             <div className="flex items-center space-x-1 sm:space-x-2">
               <button
                 onClick={() => setShowSearch(!showSearch)}
-                className="p-1.5 sm:p-2 hover:bg-gray-100 rounded-full transition-colors cursor-pointer"
+                className="p-2 sm:p-2 hover:bg-gray-100 active:bg-gray-200 rounded-full transition-colors cursor-pointer"
               >
                 <Search className="h-4 w-4 sm:h-5 sm:w-5 text-gray-600" />
               </button>
-              <button className="p-1.5 sm:p-2 hover:bg-gray-100 rounded-full transition-colors cursor-pointer">
+              <button className="p-2 sm:p-2 hover:bg-gray-100 active:bg-gray-200 rounded-full transition-colors cursor-pointer">
                 <MoreVertical className="h-4 w-4 sm:h-5 sm:w-5 text-gray-600" />
               </button>
             </div>
@@ -47,14 +47,14 @@ export default function MessagesClient({
           {showSearch && (
             <div className="mb-2 sm:mb-3">
               <div className="relative">
-                <Search className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 sm:h-4 sm:w-4 text-gray-400" />
+                <Search className="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 sm:h-4 sm:w-4 text-gray-400" />
                 <input
                   id="search-input"
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search conversations..."
-                  className="w-full pl-8 sm:pl-9 pr-3 sm:pr-4 py-1.5 sm:py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent text-sm bg-gray-50"
+                  className="w-full pl-8 sm:pl-9 pr-3 sm:pr-4 py-2 sm:py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent text-sm bg-gray-50"
                   autoFocus
                 />
               </div>
@@ -65,7 +65,7 @@ export default function MessagesClient({
           <div className="flex space-x-0.5 sm:space-x-1 bg-gray-100 rounded-lg p-0.5 sm:p-1">
             <button
               onClick={() => setActiveTab("all")}
-              className={`flex-1 px-2 sm:px-4 py-1.5 sm:py-2 rounded-md text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+              className={`flex-1 px-1.5 sm:px-3 md:px-4 py-1.5 sm:py-2 rounded-md text-[10px] sm:text-xs md:text-sm font-medium transition-colors cursor-pointer active:scale-95 ${
                 activeTab === "all"
                   ? "bg-white text-scholarfrik-accent shadow-sm"
                   : "text-gray-600 hover:text-gray-900"
@@ -75,7 +75,7 @@ export default function MessagesClient({
             </button>
             <button
               onClick={() => setActiveTab("groups")}
-              className={`flex-1 px-2 sm:px-4 py-1.5 sm:py-2 rounded-md text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+              className={`flex-1 px-1.5 sm:px-3 md:px-4 py-1.5 sm:py-2 rounded-md text-[10px] sm:text-xs md:text-sm font-medium transition-colors cursor-pointer active:scale-95 ${
                 activeTab === "groups"
                   ? "bg-white text-scholarfrik-accent shadow-sm"
                   : "text-gray-600 hover:text-gray-900"
@@ -85,7 +85,7 @@ export default function MessagesClient({
             </button>
             <button
               onClick={() => setActiveTab("contacts")}
-              className={`flex-1 px-2 sm:px-4 py-1.5 sm:py-2 rounded-md text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+              className={`flex-1 px-1.5 sm:px-3 md:px-4 py-1.5 sm:py-2 rounded-md text-[10px] sm:text-xs md:text-sm font-medium transition-colors cursor-pointer active:scale-95 ${
                 activeTab === "contacts"
                   ? "bg-white text-scholarfrik-accent shadow-sm"
                   : "text-gray-600 hover:text-gray-900"
@@ -106,15 +106,17 @@ export default function MessagesClient({
             />
           )}
           {activeTab === "groups" && (
-            <div className="flex flex-col items-center justify-center h-full text-gray-500 p-8">
-              <MessageCircle className="h-12 w-12 mb-4 opacity-50" />
-              <p className="text-center">No groups yet</p>
+            <div className="flex flex-col items-center justify-center h-full text-gray-500 p-4 sm:p-6 md:p-8">
+              <MessageCircle className="h-10 w-10 sm:h-12 sm:w-12 mb-3 sm:mb-4 opacity-50" />
+              <p className="text-center text-sm sm:text-base">No groups yet</p>
             </div>
           )}
           {activeTab === "contacts" && (
-            <div className="flex flex-col items-center justify-center h-full text-gray-500 p-8">
-              <MessageCircle className="h-12 w-12 mb-4 opacity-50" />
-              <p className="text-center">No contacts yet</p>
+            <div className="flex flex-col items-center justify-center h-full text-gray-500 p-4 sm:p-6 md:p-8">
+              <MessageCircle className="h-10 w-10 sm:h-12 sm:w-12 mb-3 sm:mb-4 opacity-50" />
+              <p className="text-center text-sm sm:text-base">
+                No contacts yet
+              </p>
             </div>
           )}
         </div>

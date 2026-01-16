@@ -6,6 +6,7 @@ import Link from "next/link";
 import { format } from "date-fns";
 import { MessageCircle, Mic } from "lucide-react";
 import { ConversationListSkeleton } from "@/components/ui/skeleton";
+import { generateUsername } from "@/lib/username-utils";
 
 interface Conversation {
   id: string;
@@ -199,26 +200,30 @@ export default function ConversationList({
 
                 {/* Content */}
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between mb-1">
-                    <div className="flex items-center space-x-2 flex-1 min-w-0">
+                  <div className="flex items-center justify-between mb-0.5 sm:mb-1">
+                    <div className="flex items-center space-x-1.5 sm:space-x-2 flex-1 min-w-0">
                       <h3
-                        className={`text-sm sm:text-base font-semibold truncate ${
+                        className={`text-xs sm:text-sm md:text-base font-semibold truncate leading-tight ${
                           hasUnread ? "text-gray-900" : "text-gray-900"
                         }`}
                       >
-                        {otherUser.first_name} {otherUser.last_name}
+                        <span className="hidden sm:inline">{otherUser.first_name} {otherUser.last_name}</span>
+                        <span className="sm:hidden">{otherUser.first_name}</span>
                       </h3>
                       {/* Pin icon - could be added later for pinned chats */}
                       {/* <Pin className="h-3 w-3 text-gray-400 flex-shrink-0" /> */}
                     </div>
                     {lastMessage && (
-                      <span className="text-[10px] sm:text-xs text-gray-500 flex-shrink-0 ml-1 sm:ml-2">
+                      <span className="text-[9px] sm:text-[10px] md:text-xs text-gray-500 flex-shrink-0 ml-1 sm:ml-2">
                         {formatTimestamp(lastMessage.created_at)}
                       </span>
                     )}
                   </div>
+                  <p className="text-[9px] sm:text-[10px] md:text-xs text-gray-500 truncate mb-0.5 sm:mb-1">
+                    @{otherUser.username || generateUsername(otherUser.first_name)}
+                  </p>
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-2 flex-1 min-w-0">
+                    <div className="flex items-center space-x-1.5 sm:space-x-2 flex-1 min-w-0">
                       {showMessageIcon && (
                         <Mic className="h-3 w-3 text-gray-400 flex-shrink-0" />
                       )}

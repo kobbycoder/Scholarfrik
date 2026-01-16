@@ -7,9 +7,9 @@ import Link from "next/link";
 import { Button } from "../ui/button";
 import Container from "./Container";
 import NotificationDropdown from "../notifications/NotificationDropdown";
-import { useSession } from "next-auth/react";
+import { useSession, signOut } from "next-auth/react";
 import { Dialog, Transition } from "@headlessui/react";
-import { Menu, X, Search, Home, UserPlus, Compass } from "lucide-react";
+import { Menu, X, Search, Home, UserPlus, Compass, LogOut } from "lucide-react";
 
 const Navbar = () => {
   const router = useRouter();
@@ -264,15 +264,27 @@ const Navbar = () => {
                             </div>
                             {/* Discover Icon for authenticated users on landing page */}
                             {isAuthenticated && (
-                              <Link
-                                href="/discover"
-                                onClick={() => setMobileMenuOpen(false)}
-                                className="flex items-center justify-center space-x-2 px-4 py-3 rounded-lg bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white transition-all duration-200 font-medium"
-                                aria-label="Go to Discover"
-                              >
-                                <Compass className="h-5 w-5" />
-                                <span>Discover</span>
-                              </Link>
+                              <>
+                                <Link
+                                  href="/discover"
+                                  onClick={() => setMobileMenuOpen(false)}
+                                  className="flex items-center justify-center space-x-2 px-4 py-3 rounded-lg bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white transition-all duration-200 font-medium"
+                                  aria-label="Go to Discover"
+                                >
+                                  <Compass className="h-5 w-5" />
+                                  <span>Discover</span>
+                                </Link>
+                                <button
+                                  onClick={async () => {
+                                    setMobileMenuOpen(false);
+                                    await signOut({ callbackUrl: "/" });
+                                  }}
+                                  className="w-full flex items-center justify-center space-x-2 px-4 py-3 rounded-lg text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-all duration-200 font-medium border border-red-500/30 cursor-pointer"
+                                >
+                                  <LogOut className="h-5 w-5" />
+                                  <span>Logout</span>
+                                </button>
+                              </>
                             )}
                           </nav>
                         ) : isAuthenticated ? (
@@ -326,15 +338,27 @@ const Navbar = () => {
                         {/* Mobile Auth Section */}
                         <div className="mt-8 pt-6 border-t border-scholarfrik-gray-700">
                           {isAuthenticated && !isLandingPage && (
-                            <div className="flex items-center justify-center space-x-4">
-                              <Link
-                                href="/discover?tab=search"
-                                onClick={() => setMobileMenuOpen(false)}
-                                className="p-2 rounded-full hover:bg-scholarfrik-secondary/20 transition-colors text-scholarfrik-white"
+                            <div className="space-y-4">
+                              <div className="flex items-center justify-center space-x-4">
+                                <Link
+                                  href="/discover?tab=search"
+                                  onClick={() => setMobileMenuOpen(false)}
+                                  className="p-2 rounded-full hover:bg-scholarfrik-secondary/20 transition-colors text-scholarfrik-white"
+                                >
+                                  <UserPlus className="h-5 w-5" />
+                                </Link>
+                                <NotificationDropdown />
+                              </div>
+                              <button
+                                onClick={async () => {
+                                  setMobileMenuOpen(false);
+                                  await signOut({ callbackUrl: "/" });
+                                }}
+                                className="w-full flex items-center justify-center space-x-2 px-4 py-3 rounded-lg text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-all duration-200 font-medium border border-red-500/30 cursor-pointer"
                               >
-                                <UserPlus className="h-5 w-5" />
-                              </Link>
-                              <NotificationDropdown />
+                                <LogOut className="h-5 w-5" />
+                                <span>Logout</span>
+                              </button>
                             </div>
                           )}
                           {!isAuthenticated && (

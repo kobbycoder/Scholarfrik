@@ -10,6 +10,7 @@ import MessageBubble from "@/components/messages/MessageBubble";
 import MessageInput from "@/components/messages/MessageInput";
 import { ArrowLeft, Loader2, Video, Phone, MoreVertical } from "lucide-react";
 import Link from "next/link";
+import { generateUsername } from "@/lib/username-utils";
 
 interface Message {
   id: string;
@@ -228,13 +229,13 @@ export default function ConversationPage() {
       {/* Chat View */}
       <div className="flex-1 flex flex-col h-screen bg-white">
         {/* Chat Header */}
-        <div className="px-3 sm:px-4 py-2 sm:py-3 border-b border-gray-200 bg-white flex items-center justify-between sticky top-0 z-10">
-          <div className="flex items-center space-x-2 sm:space-x-3 flex-1 min-w-0">
+        <div className="px-2 sm:px-3 md:px-4 py-2 sm:py-3 border-b border-gray-200 bg-white flex items-center justify-between sticky top-0 z-10">
+          <div className="flex items-center space-x-1.5 sm:space-x-2 md:space-x-3 flex-1 min-w-0">
             <Link
               href="/messages"
-              className="md:hidden p-1.5 hover:bg-gray-100 rounded-full transition-colors cursor-pointer flex-shrink-0"
+              className="md:hidden p-2 sm:p-2.5 hover:bg-gray-100 active:bg-gray-200 rounded-full transition-colors cursor-pointer flex-shrink-0 -ml-1 sm:ml-0"
             >
-              <ArrowLeft className="h-4 w-4 sm:h-5 sm:w-5 text-gray-700" />
+              <ArrowLeft className="h-5 w-5 sm:h-5 sm:w-5 text-gray-700" />
             </Link>
             {otherUser && (
               <>
@@ -256,18 +257,28 @@ export default function ConversationPage() {
                     )}
                   </div>
                   {/* Online status indicator - green dot */}
-                  <div className="absolute bottom-0 right-0 h-2 w-2 sm:h-3 sm:w-3 bg-green-500 border border-white sm:border-2 border-white rounded-full"></div>
+                  <div className="absolute bottom-0 right-0 h-2 w-2 sm:h-3 sm:w-3 bg-green-500 border border-white sm:border-2 sm:border-white rounded-full"></div>
                 </div>
                 <div className="flex-1 min-w-0">
                   <Link
                     href={`/profile/${otherUser.id}`}
-                    className="text-sm sm:text-base font-semibold text-gray-900 hover:text-scholarfrik-accent transition-colors block truncate"
+                    className="text-xs sm:text-sm md:text-base font-semibold text-gray-900 hover:text-scholarfrik-accent transition-colors block truncate leading-tight"
                   >
-                    {otherUser.first_name} {otherUser.last_name}
+                    <span className="hidden sm:inline">
+                      {otherUser.first_name} {otherUser.last_name}
+                    </span>
+                    <span className="sm:hidden">{otherUser.first_name}</span>
                   </Link>
-                  <p className="text-[10px] sm:text-xs text-green-600 font-medium">
-                    Online
-                  </p>
+                  <div className="flex items-center gap-1.5 sm:gap-2 mt-0.5">
+                    <p className="text-[9px] sm:text-[10px] md:text-xs text-gray-500 truncate">
+                      @
+                      {otherUser.username ||
+                        generateUsername(otherUser.first_name)}
+                    </p>
+                    <span className="text-[9px] sm:text-[10px] md:text-xs text-green-600 font-medium whitespace-nowrap">
+                      • Online
+                    </span>
+                  </div>
                 </div>
               </>
             )}
