@@ -5,12 +5,12 @@ import { Link as LinkIcon } from "lucide-react";
 import BaseModal from "@/components/modal/BaseModal";
 import MediaUpload from "./MediaUpload";
 import { createPost } from "@/actions/social";
-import { PostType, PostVisibility } from "@/types/social";
+import { PostType, PostVisibility, PostWithAuthor } from "@/types/social";
 
 interface CreatePostModalProps {
   readonly isOpen: boolean;
   readonly onClose: () => void;
-  readonly onPostCreated?: () => void;
+  readonly onPostCreated?: (post?: PostWithAuthor) => void;
 }
 
 export default function CreatePostModal({
@@ -58,7 +58,8 @@ export default function CreatePostModal({
       setVisibility("public");
       setMediaUrls([]);
       onClose();
-      onPostCreated?.();
+      // Pass the created post to the callback
+      onPostCreated?.(result.data as PostWithAuthor);
     } else {
       alert(result.error || "Failed to create post");
     }

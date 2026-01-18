@@ -604,6 +604,7 @@ export async function getFeed(
     offset?: number;
     post_type?: PostType;
     time_range?: string;
+    hashtag?: string;
   } = {}
 ): Promise<ApiResponse<PostWithAuthor[]>> {
   try {
@@ -618,6 +619,9 @@ export async function getFeed(
     }
     if (options.time_range) {
       params.append("time_range", options.time_range);
+    }
+    if (options.hashtag) {
+      params.append("hashtag", options.hashtag);
     }
 
     const headers = await getAuthHeaders();

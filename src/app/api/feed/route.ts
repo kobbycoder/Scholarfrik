@@ -15,6 +15,7 @@ export async function GET(request: NextRequest) {
     const offset = parseInt(searchParams.get("offset") || "0");
     const post_type = searchParams.get("post_type") as PostType | null;
     const time_range = searchParams.get("time_range") || "all";
+    const hashtag = searchParams.get("hashtag");
 
     const session = await auth();
 
@@ -37,6 +38,15 @@ export async function GET(request: NextRequest) {
       // Build post type filter
       const postTypeFilter = post_type
         ? sql`AND p.post_type = ${post_type}`
+        : sql``;
+
+      // Build hashtag filter
+      const hashtagFilter = hashtag
+        ? sql`AND EXISTS(
+          SELECT 1 FROM post_tags pt 
+          WHERE pt.post_id = p.id 
+          AND LOWER(pt.tag) = LOWER(${hashtag})
+        )`
         : sql``;
 
       // Simplified personalized feed - posts from followed users + public posts
@@ -64,6 +74,7 @@ export async function GET(request: NextRequest) {
                )))
           ${timeFilter}
           ${postTypeFilter}
+          ${hashtagFilter}
         ORDER BY p.created_at DESC
         LIMIT ${limit}
         OFFSET ${offset}
@@ -83,6 +94,15 @@ export async function GET(request: NextRequest) {
           { status: 401 }
         );
       }
+
+      // Build hashtag filter
+      const hashtagFilter = hashtag
+        ? sql`AND EXISTS(
+          SELECT 1 FROM post_tags pt 
+          WHERE pt.post_id = p.id 
+          AND LOWER(pt.tag) = LOWER(${hashtag})
+        )`
+        : sql``;
 
       const posts = await sql`
         SELECT 
@@ -104,6 +124,7 @@ export async function GET(request: NextRequest) {
         WHERE uc.follower_id = ${session.user.id}
           AND uc.status = 'accepted'
           AND p.is_hidden = false
+          ${hashtagFilter}
         ORDER BY p.created_at DESC
         LIMIT ${limit}
         OFFSET ${offset}
@@ -143,6 +164,15 @@ export async function GET(request: NextRequest) {
         ? sql`AND p.post_type = ${post_type}`
         : sql``;
 
+      // Build hashtag filter
+      const hashtagFilter = hashtag
+        ? sql`AND EXISTS(
+          SELECT 1 FROM post_tags pt 
+          WHERE pt.post_id = p.id 
+          AND LOWER(pt.tag) = LOWER(${hashtag})
+        )`
+        : sql``;
+
       // Show all public posts (or all posts if authenticated and visibility allows)
       const posts = await sql`
         SELECT 
@@ -161,6 +191,7 @@ export async function GET(request: NextRequest) {
         WHERE p.visibility = 'public'
           ${timeFilter}
           ${postTypeFilter}
+          ${hashtagFilter}
         ORDER BY p.created_at DESC
         LIMIT ${limit}
         OFFSET ${offset}
@@ -181,6 +212,15 @@ export async function GET(request: NextRequest) {
       } else if (time_range === "7d") {
         intervalFilter = sql`AND p.created_at > NOW() - INTERVAL '7 days'`;
       }
+
+      // Build hashtag filter
+      const hashtagFilter = hashtag
+        ? sql`AND EXISTS(
+          SELECT 1 FROM post_tags pt 
+          WHERE pt.post_id = p.id 
+          AND LOWER(pt.tag) = LOWER(${hashtag})
+        )`
+        : sql``;
 
       // Build user-specific fields conditionally
       const userFields = session?.user?.id
@@ -212,6 +252,7 @@ export async function GET(request: NextRequest) {
         INNER JOIN users u ON p.user_id = u.id
         WHERE p.visibility = 'public'
           ${intervalFilter}
+          ${hashtagFilter}
         ORDER BY trending_score DESC, p.created_at DESC
         LIMIT ${limit}
         OFFSET ${offset}
@@ -232,6 +273,15 @@ export async function GET(request: NextRequest) {
         );
       }
 
+      // Build hashtag filter
+      const hashtagFilter = hashtag
+        ? sql`AND EXISTS(
+          SELECT 1 FROM post_tags pt 
+          WHERE pt.post_id = p.id 
+          AND LOWER(pt.tag) = LOWER(${hashtag})
+        )`
+        : sql``;
+
       const posts = await sql`
         SELECT 
           p.*,
@@ -251,6 +301,7 @@ export async function GET(request: NextRequest) {
         INNER JOIN saved_posts sp ON p.id = sp.post_id
         WHERE sp.user_id = ${session.user.id}
           AND p.is_hidden = false
+          ${hashtagFilter}
         ORDER BY sp.created_at DESC
         LIMIT ${limit}
         OFFSET ${offset}

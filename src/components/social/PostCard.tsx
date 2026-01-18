@@ -168,14 +168,14 @@ export default function PostCard({
           <div className="flex items-center space-x-2 sm:space-x-3 flex-1 min-w-0">
             {/* Author Avatar */}
             <Link href={`/profile/${post.user_id}`} className="flex-shrink-0">
-              <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-scholarfrik-accent flex items-center justify-center text-white font-semibold cursor-pointer hover:ring-2 hover:ring-scholarfrik-accent/30 transition-all">
+              <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-scholarfrik-accent flex items-center justify-center text-white font-semibold cursor-pointer hover:ring-2 hover:ring-scholarfrik-accent/30 transition-all overflow-hidden">
                 {post.author.profile_picture_url ? (
                   <Image
                     src={post.author.profile_picture_url}
                     alt={`${post.author.first_name} ${post.author.last_name}`}
                     width={48}
                     height={48}
-                    className="rounded-full"
+                    className="rounded-full w-full h-full object-cover"
                   />
                 ) : (
                   <span>

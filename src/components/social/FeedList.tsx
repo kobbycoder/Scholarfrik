@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
+import { useSearchParams } from "next/navigation";
 import PostCard from "./PostCard";
 import CreatePostModal from "./CreatePostModal";
 import { getFeed } from "@/actions/social";
@@ -14,6 +15,8 @@ interface FeedListProps {
   postTypeFilter?: PostType;
   timeRange?: string;
   initialPosts?: PostWithAuthor[];
+  refreshTrigger?: number;
+  newPost?: PostWithAuthor;
 }
 
 export default function FeedList({
@@ -21,8 +24,11 @@ export default function FeedList({
   postTypeFilter,
   timeRange,
   initialPosts = [],
+  refreshTrigger,
+  newPost,
 }: FeedListProps) {
   const { data: session } = useSession();
+  const searchParams = useSearchParams();
   const hasInitialPosts = initialPosts.length > 0;
   const [posts, setPosts] = useState<PostWithAuthor[]>(initialPosts);
   const [loading, setLoading] = useState(!hasInitialPosts);
@@ -39,10 +45,14 @@ export default function FeedList({
     }
     setError(null);
 
+    // Get hashtag from URL if present
+    const hashtag = searchParams.get("hashtag");
+
     const result = await getFeed(feedType, {
       limit: 20,
       post_type: postTypeFilter,
       time_range: timeRange,
+      hashtag: hashtag || undefined,
     });
 
     if (result.success && result.data) {
@@ -62,7 +72,36 @@ export default function FeedList({
       loadFeed();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [feedType, postTypeFilter, timeRange]);
+  }, [feedType, postTypeFilter, timeRange, searchParams.get("hashtag")]);
+
+  // Refresh when refreshTrigger changes
+  useEffect(() => {
+    if (refreshTrigger && refreshTrigger > 0) {
+      loadFeed(true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [refreshTrigger]);
+
+  // Add new post optimistically when it's created
+  useEffect(() => {
+    if (newPost) {
+      // Only add if it matches the current feed type
+      // For "all" and "for_you" feeds, add public posts
+      // For "following" feed, only add if user is following the author
+      if (feedType === "all" || feedType === "for_you") {
+        if (newPost.visibility === "public") {
+          setPosts((prev) => [newPost, ...prev]);
+        }
+      } else if (feedType === "following") {
+        // For following feed, we'll refresh to get accurate following status
+        loadFeed(true);
+      } else {
+        // For other feed types, just refresh
+        loadFeed(true);
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [newPost]);
 
   // Refresh handler
   const handleRefresh = () => {

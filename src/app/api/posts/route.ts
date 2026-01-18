@@ -147,10 +147,30 @@ export async function POST(request: NextRequest) {
       }
     }
 
+    // Fetch the post with author information
+    const postWithAuthor = await sql`
+      SELECT 
+        p.*,
+        json_build_object(
+          'id', u.id,
+          'first_name', u.first_name,
+          'last_name', u.last_name,
+          'username', u.username,
+          'profile_picture_url', u.profile_picture_url,
+          'email', u.email
+        ) as author,
+        false as is_liked_by_user,
+        false as is_saved_by_user,
+        false as is_shared_by_user
+      FROM posts p
+      INNER JOIN users u ON p.user_id = u.id
+      WHERE p.id = ${post.id}
+    `;
+
     return NextResponse.json(
       {
         success: true,
-        data: post,
+        data: postWithAuthor[0],
       },
       { status: 201 }
     );

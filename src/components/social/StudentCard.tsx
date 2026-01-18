@@ -103,14 +103,14 @@ export default function StudentCard({
         <div className="flex items-start space-x-4">
           {/* Avatar */}
           <div className="flex-shrink-0">
-            <div className="h-16 w-16 rounded-full bg-scholarfrik-accent flex items-center justify-center text-white font-semibold text-xl ring-2 ring-scholarfrik-accent/20">
+            <div className="h-16 w-16 rounded-full bg-scholarfrik-accent flex items-center justify-center text-white font-semibold text-xl ring-2 ring-scholarfrik-accent/20 overflow-hidden">
               {student.profile_picture_url ? (
                 <Image
                   src={student.profile_picture_url}
                   alt={`${student.first_name} ${student.last_name}`}
                   width={64}
                   height={64}
-                  className="rounded-full"
+                  className="rounded-full w-full h-full object-cover"
                 />
               ) : (
                 <span>

@@ -1,13 +1,14 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import FeedList from "@/components/social/FeedList";
 import CreatePostModal from "@/components/social/CreatePostModal";
 import LeftSidebar from "@/components/social/LeftSidebar";
 import PostSomethingCard from "@/components/social/PostSomethingCard";
 import ColleaguesSidebar from "@/components/social/ColleaguesSidebar";
 import SuggestedPagesSidebar from "@/components/social/SuggestedPagesSidebar";
+import HashtagsSidebar from "@/components/social/HashtagsSidebar";
 import MobileBottomNav from "@/components/social/MobileBottomNav";
 import { PostWithAuthor, PageWithFollowedAt } from "@/types/social";
 
@@ -20,10 +21,11 @@ interface DiscoverClientProps {
 
 export default function DiscoverClient({ initialPosts }: DiscoverClientProps) {
   const searchParams = useSearchParams();
-  const router = useRouter();
   const [activeTab, setActiveTab] = useState<FeedTab>("feed");
   const [createModalOpen, setCreateModalOpen] = useState(false);
   const [communities, setCommunities] = useState<PageWithFollowedAt[]>([]);
+  const [refreshTrigger, setRefreshTrigger] = useState(0);
+  const [newPost, setNewPost] = useState<PostWithAuthor | null>(null);
 
   // Get active tab from URL params
   useEffect(() => {
@@ -80,6 +82,8 @@ export default function DiscoverClient({ initialPosts }: DiscoverClientProps) {
             <FeedList
               feedType={getFeedType()}
               initialPosts={activeTab === "feed" ? initialPosts : []}
+              refreshTrigger={refreshTrigger}
+              newPost={newPost || undefined}
             />
           </main>
 
@@ -87,6 +91,7 @@ export default function DiscoverClient({ initialPosts }: DiscoverClientProps) {
           <aside className="hidden xl:block w-80 flex-shrink-0">
             <div className="sticky top-20 space-y-6">
               <ColleaguesSidebar />
+              <HashtagsSidebar />
               <SuggestedPagesSidebar />
             </div>
           </aside>
@@ -100,10 +105,19 @@ export default function DiscoverClient({ initialPosts }: DiscoverClientProps) {
       <CreatePostModal
         isOpen={createModalOpen}
         onClose={() => setCreateModalOpen(false)}
-        onPostCreated={() => {
+        onPostCreated={(post) => {
           setCreateModalOpen(false);
-          // Refresh feed after creating post
-          router.refresh();
+          if (post) {
+            // Add new post optimistically
+            setNewPost(post);
+            // Also trigger refresh as fallback
+            setRefreshTrigger((prev) => prev + 1);
+            // Clear newPost after a short delay to allow refresh
+            setTimeout(() => setNewPost(null), 1000);
+          } else {
+            // If no post data, just refresh
+            setRefreshTrigger((prev) => prev + 1);
+          }
         }}
       />
     </div>
