@@ -133,10 +133,11 @@ const Navbar = () => {
             {isLandingPage && isAuthenticated && (
               <Link
                 href="/discover"
-                className="p-2 rounded-full bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white transition-all duration-300 hover:scale-110 hover:shadow-lg"
+                className="p-2 flex items-center gap-1 px-2 rounded-full bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white transition-all duration-300 hover:scale-110 hover:shadow-lg"
                 aria-label="Go to Discover"
                 title="Discover"
               >
+                Discover
                 <Compass className="h-5 w-5" />
               </Link>
             )}
