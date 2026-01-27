@@ -13,7 +13,7 @@ import {
 
 export const metadata: Metadata = {
   title:
-    "Blog - African Student Success Stories & Academic Resources | Scholarfrik",
+    "Blog - African Student Success Stories & Academic Resources | Scholafrik",
   description:
     "Discover inspiring success stories from African students worldwide, academic resources, scholarship opportunities, and study abroad tips. Join the conversation.",
   keywords:
@@ -28,7 +28,7 @@ const blogPosts = [
       "Discover the journey of Aisha Mbeki, a computer science student who overcame financial barriers to study at one of the world's top universities.",
     content:
       "Aisha's story of perseverance and academic excellence serves as inspiration for thousands of African students pursuing their dreams abroad.",
-    author: "Scholarfrik Team",
+    author: "Scholafrik Team",
     date: "2025-01-15",
     readTime: "5 min read",
     category: "Success Stories",
@@ -42,7 +42,7 @@ const blogPosts = [
       "Comprehensive guide to the best scholarship opportunities available for African students seeking to study internationally.",
     content:
       "From government-funded programs to private foundations, discover funding opportunities that can make your international education dreams a reality.",
-    author: "Scholarfrik Team",
+    author: "Scholafrik Team",
     date: "2025-01-12",
     readTime: "8 min read",
     category: "Scholarships",
@@ -56,7 +56,7 @@ const blogPosts = [
       "Learn how students from different African countries collaborate effectively through online study groups and peer learning.",
     content:
       "Explore the benefits of cross-cultural study groups and how they enhance academic performance and cultural understanding.",
-    author: "Scholarfrik Team",
+    author: "Scholafrik Team",
     date: "2025-01-10",
     readTime: "6 min read",
     category: "Study Tips",
@@ -70,7 +70,7 @@ const blogPosts = [
       "How graduate students across Africa are forming research partnerships and advancing academic knowledge together.",
     content:
       "Discover successful research collaborations and learn how to find the right research partners for your academic projects.",
-    author: "Scholarfrik Team",
+    author: "Scholafrik Team",
     date: "2025-01-08",
     readTime: "7 min read",
     category: "Research",
@@ -84,7 +84,7 @@ const blogPosts = [
       "Everything you need to know before embarking on your international education journey.",
     content:
       "From visa applications to cultural adaptation, get practical advice for a smooth transition to studying abroad.",
-    author: "Scholarfrik Team",
+    author: "Scholafrik Team",
     date: "2025-01-05",
     readTime: "10 min read",
     category: "Study Abroad",
@@ -98,7 +98,7 @@ const blogPosts = [
       "How mentorship programs are helping African students navigate their academic and career paths.",
     content:
       "Explore the impact of mentorship in academic success and learn how to find the right mentor for your goals.",
-    author: "Scholarfrik Team",
+    author: "Scholafrik Team",
     date: "2025-01-03",
     readTime: "6 min read",
     category: "Mentorship",
@@ -131,7 +131,7 @@ export default function BlogPage() {
           {/* Header */}
           <div className="text-center mb-12">
             <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-              Scholarfrik Blog
+              Scholafrik Blog
             </h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               Inspiring stories, practical resources, and expert advice for

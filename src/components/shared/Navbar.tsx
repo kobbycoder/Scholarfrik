@@ -425,14 +425,8 @@ const Navbar = () => {
                                 Email:
                               </span>
                               <p className="text-gray-300">
-                                support@scholarfrik.com
+                                support@scholafrik.com
                               </p>
-                            </div>
-                            <div>
-                              <span className="text-scholarfrik-accent font-medium">
-                                Phone:
-                              </span>
-                              <p className="text-gray-300">+1-800-SCHOLAR</p>
                             </div>
                           </div>
                         </div>

@@ -10,11 +10,11 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "FAQ - Frequently Asked Questions | Scholarfrik",
+  title: "FAQ - Frequently Asked Questions | Scholafrik",
   description:
-    "Find answers to common questions about Scholarfrik, our features, membership plans, and how to connect with African students worldwide.",
+    "Find answers to common questions about Scholafrik, our features, membership plans, and how to connect with African students worldwide.",
   keywords:
-    "FAQ, help, support, African students, networking, study groups, membership, Scholarfrik questions",
+    "FAQ, help, support, African students, networking, study groups, membership, Scholafrik questions",
 };
 
 const faqCategories = [
@@ -23,24 +23,24 @@ const faqCategories = [
     icon: <HelpCircle className="h-5 w-5" />,
     questions: [
       {
-        question: "What is Scholarfrik?",
+        question: "What is Scholafrik?",
         answer:
-          "Scholarfrik is a platform connecting African students worldwide for academic collaboration, study groups, research partnerships, and professional networking. We help students find peers, share resources, and build lasting academic connections.",
+          "Scholafrik is a platform connecting African students worldwide for academic collaboration, study groups, research partnerships, and professional networking. We help students find peers, share resources, and build lasting academic connections.",
       },
       {
         question: "How do I create an account?",
         answer:
-          "Click the 'Join Scholarfrik' button on our homepage, fill out the signup form with your personal and academic information, verify your email, and you're ready to start connecting with fellow African students.",
+          "Click the 'Join Scholafrik' button on our homepage, fill out the signup form with your personal and academic information, verify your email, and you're ready to start connecting with fellow African students.",
       },
       {
-        question: "Is Scholarfrik free to use?",
+        question: "Is Scholafrik free to use?",
         answer:
-          "Yes! Scholarfrik offers a free membership with access to basic features including profile creation, student search, and joining study groups. We also offer premium memberships with advanced features for enhanced networking and collaboration.",
+          "Yes! Scholafrik offers a free membership with access to basic features including profile creation, student search, and joining study groups. We also offer premium memberships with advanced features for enhanced networking and collaboration.",
       },
       {
         question: "Which countries are supported?",
         answer:
-          "Scholarfrik supports students from all African countries and African students studying anywhere in the world. Our platform is designed to connect the global African student community regardless of location.",
+          "Scholafrik supports students from all African countries and African students studying anywhere in the world. Our platform is designed to connect the global African student community regardless of location.",
       },
     ],
   },
@@ -66,7 +66,7 @@ const faqCategories = [
       {
         question: "Is there a messaging system?",
         answer:
-          "Yes, Scholarfrik includes a secure messaging system for direct communication between students. You can send messages, share files, and coordinate study sessions or research collaborations.",
+          "Yes, Scholafrik includes a secure messaging system for direct communication between students. You can send messages, share files, and coordinate study sessions or research collaborations.",
       },
     ],
   },
@@ -92,7 +92,7 @@ const faqCategories = [
       {
         question: "What if I encounter inappropriate behavior?",
         answer:
-          "Scholarfrik has a zero-tolerance policy for harassment or inappropriate behavior. You can report users through our reporting system, and our moderation team will investigate and take appropriate action.",
+          "Scholafrik has a zero-tolerance policy for harassment or inappropriate behavior. You can report users through our reporting system, and our moderation team will investigate and take appropriate action.",
       },
     ],
   },
@@ -129,7 +129,7 @@ const faqCategories = [
       {
         question: "What devices are supported?",
         answer:
-          "Scholarfrik works on all devices - desktop computers, tablets, and mobile phones. We have responsive web design and are working on native mobile apps for iOS and Android.",
+          "Scholafrik works on all devices - desktop computers, tablets, and mobile phones. We have responsive web design and are working on native mobile apps for iOS and Android.",
       },
       {
         question: "I'm having trouble logging in. What should I do?",
@@ -161,7 +161,7 @@ export default function FAQPage() {
               Frequently Asked Questions
             </h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Find answers to common questions about Scholarfrik and how to make
+              Find answers to common questions about Scholafrik and how to make
               the most of your student networking experience
             </p>
           </div>
@@ -225,7 +225,7 @@ export default function FAQPage() {
             </h3>
             <p className="text-white/90 mb-6 max-w-2xl mx-auto">
               Can&apos;t find what you&apos;re looking for? Our support team is
-              here to help you get the most out of Scholarfrik.
+              here to help you get the most out of Scholafrik.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
@@ -251,7 +251,7 @@ export default function FAQPage() {
                 Getting Started Guide
               </h4>
               <p className="text-sm text-gray-600 mb-4">
-                New to Scholarfrik? Follow our step-by-step guide to set up your
+                New to Scholafrik? Follow our step-by-step guide to set up your
                 profile and start connecting.
               </p>
               <a
@@ -286,7 +286,7 @@ export default function FAQPage() {
               </h4>
               <p className="text-sm text-gray-600 mb-4">
                 Understand our community standards and how to be a positive
-                member of the Scholarfrik network.
+                member of the Scholafrik network.
               </p>
               <a
                 href="/terms"

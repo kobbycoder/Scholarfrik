@@ -101,7 +101,7 @@ export default function CreateContentModal({
     >
       <div className="space-y-4">
         <p className="text-gray-600 text-sm sm:text-base">
-          Choose what you&apos;d like to share with the Scholarfrik community
+          Choose what you&apos;d like to share with the Scholafrik community
         </p>
 
         {/* Content Type Grid */}

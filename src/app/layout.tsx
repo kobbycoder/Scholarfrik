@@ -15,8 +15,8 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Scholarfrik - The best way to find, connect and share research",
-  description: "Scholarfrik is the best way to find and share research",
+  title: "Scholafrik - The best way to find, connect and share research",
+  description: "Scholafrik is the best way to find and share research",
 };
 
 export default function RootLayout({

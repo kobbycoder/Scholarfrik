@@ -25,7 +25,7 @@ const AboutPageContent = () => {
               {/* content */}
               <div className="flex flex-col space-y-4 max-w-lg">
                 <span className="text-sm font-medium text-scholarfrik-accent">
-                  Why Scholarfrik
+                  Why Scholafrik
                 </span>
                 <h1 className="text-2xl lg:text-4xl font-semibold tracking-tight">
                   Learn together. Grow faster.

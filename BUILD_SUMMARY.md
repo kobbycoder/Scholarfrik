@@ -1,4 +1,4 @@
-# 🎉 Scholarfrik Social Feed - Build Summary
+# 🎉 Scholafrik Social Feed - Build Summary
 
 ## ✅ What We've Built
 

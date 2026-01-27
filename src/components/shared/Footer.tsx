@@ -20,7 +20,7 @@ const Footer = () => {
               <div className="flex items-center justify-center md:justify-start space-x-3 mb-4 md:mb-6">
                 <Image
                   src="/images/logo-africa-left-brown.png"
-                  alt="Scholarfrik Logo"
+                  alt="Scholafrik Logo"
                   width={120}
                   height={32}
                   className="object-contain md:w-[150px] md:h-[40px]"
@@ -36,7 +36,7 @@ const Footer = () => {
               {/* Social Media Links */}
               <div className="flex justify-center md:justify-start space-x-3">
                 <Link
-                  href="https://facebook.com/scholarfrik"
+                  href="https://facebook.com/scholafrik"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-gray-400 hover:text-blue-500 transition-all duration-300 p-2 hover:bg-gray-800 rounded-lg"
@@ -45,7 +45,7 @@ const Footer = () => {
                   <Facebook className="h-5 w-5" />
                 </Link>
                 <Link
-                  href="https://instagram.com/scholarfrik"
+                  href="https://instagram.com/scholafrik"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-gray-400 hover:text-pink-500 transition-all duration-300 p-2 hover:bg-gray-800 rounded-lg"
@@ -54,7 +54,7 @@ const Footer = () => {
                   <Instagram className="h-5 w-5" />
                 </Link>
                 <Link
-                  href="https://linkedin.com/company/scholarfrik"
+                  href="https://linkedin.com/company/scholafrik"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-gray-400 hover:text-blue-600 transition-all duration-300 p-2 hover:bg-gray-800 rounded-lg"
@@ -63,7 +63,7 @@ const Footer = () => {
                   <Linkedin className="h-5 w-5" />
                 </Link>
                 <Link
-                  href="https://twitter.com/scholarfrik"
+                  href="https://twitter.com/scholafrik"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-gray-400 hover:text-sky-400 transition-all duration-300 p-2 hover:bg-gray-800 rounded-lg"
@@ -197,10 +197,10 @@ const Footer = () => {
                   Email Support
                 </h4>
                 <Link
-                  href="mailto:support@scholarfrik.com"
+                  href="mailto:support@scholafrik.com"
                   className="text-gray-300 hover:text-scholarfrik-accent transition-all duration-300 hover:translate-x-1 hover:scale-105"
                 >
-                  support@scholarfrik.com
+                  support@scholafrik.com
                 </Link>
               </div>
               <div className="text-center md:text-left">
@@ -239,7 +239,7 @@ const Footer = () => {
         <div className="border-t border-gray-700 pt-6">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-3 md:space-y-0">
             <div className="text-gray-400 text-sm text-center md:text-left">
-              © 2025 Scholarfrik. All rights reserved.
+              © 2025 Scholafrik. All rights reserved.
             </div>
 
             <div className="flex flex-col sm:flex-row items-center space-y-1 sm:space-y-0 sm:space-x-4 text-sm text-gray-400 text-center">

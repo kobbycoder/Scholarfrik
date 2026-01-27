@@ -447,7 +447,7 @@ export default function EventsPage() {
               Host Your Event
             </h3>
             <p className="text-white/90 mb-6 max-w-2xl mx-auto">
-              Organizing an academic event? Share it with the Scholarfrik
+              Organizing an academic event? Share it with the Scholafrik
               community and reach African students worldwide.
             </p>
             <Link

@@ -1,6 +1,6 @@
 # Database Migrations
 
-This directory contains SQL migration files for the Scholarfrik database schema.
+This directory contains SQL migration files for the Scholafrik database schema.
 
 ## Migration Files
 

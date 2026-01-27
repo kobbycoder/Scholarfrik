@@ -6,9 +6,9 @@ import { Star, MapPin, GraduationCap, ExternalLink, Quote } from "lucide-react";
 
 export const metadata: Metadata = {
   title:
-    "Success Stories - Inspiring African Student Achievements | Scholarfrik",
+    "Success Stories - Inspiring African Student Achievements | Scholafrik",
   description:
-    "Read inspiring success stories from African students who achieved their academic and career goals through Scholarfrik connections and opportunities.",
+    "Read inspiring success stories from African students who achieved their academic and career goals through Scholafrik connections and opportunities.",
   keywords:
     "success stories, African students, achievements, inspiration, academic success, career success, student testimonials",
 };
@@ -22,12 +22,12 @@ const successStories = [
     location: "Cape Town, South Africa",
     achievement: "Secured Full Scholarship to MIT",
     story:
-      "Through Scholarfrik, I connected with a mentor who helped me navigate the scholarship application process. The platform's study groups and resource sharing made my preparation more effective, and I successfully secured a full scholarship to MIT.",
+      "Through Scholafrik, I connected with a mentor who helped me navigate the scholarship application process. The platform's study groups and resource sharing made my preparation more effective, and I successfully secured a full scholarship to MIT.",
     image: "/images/happy-girls.png",
     tags: ["Scholarship", "MIT", "Computer Science"],
     year: "2024",
     quote:
-      "Scholarfrik didn't just help me find resources; it connected me with a community that believed in my potential.",
+      "Scholafrik didn't just help me find resources; it connected me with a community that believed in my potential.",
   },
   {
     id: 2,
@@ -37,12 +37,12 @@ const successStories = [
     location: "Kampala, Uganda",
     achievement: "Published Research in Nature Medicine",
     story:
-      "My research collaboration through Scholarfrik led to groundbreaking findings in malaria prevention. Working with researchers from three different African countries, we published our findings in Nature Medicine and secured additional funding for follow-up studies.",
+      "My research collaboration through Scholafrik led to groundbreaking findings in malaria prevention. Working with researchers from three different African countries, we published our findings in Nature Medicine and secured additional funding for follow-up studies.",
     image: "/images/student.jpg",
     tags: ["Research", "Publication", "Collaboration"],
     year: "2024",
     quote:
-      "The cross-continental collaboration made possible by Scholarfrik transformed my research and opened doors I never imagined.",
+      "The cross-continental collaboration made possible by Scholafrik transformed my research and opened doors I never imagined.",
   },
   {
     id: 3,
@@ -52,12 +52,12 @@ const successStories = [
     location: "Lagos, Nigeria",
     achievement: "Founded Social Impact Startup",
     story:
-      "After connecting with fellow business students through Scholarfrik, I co-founded a startup focused on financial inclusion in rural Nigeria. Our company has now reached over 50,000 people and secured $2M in funding.",
+      "After connecting with fellow business students through Scholafrik, I co-founded a startup focused on financial inclusion in rural Nigeria. Our company has now reached over 50,000 people and secured $2M in funding.",
     image: "/images/african-people.jpg",
     tags: ["Entrepreneurship", "Social Impact", "Funding"],
     year: "2024",
     quote:
-      "Scholarfrik connected me with co-founders who shared my vision for transforming African communities.",
+      "Scholafrik connected me with co-founders who shared my vision for transforming African communities.",
   },
   {
     id: 4,
@@ -67,12 +67,12 @@ const successStories = [
     location: "Cairo, Egypt",
     achievement: "Developed Renewable Energy Solution",
     story:
-      "Through Scholarfrik's research collaboration feature, I partnered with engineers across Africa to develop a low-cost solar energy solution for rural communities. The technology is now being implemented in 15 African countries.",
+      "Through Scholafrik's research collaboration feature, I partnered with engineers across Africa to develop a low-cost solar energy solution for rural communities. The technology is now being implemented in 15 African countries.",
     image: "/images/medium-girls.jpg",
     tags: ["Innovation", "Renewable Energy", "Social Impact"],
     year: "2023",
     quote:
-      "The collaborative spirit on Scholarfrik helped me turn my engineering passion into real-world impact.",
+      "The collaborative spirit on Scholafrik helped me turn my engineering passion into real-world impact.",
   },
   {
     id: 5,
@@ -82,12 +82,12 @@ const successStories = [
     location: "Accra, Ghana",
     achievement: "Led Sustainable Farming Initiative",
     story:
-      "My study group on Scholarfrik evolved into a continent-wide initiative promoting sustainable farming practices. We've trained over 10,000 farmers and increased crop yields by 40% in participating communities.",
+      "My study group on Scholafrik evolved into a continent-wide initiative promoting sustainable farming practices. We've trained over 10,000 farmers and increased crop yields by 40% in participating communities.",
     image: "/images/she-smiling.jpg",
     tags: ["Agriculture", "Sustainability", "Community Impact"],
     year: "2023",
     quote:
-      "Scholarfrik showed me that academic knowledge becomes powerful when shared with communities who need it most.",
+      "Scholafrik showed me that academic knowledge becomes powerful when shared with communities who need it most.",
   },
   {
     id: 6,
@@ -97,12 +97,12 @@ const successStories = [
     location: "Nairobi, Kenya",
     achievement: "Established Legal Aid Network",
     story:
-      "Through Scholarfrik, I connected with law students across Africa to create a legal aid network providing free services to underserved communities. We've helped over 5,000 people access justice and legal representation.",
+      "Through Scholafrik, I connected with law students across Africa to create a legal aid network providing free services to underserved communities. We've helped over 5,000 people access justice and legal representation.",
     image: "/images/they-smashing.jpg",
     tags: ["Legal Aid", "Social Justice", "Community Service"],
     year: "2023",
     quote:
-      "Scholarfrik helped me realize that legal education should serve justice, not just personal advancement.",
+      "Scholafrik helped me realize that legal education should serve justice, not just personal advancement.",
   },
 ];
 
@@ -151,7 +151,7 @@ export default function SuccessStoriesPage() {
             </h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
               Discover how African students are achieving their dreams and
-              making a difference through Scholarfrik connections
+              making a difference through Scholafrik connections
             </p>
 
             {/* Quick Stats */}
@@ -303,7 +303,7 @@ export default function SuccessStoriesPage() {
           {/* How Scholarfrik Helps */}
           <div className="mb-16">
             <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">
-              How Scholarfrik Helps Students Succeed
+              How Scholafrik Helps Students Succeed
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div className="text-center">
@@ -353,7 +353,7 @@ export default function SuccessStoriesPage() {
               Share Your Success Story
             </h3>
             <p className="text-white/90 mb-6 max-w-2xl mx-auto">
-              Have you achieved something amazing through Scholarfrik? Inspire
+              Have you achieved something amazing through Scholafrik? Inspire
               other students by sharing your journey and success.
             </p>
             <Link
@@ -372,14 +372,14 @@ export default function SuccessStoriesPage() {
             </h2>
             <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
               Join thousands of African students who are already building their
-              academic networks and achieving their goals through Scholarfrik.
+              academic networks and achieving their goals through Scholafrik.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/signup"
                 className="bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white px-8 py-3 rounded-lg font-semibold transition-colors cursor-pointer"
               >
-                Join Scholarfrik
+                Join Scholafrik
               </Link>
               <Link
                 href="/contact"

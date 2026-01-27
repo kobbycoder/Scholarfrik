@@ -18,7 +18,7 @@ export default function AuthLayout({
               <div className="flex justify-center mb-4 sm:mb-6">
                 <Image
                   src="/images/logo-africa-left-brown.png"
-                  alt="Scholarfrik Logo"
+                  alt="Scholafrik Logo"
                   width={120}
                   height={32}
                   className="object-contain sm:w-[150px] sm:h-[40px]"

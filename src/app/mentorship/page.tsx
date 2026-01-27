@@ -13,7 +13,7 @@ import {
 
 export const metadata: Metadata = {
   title:
-    "Mentorship Program - Academic Guidance for African Students | Scholarfrik",
+    "Mentorship Program - Academic Guidance for African Students | Scholafrik",
   description:
     "Connect with experienced mentors and provide guidance to fellow African students. Join our mentorship program for academic and career development.",
   keywords:
@@ -528,7 +528,7 @@ export default function MentorshipPage() {
             </h2>
             <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
               Whether you&apos;re looking for guidance or ready to mentor others,
-              Scholarfrik&apos;s mentorship program connects African students for
+              Scholafrik&apos;s mentorship program connects African students for
               mutual growth and success.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

@@ -1,4 +1,4 @@
-# Scholarfrik - Cleaned Architecture
+# Scholafrik - Cleaned Architecture
 
 ## ✅ Refactored to Match Project Standards
 

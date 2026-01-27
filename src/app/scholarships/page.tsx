@@ -15,7 +15,7 @@ import {
 
 export const metadata: Metadata = {
   title:
-    "Scholarships - Funding Opportunities for African Students | Scholarfrik",
+    "Scholarships - Funding Opportunities for African Students | Scholafrik",
   description:
     "Discover scholarship opportunities, grants, and funding programs for African students worldwide. Find financial support for your academic journey.",
   keywords:

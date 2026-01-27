@@ -1,4 +1,4 @@
-# Scholarfrik Social Feed API Routes
+# Scholafrik Social Feed API Routes
 
 Complete API documentation for the social feed system.
 

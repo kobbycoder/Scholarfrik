@@ -14,7 +14,7 @@ import {
 
 export const metadata: Metadata = {
   title:
-    "Study Groups - Connect & Collaborate with African Students | Scholarfrik",
+    "Study Groups - Connect & Collaborate with African Students | Scholafrik",
   description:
     "Join or create study groups with African students worldwide. Collaborate on assignments, prepare for exams, and share academic resources in focused learning communities.",
   keywords:
@@ -426,7 +426,7 @@ export default function StudyGroupsPage() {
                 href="/signup"
                 className="bg-white text-scholarfrik-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors cursor-pointer"
               >
-                Join Scholarfrik
+                Join Scholafrik
               </Link>
               <Link
                 href="/contact"

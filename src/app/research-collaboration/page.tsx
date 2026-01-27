@@ -15,7 +15,7 @@ import {
 
 export const metadata: Metadata = {
   title:
-    "Research Collaboration - Connect with African Researchers | Scholarfrik",
+    "Research Collaboration - Connect with African Researchers | Scholafrik",
   description:
     "Find research partners, collaborate on academic projects, and advance knowledge with African researchers worldwide. Join our research collaboration network.",
   keywords:

@@ -6,7 +6,7 @@ import { BookOpen, Download, ExternalLink, Search, Star } from "lucide-react";
 
 export const metadata: Metadata = {
   title:
-    "Study Resources - Academic Materials for African Students | Scholarfrik",
+    "Study Resources - Academic Materials for African Students | Scholafrik",
   description:
     "Access free study materials, textbooks, research papers, and academic resources shared by African students worldwide. Find resources for your program and university.",
   keywords:

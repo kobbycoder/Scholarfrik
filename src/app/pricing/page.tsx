@@ -4,9 +4,9 @@ import Link from "next/link";
 import { Check, Star, Users, Shield, Zap } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Pricing & Membership Plans - Scholarfrik",
+  title: "Pricing & Membership Plans - Scholafrik",
   description:
-    "Choose the perfect Scholarfrik membership plan for your academic networking needs. Free and premium plans available for African students worldwide.",
+    "Choose the perfect Scholafrik membership plan for your academic networking needs. Free and premium plans available for African students worldwide.",
   keywords:
     "pricing, membership, plans, premium, free, African students, networking, study groups, scholarships",
 };

@@ -16,7 +16,7 @@ const HomePage = () => {
               <h1 className="text-4xl lg:text-5xl font-medium lg:max-w-lg text-center">
                 Learn your way with{" "}
                 <span className="uppercase text-scholarfrik-accent font-bold">
-                  Scholarfrik
+                  Scholafrik
                 </span>
               </h1>
             </div>
