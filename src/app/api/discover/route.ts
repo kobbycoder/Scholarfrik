@@ -22,6 +22,7 @@ export async function GET(request: NextRequest) {
     const program = searchParams.get("program") || "";
     const university = searchParams.get("university") || "";
     const country = searchParams.get("country") || "";
+    const city = searchParams.get("city") || "";
     const limit = Number.parseInt(searchParams.get("limit") || "20");
     const offset = Number.parseInt(searchParams.get("offset") || "0");
 
@@ -93,24 +94,34 @@ export async function GET(request: NextRequest) {
           u.first_name ILIKE ${searchPattern} OR 
           u.last_name ILIKE ${searchPattern} OR
           prog.name ILIKE ${searchPattern} OR
-          univ.name ILIKE ${searchPattern}
+          univ.name ILIKE ${searchPattern} OR
+          cty.name ILIKE ${searchPattern}
         )
       `;
     }
 
     let programCondition = sql``;
     if (program) {
-      programCondition = sql`AND prog.name ILIKE ${`%${program}%`}`;
+      const programPattern = `%${program}%`;
+      programCondition = sql`AND prog.name ILIKE ${programPattern}`;
     }
 
     let universityCondition = sql``;
     if (university) {
-      universityCondition = sql`AND univ.name ILIKE ${`%${university}%`}`;
+      const universityPattern = `%${university}%`;
+      universityCondition = sql`AND univ.name ILIKE ${universityPattern}`;
     }
 
     let countryCondition = sql``;
     if (country) {
-      countryCondition = sql`AND ctry.name ILIKE ${`%${country}%`}`;
+      const countryPattern = `%${country}%`;
+      countryCondition = sql`AND ctry.name ILIKE ${countryPattern}`;
+    }
+
+    let cityCondition = sql``;
+    if (city) {
+      const cityPattern = `%${city}%`;
+      cityCondition = sql`AND cty.name ILIKE ${cityPattern}`;
     }
 
     const students = await sql`
@@ -137,6 +148,7 @@ export async function GET(request: NextRequest) {
         ${programCondition}
         ${universityCondition}
         ${countryCondition}
+        ${cityCondition}
       ORDER BY u.created_at DESC
       LIMIT ${limit}
       OFFSET ${offset}

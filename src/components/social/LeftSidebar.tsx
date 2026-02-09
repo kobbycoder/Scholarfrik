@@ -4,8 +4,8 @@ import { useState, useEffect } from "react";
 import { useSession, signOut } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { Home, Sparkles, Users, MessageCircle, LogOut } from "lucide-react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { FileText, Calendar, MessageCircle, LogOut } from "lucide-react";
 import { PageWithFollowedAt } from "@/types/social";
 import { generateUsername } from "@/lib/username-utils";
 
@@ -15,12 +15,10 @@ interface LeftSidebarProps {
 
 export default function LeftSidebar({ communities = [] }: LeftSidebarProps) {
   const { data: session } = useSession();
+  const pathname = usePathname();
   const searchParams = useSearchParams();
   const user = session?.user;
   const [username, setUsername] = useState<string | null>(null);
-
-  // Get current tab from URL
-  const currentTab = searchParams.get("tab") || "feed";
 
   // Fetch username from database
   useEffect(() => {
@@ -59,22 +57,16 @@ export default function LeftSidebar({ communities = [] }: LeftSidebarProps) {
 
   const navItems = [
     {
-      id: "feed",
-      label: "Feed",
-      icon: Home,
-      href: "/discover?tab=feed",
+      id: "posts",
+      label: "Posts",
+      icon: FileText,
+      href: "/posts",
     },
     {
-      id: "for_you",
-      label: "For You",
-      icon: Sparkles,
-      href: "/discover?tab=for_you",
-    },
-    {
-      id: "following",
-      label: "Following",
-      icon: Users,
-      href: "/discover?tab=following",
+      id: "events",
+      label: "Events",
+      icon: Calendar,
+      href: "/posts?tab=events",
     },
     {
       id: "messages",
@@ -134,7 +126,16 @@ export default function LeftSidebar({ communities = [] }: LeftSidebarProps) {
           <ul className="space-y-1 p-2">
             {navItems.map((item) => {
               const Icon = item.icon;
-              const isActive = item.isExternal ? false : currentTab === item.id;
+              let isActive: boolean;
+              if (item.isExternal) {
+                isActive = pathname === "/messages" || pathname?.startsWith("/messages/");
+              } else if (item.id === "events") {
+                isActive = pathname === "/posts" && searchParams.get("tab") === "events";
+              } else if (item.id === "posts") {
+                isActive = pathname === "/posts" && searchParams.get("tab") !== "events";
+              } else {
+                isActive = pathname === item.href;
+              }
               return (
                 <li key={item.id}>
                   <Link

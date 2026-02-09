@@ -9,7 +9,7 @@ import Container from "./Container";
 import NotificationDropdown from "../notifications/NotificationDropdown";
 import { useSession, signOut } from "next-auth/react";
 import { Dialog, Transition } from "@headlessui/react";
-import { Menu, X, Search, Home, UserPlus, Compass, LogOut } from "lucide-react";
+import { Menu, X, Search, Home, UserPlus, Compass, LogOut, Calendar } from "lucide-react";
 import SearchModal from "./SearchModal";
 
 const Navbar = () => {
@@ -132,7 +132,7 @@ const Navbar = () => {
             {/* Discover Icon (only on landing page when authenticated) */}
             {isLandingPage && isAuthenticated && (
               <Link
-                href="/discover"
+                href="/posts"
                 className="p-2 flex items-center gap-1 px-2 rounded-full bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white transition-all duration-300 hover:scale-110 hover:shadow-lg"
                 aria-label="Go to Discover"
                 title="Discover"
@@ -145,7 +145,7 @@ const Navbar = () => {
             {/* Add Colleague/Follow Button (only when authenticated and NOT on landing page) */}
             {!isLandingPage && isAuthenticated && (
               <Link
-                href="/discover?tab=search"
+                href="/discover/search"
                 className="p-2 rounded-full hover:bg-scholarfrik-secondary/20 transition-colors text-scholarfrik-white hover:text-scholarfrik-accent"
                 aria-label="Add colleague"
               >
@@ -181,7 +181,7 @@ const Navbar = () => {
             {/* Discover Icon - Visible on mobile when authenticated on landing page */}
             {isLandingPage && isAuthenticated && (
               <Link
-                href="/discover"
+                href="/posts"
                 className="p-2 rounded-full bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white transition-all duration-300 hover:scale-110"
                 aria-label="Go to Discover"
               >
@@ -297,7 +297,7 @@ const Navbar = () => {
                             {isAuthenticated && (
                               <>
                                 <Link
-                                  href="/discover"
+                                  href="/posts"
                                   onClick={() => setMobileMenuOpen(false)}
                                   className="flex items-center justify-center space-x-2 px-4 py-3 rounded-lg bg-scholarfrik-accent hover:bg-scholarfrik-accent/90 text-white transition-all duration-200 font-medium"
                                   aria-label="Go to Discover"
@@ -372,7 +372,7 @@ const Navbar = () => {
                             <div className="space-y-4">
                               <div className="flex items-center justify-center space-x-4">
                                 <Link
-                                  href="/discover?tab=search"
+                                  href="/discover/search"
                                   onClick={() => setMobileMenuOpen(false)}
                                   className="p-2 rounded-full hover:bg-scholarfrik-secondary/20 transition-colors text-scholarfrik-white"
                                 >
@@ -380,6 +380,14 @@ const Navbar = () => {
                                 </Link>
                                 <NotificationDropdown />
                               </div>
+                              <Link
+                                href="/posts?tab=events"
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="w-full flex items-center justify-center space-x-2 px-4 py-3 rounded-lg text-scholarfrik-white hover:bg-scholarfrik-secondary/20 transition-all duration-200 font-medium"
+                              >
+                                <Calendar className="h-5 w-5" />
+                                <span>Events</span>
+                              </Link>
                               <button
                                 onClick={async () => {
                                   setMobileMenuOpen(false);

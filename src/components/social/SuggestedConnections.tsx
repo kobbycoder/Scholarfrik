@@ -190,7 +190,7 @@ export default function SuggestedConnections() {
 
       {/* View All Link */}
       <Link
-        href="/discover?tab=search"
+        href="/discover/search"
         className="block mt-4 py-2 text-sm text-center text-scholarfrik-accent hover:bg-scholarfrik-accent/5 rounded-lg transition-colors font-medium"
       >
         Show more suggestions

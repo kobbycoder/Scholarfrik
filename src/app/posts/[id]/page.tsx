@@ -23,7 +23,7 @@ export default async function PostPage({ params }: PostPageProps) {
   const result = await getPost(postId);
 
   if (!result.success || !result.data) {
-    redirect("/discover");
+    redirect("/posts");
   }
 
   const post: PostWithAuthor = result.data;
@@ -34,11 +34,11 @@ export default async function PostPage({ params }: PostPageProps) {
         <div className="max-w-2xl mx-auto py-4 sm:py-6">
           {/* Back Button */}
           <Link
-            href="/discover"
+            href="/posts"
             className="inline-flex items-center space-x-2 text-gray-600 hover:text-gray-900 transition-colors mb-4 sm:mb-6"
           >
             <ArrowLeft className="h-5 w-5" />
-            <span className="font-medium">Back to Feed</span>
+            <span className="font-medium">Back to Posts</span>
           </Link>
 
           {/* Post Card */}

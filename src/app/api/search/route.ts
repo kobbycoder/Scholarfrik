@@ -18,7 +18,7 @@ export async function GET(request: NextRequest) {
 
     const { searchParams } = new URL(request.url);
     const query = searchParams.get("q") || "";
-    const limit = parseInt(searchParams.get("limit") || "10", 10);
+    const limit = Number.parseInt(searchParams.get("limit") || "10", 10);
 
     if (!query.trim()) {
       return NextResponse.json({
@@ -34,7 +34,7 @@ export async function GET(request: NextRequest) {
     // Case-insensitive search pattern
     const searchPattern = `%${query.trim()}%`;
 
-    // Search Users (Individuals)
+    // Search Users (Individuals / Profiles) - name, username, email, user city, university city, program, university
     const individuals = await sql`
       SELECT 
         u.id,
@@ -44,11 +44,14 @@ export async function GET(request: NextRequest) {
         u.email,
         u.profile_picture_url,
         prog.name as program_name,
-        univ.name as university_name
+        univ.name as university_name,
+        COALESCE(cty.name, univ_city.name) as city_name
       FROM users u
       LEFT JOIN academic_info ai ON u.id = ai.user_id
       LEFT JOIN programs prog ON ai.program_id = prog.id
       LEFT JOIN universities univ ON ai.university_id = univ.id
+      LEFT JOIN cities cty ON u.city_id = cty.id
+      LEFT JOIN cities univ_city ON univ.city_id = univ_city.id
       WHERE u.is_active = true
         AND u.id != ${session.user.id}
         AND (
@@ -56,14 +59,19 @@ export async function GET(request: NextRequest) {
           LOWER(u.last_name) LIKE LOWER(${searchPattern}) OR
           LOWER(u.username) LIKE LOWER(${searchPattern}) OR
           LOWER(u.email) LIKE LOWER(${searchPattern}) OR
-          LOWER(CONCAT(u.first_name, ' ', u.last_name)) LIKE LOWER(${searchPattern})
+          LOWER(CONCAT(u.first_name, ' ', u.last_name)) LIKE LOWER(${searchPattern}) OR
+          LOWER(prog.name) LIKE LOWER(${searchPattern}) OR
+          LOWER(univ.name) LIKE LOWER(${searchPattern}) OR
+          LOWER(cty.name) LIKE LOWER(${searchPattern}) OR
+          LOWER(univ_city.name) LIKE LOWER(${searchPattern})
         )
       ORDER BY 
         CASE 
           WHEN LOWER(u.username) LIKE LOWER(${searchPattern}) THEN 1
           WHEN LOWER(u.first_name) LIKE LOWER(${searchPattern}) THEN 2
           WHEN LOWER(u.last_name) LIKE LOWER(${searchPattern}) THEN 3
-          ELSE 4
+          WHEN LOWER(prog.name) LIKE LOWER(${searchPattern}) OR LOWER(univ.name) LIKE LOWER(${searchPattern}) OR LOWER(cty.name) LIKE LOWER(${searchPattern}) OR LOWER(univ_city.name) LIKE LOWER(${searchPattern}) THEN 4
+          ELSE 5
         END,
         u.created_at DESC
       LIMIT ${limit}

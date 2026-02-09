@@ -745,6 +745,7 @@ export async function searchStudents(
   options: {
     type?: "search" | "suggested";
     search_text?: string;
+    city?: string;
     program?: string;
     university?: string;
     country?: string;
@@ -760,6 +761,7 @@ export async function searchStudents(
     });
 
     if (options.search_text) params.append("search_text", options.search_text);
+    if (options.city) params.append("city", options.city);
     if (options.program) params.append("program", options.program);
     if (options.university) params.append("university", options.university);
     if (options.country) params.append("country", options.country);

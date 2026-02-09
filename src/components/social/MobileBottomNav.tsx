@@ -3,29 +3,28 @@
 import { usePathname, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
-import { Home, Users, MessageCircle, User } from "lucide-react";
+import { FileText, Calendar, MessageCircle, User } from "lucide-react";
 
 export default function MobileBottomNav() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const { data: session } = useSession();
-  const currentTab = searchParams.get("tab") || "feed";
   const userId = session?.user?.id;
 
   const navItems = [
     {
-      id: "feed",
-      label: "Feed",
-      icon: Home,
-      href: "/discover?tab=feed",
-      isActive: pathname === "/discover" && currentTab === "feed",
+      id: "posts",
+      label: "Posts",
+      icon: FileText,
+      href: "/posts",
+      isActive: pathname === "/posts" && searchParams.get("tab") !== "events",
     },
     {
-      id: "following",
-      label: "Following",
-      icon: Users,
-      href: "/discover?tab=following",
-      isActive: pathname === "/discover" && currentTab === "following",
+      id: "events",
+      label: "Events",
+      icon: Calendar,
+      href: "/posts?tab=events",
+      isActive: pathname === "/posts" && searchParams.get("tab") === "events",
     },
     {
       id: "messages",

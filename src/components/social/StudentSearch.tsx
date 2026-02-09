@@ -39,7 +39,6 @@ export default function StudentSearch({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Load students
   const loadStudents = async () => {
     setLoading(true);
     setError(null);
@@ -59,12 +58,10 @@ export default function StudentSearch({
     setLoading(false);
   };
 
-  // Load on mount and when search type changes
   useEffect(() => {
     loadStudents();
   }, [searchType]);
 
-  // Handle search submit
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchText.trim()) {
@@ -73,9 +70,7 @@ export default function StudentSearch({
     }
   };
 
-  // Handle follow change
   const handleFollowChange = () => {
-    // Optionally refresh the list
     loadStudents();
   };
 
@@ -92,14 +87,14 @@ export default function StudentSearch({
           </h3>
         </div>
 
-        {/* Search Form */}
+        {/* Search Form - single query matches name, city, program, university */}
         <form onSubmit={handleSearch} className="space-y-4">
           <div className="flex space-x-3">
             <input
               type="text"
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
-              placeholder="Search by name, program, or university..."
+              placeholder="Search by name, city, program, or university..."
               className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent outline-none transition-all"
             />
             <button

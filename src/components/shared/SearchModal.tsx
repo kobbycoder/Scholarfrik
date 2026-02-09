@@ -21,6 +21,7 @@ interface IndividualResult {
   profile_picture_url?: string | null;
   program_name?: string | null;
   university_name?: string | null;
+  city_name?: string | null;
 }
 
 interface PageResult {
@@ -217,7 +218,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search..."
+                placeholder="Search profiles, posts, pages..."
                 className="w-full pl-10 sm:pl-12 pr-4 py-2.5 sm:py-3 border border-scholarfrik-accent rounded-lg focus:outline-none focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent text-sm sm:text-base bg-white"
               />
             </div>
@@ -274,12 +275,12 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
               </div>
             ) : (
               <div className="p-2 sm:p-4 space-y-4 sm:space-y-6">
-                {/* Individuals */}
+                {/* Profiles (individuals) */}
                 {results.individuals.length > 0 && (
                   <div>
                     <div className="flex items-center justify-between mb-2 sm:mb-3 px-2 sm:px-3">
                       <h3 className="text-xs sm:text-sm font-semibold text-gray-700">
-                        Individual{" "}
+                        Profiles{" "}
                         {formatResultCount(results.individuals.length)}
                       </h3>
                     </div>
@@ -333,11 +334,13 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                                   generateUsername(individual.first_name)}
                               </p>
                               {(individual.program_name ||
-                                individual.university_name) && (
+                                individual.university_name ||
+                                individual.city_name) && (
                                 <p className="text-[10px] sm:text-xs text-gray-400 truncate">
                                   {[
                                     individual.program_name,
                                     individual.university_name,
+                                    individual.city_name,
                                   ]
                                     .filter(Boolean)
                                     .join(" • ")}
