@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Calendar, MapPin, Users } from "lucide-react";
+import { Calendar, Clock, MapPin, Users } from "lucide-react";
 
 type EventRow = {
   id: string;
@@ -20,6 +20,19 @@ type EventRow = {
   is_online?: boolean;
   created_at: string;
 };
+
+function formatTimeRange(start?: string | null, end?: string | null): string {
+  const format = (t: string | null | undefined): string => {
+    if (!t || typeof t !== "string") return "";
+    const match = /^(\d{1,2}):(\d{2})(?::(\d{2}))?/.exec(t);
+    if (!match) return t;
+    const [, h, m] = match;
+    const date = new Date(2000, 0, 1, Number.parseInt(h ?? "0", 10), Number.parseInt(m ?? "0", 10));
+    return date.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit", hour12: true });
+  };
+  const parts = [start, end].map(format).filter(Boolean);
+  return parts.join(" – ");
+}
 
 export default function EventsListClient() {
   const [events, setEvents] = useState<EventRow[]>([]);
@@ -76,20 +89,24 @@ export default function EventsListClient() {
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
       {events.map((event) => {
-        const dateStr = event.event_date
-          ? new Date(event.event_date + "Z").toLocaleDateString(undefined, {
+        let dateStr = "";
+        if (event.event_date) {
+          const d = new Date(event.event_date);
+          if (!Number.isNaN(d.getTime())) {
+            dateStr = d.toLocaleDateString(undefined, {
               month: "short",
               day: "numeric",
               year: "numeric",
-            })
-          : "";
-        const timeStr = [event.start_time, event.end_time].filter(Boolean).join(" – ");
+            });
+          }
+        }
+        const timeStr = formatTimeRange(event.start_time, event.end_time);
         const tags = event.audience_tags ?? [];
         const href = event.slug ? `/events/${event.slug}` : `/events/${event.id}`;
         return (
           <div
             key={event.id}
-            className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md"
+            className="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md"
           >
             <Link href={href} className="block">
               <div className="relative aspect-[2.5/1] w-full bg-gray-100">
@@ -113,46 +130,58 @@ export default function EventsListClient() {
                 )}
               </div>
             </Link>
-            <div className="p-6">
-              <Link href={href}>
-                <h3 className="text-xl font-bold text-gray-900 hover:text-scholarfrik-accent">
+            <div className="flex flex-1 flex-col p-4 sm:p-5 gap-3 min-h-0">
+              <Link href={href} className="block min-w-0">
+                <h3 className="text-base sm:text-lg font-bold text-gray-900 hover:text-scholarfrik-accent line-clamp-2 leading-snug">
                   {event.title}
                 </h3>
               </Link>
-              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-500">
+
+              <div className="flex flex-col gap-1.5 text-xs text-gray-600">
                 {dateStr && (
-                  <span className="flex items-center gap-1">
-                    <Calendar className="h-4 w-4" />
-                    {dateStr}
-                    {timeStr && ` · ${timeStr}`}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <Calendar className="h-3.5 w-3.5 flex-shrink-0 text-scholarfrik-accent" aria-hidden />
+                    <span>{dateStr}</span>
+                  </div>
+                )}
+                {timeStr && (
+                  <div className="flex items-center gap-2">
+                    <Clock className="h-3.5 w-3.5 flex-shrink-0 text-scholarfrik-accent" aria-hidden />
+                    <span className="font-medium text-gray-700">{timeStr}</span>
+                  </div>
                 )}
                 {(event.venue || event.city) && (
-                  <span className="flex items-center gap-1">
-                    <MapPin className="h-4 w-4" />
-                    {[event.venue, event.city].filter(Boolean).join(", ")}
-                  </span>
+                  <div className="flex items-center gap-2 min-w-0">
+                    <MapPin className="h-3.5 w-3.5 flex-shrink-0 text-scholarfrik-accent" aria-hidden />
+                    <span className="truncate">
+                      {[event.venue, event.city].filter(Boolean).join(", ")}
+                    </span>
+                  </div>
                 )}
               </div>
+
               {tags.length > 0 && (
-                <div className="mt-2 flex flex-wrap gap-1">
+                <div className="flex flex-wrap gap-1.5">
                   {tags.slice(0, 5).map((tag) => (
                     <span
                       key={tag}
-                      className="rounded bg-gray-100 px-2 py-0.5 text-xs text-gray-600"
+                      className="rounded-full bg-scholarfrik-accent/10 px-2 py-0.5 text-[11px] font-medium text-scholarfrik-accent"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
               )}
-              <Link
-                href={`/events/${event.id}`}
-                className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-scholarfrik-accent hover:underline"
-              >
-                View event
-                <Users className="h-4 w-4" />
-              </Link>
+
+              <div className="mt-auto pt-1.5 border-t border-gray-100">
+                <Link
+                  href={href}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-scholarfrik-accent hover:text-scholarfrik-accent/80 transition-colors"
+                >
+                  View event
+                  <Users className="h-3.5 w-3.5" />
+                </Link>
+              </div>
             </div>
           </div>
         );

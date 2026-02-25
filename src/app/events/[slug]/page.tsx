@@ -11,7 +11,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   try {
     const rows = await sql`
-      SELECT title, description FROM events WHERE slug = ${slug} AND is_published = TRUE
+      SELECT title, description
+      FROM events
+      WHERE is_published = TRUE
+        AND (slug = ${slug} OR id::text = ${slug})
+      LIMIT 1
     `;
     if (!rows?.length) return { title: "Event | Scholarfrik" };
     const e = rows[0] as { title: string; description: string | null };
@@ -33,7 +37,11 @@ export default async function EventDetailPage({ params }: Props) {
 
   try {
     const rows = await sql`
-      SELECT * FROM events WHERE slug = ${slug} AND is_published = TRUE
+      SELECT *
+      FROM events
+      WHERE is_published = TRUE
+        AND (slug = ${slug} OR id::text = ${slug})
+      LIMIT 1
     `;
     if (rows.length === 0) notFound();
     event = rows[0] as Record<string, unknown>;
