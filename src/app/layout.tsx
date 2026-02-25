@@ -7,6 +7,7 @@ import Modal from "@/components/modal/Modal";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { SessionProvider } from "@/components/providers/SessionProvider";
+import AddToHomePrompt from "@/components/shared/AddToHomePrompt";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -36,6 +37,8 @@ export default function RootLayout({
                   <div>
                     <Navbar />
                   </div>
+                  {/* PWA / Add to Home prompt */}
+                  <AddToHomePrompt />
                   <div>{children}</div>
                 </div>
                 {/* footer */}

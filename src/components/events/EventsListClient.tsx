@@ -85,12 +85,13 @@ export default function EventsListClient() {
           : "";
         const timeStr = [event.start_time, event.end_time].filter(Boolean).join(" – ");
         const tags = event.audience_tags ?? [];
+        const href = event.slug ? `/events/${event.slug}` : `/events/${event.id}`;
         return (
           <div
             key={event.id}
             className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md"
           >
-            <Link href={`/events/${event.id}`} className="block">
+            <Link href={href} className="block">
               <div className="relative aspect-[2.5/1] w-full bg-gray-100">
                 {event.banner_image_url ? (
                   <Image
@@ -113,7 +114,7 @@ export default function EventsListClient() {
               </div>
             </Link>
             <div className="p-6">
-              <Link href={`/events/${event.id}`}>
+              <Link href={href}>
                 <h3 className="text-xl font-bold text-gray-900 hover:text-scholarfrik-accent">
                   {event.title}
                 </h3>
