@@ -253,7 +253,7 @@ export default function SignupPage() {
           modal.showWarning(
             "Email Not Verified",
             data.error?.message ||
-              "An account with this email exists but is not verified. Please check your email for the verification link."
+            "An account with this email exists but is not verified. Please check your email for the verification link."
           );
           // Redirect to verification page after showing message
           setTimeout(() => {
@@ -265,13 +265,13 @@ export default function SignupPage() {
           modal.showError(
             "Email Already Exists",
             data.error?.message ||
-              "An account with this email already exists. Please login instead or use a different email address."
+            "An account with this email already exists. Please login instead or use a different email address."
           );
         } else if (data.error?.code === "INVALID_PASSWORD") {
           modal.showError(
             "Invalid Password",
             data.error?.message ||
-              "Password must be at least 8 characters with uppercase, lowercase, number, and special character."
+            "Password must be at least 8 characters with uppercase, lowercase, number, and special character."
           );
         } else if (data.error?.code === "INVALID_EMAIL") {
           modal.showError(
@@ -421,15 +421,14 @@ export default function SignupPage() {
                 required
                 value={formData.username}
                 onChange={handleInputChange}
-                className={`w-full pl-8 pr-10 py-2.5 sm:py-3 text-sm sm:text-base border rounded-lg focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent bg-white text-gray-900 ${
-                  usernameStatus.checking
+                className={`w-full pl-8 pr-10 py-2.5 sm:py-3 text-sm sm:text-base border rounded-lg focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent bg-white text-gray-900 ${usernameStatus.checking
                     ? "border-gray-300"
                     : usernameStatus.available === true
                       ? "border-green-500"
                       : usernameStatus.available === false
                         ? "border-red-500"
                         : "border-gray-300"
-                }`}
+                  }`}
                 placeholder="JohnSchola"
                 pattern="[a-zA-Z][a-zA-Z0-9_]{2,29}"
                 title="3-30 characters, must start with a letter, only letters, numbers, and underscores"
@@ -608,13 +607,12 @@ export default function SignupPage() {
                 required
                 value={formData.password}
                 onChange={handleInputChange}
-                className={`w-full pl-10 pr-12 py-2.5 sm:py-3 text-sm sm:text-base border rounded-lg focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent bg-white text-gray-900 ${
-                  formData.password
+                className={`w-full pl-10 pr-12 py-2.5 sm:py-3 text-sm sm:text-base border rounded-lg focus:ring-2 focus:ring-scholarfrik-accent focus:border-transparent bg-white text-gray-900 ${formData.password
                     ? allRequirementsMet
                       ? "border-green-500"
                       : "border-gray-300"
                     : "border-gray-300"
-                }`}
+                  }`}
                 placeholder="Create a strong password"
               />
               <button
@@ -637,11 +635,10 @@ export default function SignupPage() {
                 </p>
                 <ul className="space-y-1.5">
                   <li
-                    className={`flex items-center space-x-2 text-xs ${
-                      passwordRequirements.minLength
+                    className={`flex items-center space-x-2 text-xs ${passwordRequirements.minLength
                         ? "text-green-600"
                         : "text-gray-500"
-                    }`}
+                      }`}
                   >
                     {passwordRequirements.minLength ? (
                       <Check className="h-3 w-3" />
@@ -651,11 +648,10 @@ export default function SignupPage() {
                     <span>At least 8 characters</span>
                   </li>
                   <li
-                    className={`flex items-center space-x-2 text-xs ${
-                      passwordRequirements.hasUppercase
+                    className={`flex items-center space-x-2 text-xs ${passwordRequirements.hasUppercase
                         ? "text-green-600"
                         : "text-gray-500"
-                    }`}
+                      }`}
                   >
                     {passwordRequirements.hasUppercase ? (
                       <Check className="h-3 w-3" />
@@ -665,11 +661,10 @@ export default function SignupPage() {
                     <span>At least one uppercase letter (A-Z)</span>
                   </li>
                   <li
-                    className={`flex items-center space-x-2 text-xs ${
-                      passwordRequirements.hasLowercase
+                    className={`flex items-center space-x-2 text-xs ${passwordRequirements.hasLowercase
                         ? "text-green-600"
                         : "text-gray-500"
-                    }`}
+                      }`}
                   >
                     {passwordRequirements.hasLowercase ? (
                       <Check className="h-3 w-3" />
@@ -679,11 +674,10 @@ export default function SignupPage() {
                     <span>At least one lowercase letter (a-z)</span>
                   </li>
                   <li
-                    className={`flex items-center space-x-2 text-xs ${
-                      passwordRequirements.hasNumber
+                    className={`flex items-center space-x-2 text-xs ${passwordRequirements.hasNumber
                         ? "text-green-600"
                         : "text-gray-500"
-                    }`}
+                      }`}
                   >
                     {passwordRequirements.hasNumber ? (
                       <Check className="h-3 w-3" />
@@ -693,11 +687,10 @@ export default function SignupPage() {
                     <span>At least one number (0-9)</span>
                   </li>
                   <li
-                    className={`flex items-center space-x-2 text-xs ${
-                      passwordRequirements.hasSpecialChar
+                    className={`flex items-center space-x-2 text-xs ${passwordRequirements.hasSpecialChar
                         ? "text-green-600"
                         : "text-gray-500"
-                    }`}
+                      }`}
                   >
                     {passwordRequirements.hasSpecialChar ? (
                       <Check className="h-3 w-3" />
@@ -753,9 +746,8 @@ export default function SignupPage() {
             </div>
             {formData.confirmPassword && (
               <p
-                className={`mt-1 text-xs ${
-                  passwordsMatch ? "text-green-600" : "text-red-600"
-                }`}
+                className={`mt-1 text-xs ${passwordsMatch ? "text-green-600" : "text-red-600"
+                  }`}
               >
                 {passwordsMatch ? "Passwords match" : "Passwords do not match"}
               </p>

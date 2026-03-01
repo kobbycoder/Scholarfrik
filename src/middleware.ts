@@ -13,6 +13,7 @@ export default auth((req) => {
     "/search",
     "/study-groups",
     "/messages",
+    "/events",
   ];
 
   // Define public auth routes (should redirect if already logged in)
@@ -22,7 +23,7 @@ export default auth((req) => {
   const requiresProfileCompletion = protectedRoutes;
 
   const isProtectedRoute = protectedRoutes.some((route) =>
-    pathname.startsWith(route)
+    pathname.startsWith(route),
   );
   const isAuthRoute = authRoutes.some((route) => pathname.startsWith(route));
   const isProfileCompletionRoute = pathname === "/complete-profile";

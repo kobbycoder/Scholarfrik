@@ -39,6 +39,9 @@ export default function LoginPage() {
     }));
   };
 
+  const callbackUrl = searchParams.get("callbackUrl") ?? "";
+  const safeCallbackUrl = callbackUrl.startsWith("/") ? callbackUrl : "/discover";
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
@@ -56,8 +59,7 @@ export default function LoginPage() {
         setError("Invalid email or password. Please try again.");
         setIsLoading(false);
       } else if (result?.ok) {
-        // Login successful - redirect to discover
-        router.push("/discover");
+        router.push(safeCallbackUrl);
         router.refresh();
       }
     } catch (err: unknown) {
@@ -74,7 +76,7 @@ export default function LoginPage() {
 
     try {
       await signIn("google", {
-        callbackUrl: "/discover",
+        callbackUrl: safeCallbackUrl,
       });
     } catch (err: unknown) {
       console.error("Google sign-in error:", err);
@@ -211,7 +213,7 @@ export default function LoginPage() {
           <p className="text-xs sm:text-sm text-gray-600">
             Don&apos;t have an account?{" "}
             <Link
-              href="/signup"
+              href={safeCallbackUrl !== "/discover" ? `/signup?callbackUrl=${encodeURIComponent(safeCallbackUrl)}` : "/signup"}
               className="text-scholarfrik-accent hover:underline font-medium"
             >
               Create one here
